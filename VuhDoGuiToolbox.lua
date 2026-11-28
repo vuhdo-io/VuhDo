@@ -1589,42 +1589,77 @@ end
 
 
 
---
-local tSourceTexture;
-local tSourceFile;
-local tSourceAtlas;
-function VUHDO_copyStatusBarFillTexture(aDestTexture, aSourceBar)
+do
+	--
+	local tSourceTexture;
+	local tSourceFile;
+	local tSourceAtlas;
+	local function VUHDO_copyStatusBarTextureImage(aDestTexture, aSourceBar)
 
-	if "StatusBar" ~= aSourceBar:GetObjectType() then
-		return;
+		if "StatusBar" ~= aSourceBar:GetObjectType() then
+			return nil;
+		end
+
+		tSourceTexture = aSourceBar:GetStatusBarTexture();
+
+		if not tSourceTexture then
+			return nil;
+		end
+
+		tSourceAtlas = tSourceTexture:GetAtlas();
+
+		if tSourceAtlas then
+			aDestTexture:SetAtlas(tSourceAtlas);
+		else
+			tSourceFile = tSourceTexture:GetTexture();
+
+			if not tSourceFile then
+				return nil;
+			end
+
+			aDestTexture:SetTexture(tSourceFile, "CLAMP", "CLAMP", "NEAREST");
+		end
+
+		return tSourceTexture;
+
 	end
 
-	tSourceTexture = aSourceBar:GetStatusBarTexture();
 
-	if not tSourceTexture then
-		return;
-	end
 
-	tSourceAtlas = tSourceTexture:GetAtlas();
+	--
+	local tSourceFillTexture;
+	function VUHDO_copyStatusBarFillTexture(aDestTexture, aSourceBar)
 
-	if tSourceAtlas then
-		aDestTexture:SetAtlas(tSourceAtlas);
-	else
-		tSourceFile = tSourceTexture:GetTexture();
+		tSourceFillTexture = VUHDO_copyStatusBarTextureImage(aDestTexture, aSourceBar);
 
-		if not tSourceFile then
+		if not tSourceFillTexture then
 			return;
 		end
 
-		aDestTexture:SetTexture(tSourceFile, "CLAMP", "CLAMP", "NEAREST");
+		aDestTexture:SetTexCoord(tSourceFillTexture:GetTexCoord());
+
+		VUHDO_PixelUtil.ApplySettings(aDestTexture);
+
+		return true;
+
 	end
 
-	aDestTexture:SetTexCoord(tSourceTexture:GetTexCoord());
 
-	VUHDO_PixelUtil.ApplySettings(aDestTexture);
 
-	return true;
+	--
+	function VUHDO_copyStatusBarTextureUnclipped(aDestTexture, aSourceBar)
 
+		if not VUHDO_copyStatusBarTextureImage(aDestTexture, aSourceBar) then
+			return;
+		end
+
+		aDestTexture:SetTexCoord(0, 1, 0, 1);
+
+		VUHDO_PixelUtil.ApplySettings(aDestTexture);
+
+		return true;
+
+	end
 end
 
 
