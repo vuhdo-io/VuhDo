@@ -367,7 +367,6 @@ VUHDO_DEFAULT_AURA_GROUPS_FLAVOR_ENTRIES = {
 			["isFromPlayerOrPlayerPet"] = 3,
 			["canApplyAura"] = 3,
 			["nameplateShowAll"] = 3,
-			["nameplateShowPersonal"] = 3,
 		},
 		["conditionsVersion"] = VUHDO_AURA_GROUP_CONDITIONS_VERSION,
 		["isHarmful"] = true,
