@@ -486,6 +486,7 @@ end
 
 
 --
+local tSetFontSuccess;
 local tIsValid;
 function VUHDO_isValidFontPath(aFontPath)
 
@@ -503,7 +504,8 @@ function VUHDO_isValidFontPath(aFontPath)
 		sFontTestRegion = UIParent:CreateFontString(nil, "BACKGROUND");
 	end
 
-	tIsValid = sFontTestRegion:SetFont(aFontPath, 10, "");
+	tSetFontSuccess, tIsValid = pcall(sFontTestRegion.SetFont, sFontTestRegion, aFontPath, 10, "");
+	tIsValid = (tSetFontSuccess and tIsValid) and true or false;
 
 	sFontValidationCache[aFontPath] = tIsValid;
 
