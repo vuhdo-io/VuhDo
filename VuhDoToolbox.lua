@@ -1645,6 +1645,19 @@ end
 
 
 --
+function VUHDO_isItemIdAction(anAction)
+
+	if not anAction then
+		return false;
+	end
+
+	return strfind(anAction, "^item:%d+$") ~= nil;
+
+end
+
+
+
+--
 local tActionLowerName;
 local tIsMacroKnown;
 local tIsSpellKnown; 
@@ -1654,6 +1667,10 @@ function VUHDO_isActionValid(anActionName, anIsCustom, anIsHostile)
 
 	if (anActionName or "") == "" then
 		return nil;
+	end
+
+	if VUHDO_isItemIdAction(anActionName) then
+		return VUHDO_I18N_ITEM, 1, 1, 0.8, "ITM";
 	end
 
 	tIsHostileAction = false;

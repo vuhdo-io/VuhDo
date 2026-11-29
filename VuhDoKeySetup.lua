@@ -336,7 +336,10 @@ local function _VUHDO_setupHealButtonAttributes(aModiKey, aButtonId, anAction, a
 		else
 			anAction = VUHDO_REPLACE_SPELL_NAME[anAction] or anAction;
 
-			if VUHDO_NATIVE_ASSIGN_SPELLS[anAction] then
+			if VUHDO_isItemIdAction(anAction) then
+				VUHDO_safeSetAttribute(aButton, aModiKey .. "type" .. aButtonId, "item");
+				VUHDO_safeSetAttribute(aButton, aModiKey .. "item" .. aButtonId, anAction);
+			elseif VUHDO_NATIVE_ASSIGN_SPELLS[anAction] then
 				VUHDO_safeSetAttribute(aButton, aModiKey .. "type" .. aButtonId, "spell");
 				VUHDO_safeSetAttribute(aButton, aModiKey .. "spell" .. aButtonId, anAction);
 			elseif VUHDO_isSpellKnown(anAction) or VUHDO_IN_COMBAT_RELOG or anAction == "13" or anAction == "14" then -- Spells may not be initialized yet
@@ -427,7 +430,9 @@ function VUHDO_getSecureActionForBinding(anAction, anUsesPet)
 	else
 		anAction = VUHDO_REPLACE_SPELL_NAME[anAction] or anAction;
 
-		if VUHDO_NATIVE_ASSIGN_SPELLS[anAction] then
+		if VUHDO_isItemIdAction(anAction) then
+			return "item", anAction;
+		elseif VUHDO_NATIVE_ASSIGN_SPELLS[anAction] then
 			return "spell", anAction;
 		elseif VUHDO_isSpellKnown(anAction) or VUHDO_IN_COMBAT_RELOG or anAction == "13" or anAction == "14" then
 			if VUHDO_REZ_SPELLS_NAMES[anAction] then
@@ -491,6 +496,10 @@ function VUHDO_getMacroTemplateForAction(anAction)
 	elseif "mouselook" == tActionLow then
 		return "";
 	elseif "menu" == tActionLow or "tell" == tActionLow or "dropdown" == tActionLow then
+		return "";
+	end
+
+	if VUHDO_isItemIdAction(anAction) then
 		return "";
 	end
 
