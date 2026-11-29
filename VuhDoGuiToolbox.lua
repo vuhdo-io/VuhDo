@@ -1885,6 +1885,54 @@ end
 
 
 
+do
+	--
+	local tR;
+	local tG;
+	local tB;
+	function VUHDO_copyColorMixinTo(aColorMixin, aTemplateColor, aDestColor)
+
+		tR, tG, tB, _ = aColorMixin:GetRGBA();
+
+		aDestColor["R"], aDestColor["G"], aDestColor["B"] = tR, tG, tB;
+		aDestColor["TR"], aDestColor["TG"], aDestColor["TB"] = tR, tG, tB;
+		aDestColor["O"], aDestColor["TO"] = aTemplateColor["O"], aTemplateColor["TO"];
+		aDestColor["useBackground"], aDestColor["useText"], aDestColor["useOpacity"]
+			= aTemplateColor["useBackground"], aTemplateColor["useText"], aTemplateColor["useOpacity"];
+
+		return aDestColor;
+
+	end
+end
+
+
+
+--
+function VUHDO_hasSecretColorValues(aColor)
+
+	return issecretvalue(aColor["R"]) or issecretvalue(aColor["TR"]);
+
+end
+
+
+
+--
+function VUHDO_multiplyColorBrightness(aColor, aFactor)
+
+	if aColor["useBackground"] and not issecretvalue(aColor["R"]) then
+		aColor["R"], aColor["G"], aColor["B"] = aColor["R"] * aFactor, aColor["G"] * aFactor, aColor["B"] * aFactor;
+	end
+
+	if aColor["useText"] and not issecretvalue(aColor["TR"]) then
+		aColor["TR"], aColor["TG"], aColor["TB"] = aColor["TR"] * aFactor, aColor["TG"] * aFactor, aColor["TB"] * aFactor;
+	end
+
+	return aColor;
+
+end
+
+
+
 --
 local tSummand;
 function VUHDO_brightenColor(aColor, aFactor)

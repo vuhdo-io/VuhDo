@@ -22,6 +22,9 @@ local issecretvalue = issecretvalue;
 local ShouldUnitAuraInstanceBeSecret = C_Secrets and C_Secrets.ShouldUnitAuraInstanceBeSecret;
 
 local VUHDO_copyColorTo;
+local VUHDO_copyColorMixinTo;
+local VUHDO_hasSecretColorValues;
+local VUHDO_multiplyColorBrightness;
 local VUHDO_isConfigDemoUsers;
 local VUHDO_displayAurasAtAnchorFromCache;
 local VUHDO_isAuraDisplaySuspended;
@@ -226,6 +229,9 @@ local sSoundMatcherSpellIds = { };
 local function VUHDO_bouquetsInitLocalOverridesFunctions()
 
 	VUHDO_copyColorTo = _G["VUHDO_copyColorTo"];
+	VUHDO_copyColorMixinTo = _G["VUHDO_copyColorMixinTo"];
+	VUHDO_hasSecretColorValues = _G["VUHDO_hasSecretColorValues"];
+	VUHDO_multiplyColorBrightness = _G["VUHDO_multiplyColorBrightness"];
 	VUHDO_isConfigDemoUsers = _G["VUHDO_isConfigDemoUsers"];
 	VUHDO_getAuraGroupRaw = _G["VUHDO_getAuraGroupRaw"];
 	VUHDO_getAuraGroupDisplayName = _G["VUHDO_getAuraGroupDisplayName"];
@@ -2647,7 +2653,6 @@ do
 	local tDuration;
 	local tTimer2;
 	local tColor;
-	local tFactor;
 	local tMaxColor;
 	local tClipL;
 	local tClipR;
@@ -2680,19 +2685,18 @@ do
 						if not tColor then
 							tColor = tInfos["color"];
 						end
+					elseif tColor.GetRGBA then
+						tMaxColor = nil;
+
+						tColor = VUHDO_copyColorMixinTo(tColor, tInfos["color"], txState["workingColor"]);
+
+						if 4 == tSpecial["custom_type"] then
+							VUHDO_multiplyColorBrightness(tColor, tInfos["custom"]["bright"]);
+						end
 					elseif 4 == tSpecial["custom_type"] then
 						tMaxColor = nil;
 
-						tColor = VUHDO_copyColorTo(tColor, txState["workingColor"]);
-						tFactor = tInfos["custom"]["bright"];
-
-						if tColor["useBackground"] then
-							tColor["R"], tColor["G"], tColor["B"] = tColor["R"] * tFactor, tColor["G"] * tFactor, tColor["B"] * tFactor;
-						end
-
-						if tColor["useText"] then
-							tColor["TR"], tColor["TG"], tColor["TB"] = tColor["TR"] * tFactor, tColor["TG"] * tFactor, tColor["TB"] * tFactor;
-						end
+						tColor = VUHDO_multiplyColorBrightness(VUHDO_copyColorTo(tColor, txState["workingColor"]), tInfos["custom"]["bright"]);
 					else
 						tMaxColor = nil;
 					end
@@ -3799,10 +3803,15 @@ do
 
 		tSignatureIdx = tSignatureIdx + 1;
 
-		tColorHash = aResultSlot["color"] and VUHDO_getColorHash(aResultSlot["color"]) or 0;
-
-		if not VUHDO_updateSignatureValue(aState, tSignatureIdx, tColorHash) then
+		if aResultSlot["color"] and VUHDO_hasSecretColorValues(aResultSlot["color"]) then
+			aState[tSignatureIdx] = VUHDO_BOUQUET_SIGNATURE_SECRET;
 			tIsSlotUnchanged = false;
+		else
+			tColorHash = aResultSlot["color"] and VUHDO_getColorHash(aResultSlot["color"]) or 0;
+
+			if not VUHDO_updateSignatureValue(aState, tSignatureIdx, tColorHash) then
+				tIsSlotUnchanged = false;
+			end
 		end
 
 		return tIsSlotUnchanged;
@@ -4228,7 +4237,6 @@ do
 		return VUHDO_forceSecretBouquetChanged(aUnit, aBouquetName);
 
 	end
-
 end
 
 
@@ -4286,7 +4294,8 @@ do
 			VUHDO_evaluateBouquetNonSecret(tUnit, tInfo, tBouquet, tAnzInfos);
 		end
 
-		tHasSecretResults = issecretvalue(txState["icon"]) or issecretvalue(txState["timer"]) or issecretvalue(txState["counter"]) or issecretvalue(txState["duration"]) or VUHDO_hasSecretBooleanResults(tLayerTemplate);
+		tHasSecretResults = issecretvalue(txState["icon"]) or issecretvalue(txState["timer"]) or issecretvalue(txState["counter"]) or issecretvalue(txState["duration"]) or VUHDO_hasSecretBooleanResults(tLayerTemplate)
+			or (txState["isColorInit"] and VUHDO_hasSecretColorValues(txState["color"]));
 
 		if txState["active"] then
 			if not txState["isColorInit"] then
@@ -4300,10 +4309,12 @@ do
 				txState["maxColor"]["TO"], txState["maxColor"]["O"] = 1, 1;
 			end
 
-			tEvalColorHash = VUHDO_getColorHash(txState["color"]);
+			if not tHasSecretResults then
+				tEvalColorHash = VUHDO_getColorHash(txState["color"]);
 
-			if txState["isMaxColorInit"] then
-				tEvalColorHash = tEvalColorHash + VUHDO_getColorHash(txState["maxColor"]) * 100000;
+				if txState["isMaxColorInit"] then
+					tEvalColorHash = tEvalColorHash + VUHDO_getColorHash(txState["maxColor"]) * 100000;
+				end
 			end
 
 			if tHasSecretResults then
@@ -4850,7 +4861,6 @@ do
 		return;
 
 	end
-
 end
 
 
@@ -5034,7 +5044,6 @@ do
 		return tResult;
 
 	end
-
 end
 
 
@@ -5247,7 +5256,6 @@ do
 		return;
 
 	end
-
 end
 
 
