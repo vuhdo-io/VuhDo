@@ -1,4 +1,4 @@
-## Interface: 120105, 16001
+## Interface: 120107, 120105, 16001
 ## AllowLoadGameType: standard, camelot, forever
 ## ExcludeLoadGameType: classic
 
