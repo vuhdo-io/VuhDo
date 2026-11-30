@@ -786,7 +786,7 @@ VUHDO_I18N_TT.K729 = "点击创建新的光环锚点。";
 VUHDO_I18N_TT.K730 = "点击复制选中的光环锚点。";
 VUHDO_I18N_TT.K731 = "点击删除选中的光环锚点。";
 VUHDO_I18N_TT.K732 = "点击打开并编辑此组合。";
-VUHDO_I18N_TT.K733 = "点击打开并编辑此光环组。";
+VUHDO_I18N_TT.K733 = "Click to open this aura group in the editor. Default groups must be copied before editing.";
 VUHDO_I18N_TT.K734 = "在团队框架的生命值条上显示私有光环图标。";
 VUHDO_I18N_TT.K735 = "配置团队框架上的私有光环显示方式。";
 VUHDO_I18N_TT.K736 = "每个单位最多显示的私有光环图标数量（1-6）。";
@@ -1887,3 +1887,6 @@ VUHDO_I18N_ADJUST = "Adjust";
 VUHDO_I18N_UNIT_POINTS = " Pt.";
 VUHDO_I18N_UNIT_MULTIPLIER = " x";
 VUHDO_I18N_DEBUFF_IGNORED_TAG = "[IGNORED]";
+
+VUHDO_I18N_EDIT_AURA_GROUP = "Edit";
+VUHDO_I18N_COPY_DEFAULT_AURA_GROUP_CONFIRM = "This is a default aura group and can't be edited.\nCreate an editable copy and assign it to this anchor?";

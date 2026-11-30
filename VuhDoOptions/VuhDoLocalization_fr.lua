@@ -794,7 +794,7 @@ VUHDO_I18N_TT.K729 = "Cliquez pour créer un nouvel ancrage d'auras.";
 VUHDO_I18N_TT.K730 = "Cliquez pour dupliquer l'ancrage d'auras sélectionné.";
 VUHDO_I18N_TT.K731 = "Cliquez pour supprimer l'ancrage d'auras sélectionné.";
 VUHDO_I18N_TT.K732 = "Cliquez pour ouvrir et éditer ce bouquet.";
-VUHDO_I18N_TT.K733 = "Cliquez pour ouvrir et éditer ce groupe d'auras.";
+VUHDO_I18N_TT.K733 = "Click to open this aura group in the editor. Default groups must be copied before editing.";
 VUHDO_I18N_TT.K734 = "Afficher les icônes d'aura privée sur les barres de vie du raid.";
 VUHDO_I18N_TT.K735 = "Configurer l'affichage des auras privées sur les barres de raid.";
 VUHDO_I18N_TT.K736 = "Nombre maximum d'icônes d'auras privées par unité (1-6).";
@@ -1899,3 +1899,6 @@ VUHDO_I18N_ADJUST = "Ajuster";
 VUHDO_I18N_UNIT_POINTS = " Pt.";
 VUHDO_I18N_UNIT_MULTIPLIER = " x";
 VUHDO_I18N_DEBUFF_IGNORED_TAG = "[IGNORÉ]";
+
+VUHDO_I18N_EDIT_AURA_GROUP = "Edit";
+VUHDO_I18N_COPY_DEFAULT_AURA_GROUP_CONFIRM = "This is a default aura group and can't be edited.\nCreate an editable copy and assign it to this anchor?";
