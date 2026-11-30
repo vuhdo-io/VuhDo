@@ -52,7 +52,7 @@ Known issues:
 --   Overheal text provider and Life Text highlight are not yet working  
 --   Many Hitpoints option (e.g. Show Effective) are not yet working  
 --   Raid Icon bar and text color filtring are not yet working  
---   Emergency Mode is not yet working  
+--   Emergency Operation Modes other than 'Neutral' are not yet working  
 --   Incoming Spell Trace (i.e. targeted spells) is not yet working  
 -- Blizzard continues to have a bug that breaks proper spell targeting.  
 --   Under 'Game Menu > Options > Gameplay > Combat' deselect 'Auto Self Cast'  
@@ -60,9 +60,12 @@ Known issues:
   
   
 Bugfixes:  
+-- Fixed 'Irrelevant' mode changing bar color, text color and opacity  
+-- Fixed Life Text 'Hide Irrelevant' option  
   
   
 Improvements:  
+-- Bump TOC interface for 12.1.7  
   
   
 --------------------------------------------------------------  
