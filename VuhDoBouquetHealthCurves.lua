@@ -6,9 +6,7 @@ local tsort = table.sort;
 local twipe = table.wipe;
 local floor = math.floor;
 
-local CreateColorCurve = C_CurveUtil and C_CurveUtil.CreateColorCurve;
 local CreateCurve = C_CurveUtil and C_CurveUtil.CreateCurve;
-local CreateColor = CreateColor;
 
 local VUHDO_initClassColors;
 
@@ -20,6 +18,12 @@ local VUHDO_ID_PETS;
 local sThresholdItems = { };
 local sBreakpoints = { };
 local sBreakpointCnt = 0;
+local sColorPointFractions = { };
+local sColorPointReds = { };
+local sColorPointGreens = { };
+local sColorPointBlues = { };
+local sColorPointAlphas = { };
+local sColorPointCnt = 0;
 
 
 
@@ -237,6 +241,83 @@ end
 
 do
 	--
+	local tChannelCurve;
+	local tFirstValue;
+	local tIsFlat;
+	local function VUHDO_buildColorChannel(aValues)
+
+		tFirstValue = aValues[1];
+		tIsFlat = true;
+
+		for tIdx = 2, sColorPointCnt do
+			if aValues[tIdx] ~= tFirstValue then
+				tIsFlat = false;
+
+				break;
+			end
+		end
+
+		if tIsFlat then
+			return tFirstValue;
+		end
+
+		tChannelCurve = CreateCurve();
+		tChannelCurve:SetType(Enum.LuaCurveType.Linear);
+
+		for tIdx = 1, sColorPointCnt do
+			tChannelCurve:AddPoint(sColorPointFractions[tIdx], aValues[tIdx]);
+		end
+
+		return tChannelCurve;
+
+	end
+
+
+
+	--
+	function VUHDO_resetColorPoints()
+
+		sColorPointCnt = 0;
+
+		return;
+
+	end
+
+
+
+	--
+	function VUHDO_addColorPoint(aFraction, aR, aG, aB, aA)
+
+		sColorPointCnt = sColorPointCnt + 1;
+		sColorPointFractions[sColorPointCnt] = aFraction;
+		sColorPointReds[sColorPointCnt] = aR;
+		sColorPointGreens[sColorPointCnt] = aG;
+		sColorPointBlues[sColorPointCnt] = aB;
+		sColorPointAlphas[sColorPointCnt] = aA;
+
+		return;
+
+	end
+
+
+
+	--
+	function VUHDO_buildColorChannels()
+
+		return {
+			["R"] = VUHDO_buildColorChannel(sColorPointReds),
+			["G"] = VUHDO_buildColorChannel(sColorPointGreens),
+			["B"] = VUHDO_buildColorChannel(sColorPointBlues),
+			["A"] = VUHDO_buildColorChannel(sColorPointAlphas),
+		};
+
+	end
+end
+
+
+
+do
+	--
 	local tModi;
 	local tInvModi;
 	local tR;
@@ -316,7 +397,6 @@ do
 
 
 	--
-	local tCurve;
 	local tItem;
 	local tName;
 	local tClassBaseColor;
@@ -330,9 +410,10 @@ do
 	local tG;
 	local tB;
 	local tThresholdItem;
-	function VUHDO_buildCompositeHealthCurve(aBouquet, anInfo)
+	function VUHDO_buildHealthColorChannels(aBouquet, anInfo)
 
 		twipe(sThresholdItems);
+		VUHDO_resetColorPoints();
 
 		sRadio = 3;
 		sBaseColor, sLowColor, sMedColor, sHighColor = nil, nil, nil, nil;
@@ -383,9 +464,6 @@ do
 
 		sIsGradientMode = sRadio == 3 and sLowColor ~= nil and sMedColor ~= nil and sHighColor ~= nil;
 
-		tCurve = CreateColorCurve();
-		tCurve:SetType(Enum.LuaCurveType.Linear);
-
 		if #sThresholdItems == 0 then
 			if sIsGradientMode then
 				VUHDO_collectHealthBreakpoints(true);
@@ -395,28 +473,36 @@ do
 					tR, tG, tB = VUHDO_getBaseHealthColorAt(tHealthFraction);
 					tA = VUHDO_getHealthChainOpacityAt(tHealthFraction, sThresholdItems, tStatusHealthOpacity, tIsStatusHealthOpacityUsed);
 
-					tCurve:AddPoint(tHealthFraction, CreateColor(tR, tG, tB, tA));
+					VUHDO_addColorPoint(tHealthFraction, tR, tG, tB, tA);
 				end
 			elseif sBaseColor then
 				tA = VUHDO_getHealthChainOpacityAt(0, sThresholdItems, tStatusHealthOpacity, tIsStatusHealthOpacityUsed);
 
 				if 2 == sRadio then
-					tCurve:AddPoint(0.00, CreateColor(sBaseColor["R"] * sHealthBright, sBaseColor["G"] * sHealthBright, sBaseColor["B"] * sHealthBright, tA));
-					tCurve:AddPoint(1.00, CreateColor(sBaseColor["R"] * sHealthBright, sBaseColor["G"] * sHealthBright, sBaseColor["B"] * sHealthBright, tA));
+					tR = sBaseColor["R"] * sHealthBright;
+					tG = sBaseColor["G"] * sHealthBright;
+					tB = sBaseColor["B"] * sHealthBright;
+
+					VUHDO_addColorPoint(0.00, tR, tG, tB, tA);
+					VUHDO_addColorPoint(1.00, tR, tG, tB, tA);
 				else
-					tCurve:AddPoint(0.00, CreateColor(sBaseColor["R"], sBaseColor["G"], sBaseColor["B"], tA));
-					tCurve:AddPoint(1.00, CreateColor(sBaseColor["R"], sBaseColor["G"], sBaseColor["B"], tA));
+					tR = sBaseColor["R"];
+					tG = sBaseColor["G"];
+					tB = sBaseColor["B"];
+
+					VUHDO_addColorPoint(0.00, tR, tG, tB, tA);
+					VUHDO_addColorPoint(1.00, tR, tG, tB, tA);
 				end
 			else
 				tA = VUHDO_getHealthChainOpacityAt(0, sThresholdItems, tStatusHealthOpacity, tIsStatusHealthOpacityUsed);
 
-				tCurve:AddPoint(0.00, CreateColor(1, 1, 1, tA));
-				tCurve:AddPoint(1.00, CreateColor(1, 1, 1, tA));
+				VUHDO_addColorPoint(0.00, 1, 1, 1, tA);
+				VUHDO_addColorPoint(1.00, 1, 1, 1, tA);
 			end
 
 			twipe(sThresholdItems);
 
-			return tCurve;
+			return VUHDO_buildColorChannels();
 		end
 
 		VUHDO_collectHealthBreakpoints(sIsGradientMode);
@@ -436,12 +522,12 @@ do
 			end
 
 			tA = VUHDO_getHealthChainOpacityAt(tHealthFraction, sThresholdItems, tStatusHealthOpacity, tIsStatusHealthOpacityUsed);
-			tCurve:AddPoint(tHealthFraction, CreateColor(tR, tG, tB, tA));
+			VUHDO_addColorPoint(tHealthFraction, tR, tG, tB, tA);
 		end
 
 		twipe(sThresholdItems);
 
-		return tCurve;
+		return VUHDO_buildColorChannels();
 
 	end
 end
