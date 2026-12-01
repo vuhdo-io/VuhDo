@@ -123,6 +123,8 @@ function VUHDO_newOptionsToolsResetIgnoreListClicked()
 
 				VUHDO_initAuraIgnoreComboModel();
 
+				VUHDO_invalidateAuraGroupFilterCache();
+
 				VUHDO_Msg(VUHDO_I18N_IGNORE_LIST_RESET);
 			end
 		end
@@ -202,6 +204,12 @@ function VUHDO_newOptionsToolsResetEverythingClicked()
 	VuhDoYesNoFrame:SetAttribute("callback",
 		function(aDecision)
 			if (VUHDO_YES == aDecision) then
+				VUHDO_restoreTankAssignmentsAfterDemo();
+
+				VUHDO_initAuraIgnoreList();
+
+				VUHDO_DEFAULT_PROFILE = nil;
+				VUHDO_DEFAULT_LAYOUT = nil;
 				VUHDO_CONFIG = nil;
 				VUHDO_PANEL_SETUP = nil;
 				VUHDO_SPELL_ASSIGNMENTS = nil;
@@ -355,19 +363,27 @@ end
 
 --
 function VUHDO_newOptionsToolsResetSpellsClicked()
+
 	VuhDoYesNoFrameText:SetText(VUHDO_I18N_RESET_PER_KEY_LAYOUTS);
+
 	VuhDoYesNoFrame:SetAttribute("callback",
 		function(aDecision)
 			if (VUHDO_YES == aDecision) then
-				VUHDO_SPELL_ASSIGNMENTS = nil
+				VUHDO_SPELL_ASSIGNMENTS = nil;
 				VUHDO_HOSTILE_SPELL_ASSIGNMENTS = nil;
 				VUHDO_SPELLS_KEYBOARD = nil;
 				VUHDO_SPEC_LAYOUTS = nil;
 				VUHDO_SPELL_LAYOUTS = nil;
 				VUHDO_SPELL_CONFIG = nil;
+				VUHDO_DEFAULT_LAYOUT = nil;
+
 				ReloadUI();
 			end
 		end
 	);
+
 	VuhDoYesNoFrame:Show();
+
+	return;
+
 end
