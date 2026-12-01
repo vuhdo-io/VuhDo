@@ -1,6 +1,5 @@
-## Interface: 120105, 16001
-## AllowLoadGameType: standard, camelot, forever
-## ExcludeLoadGameType: classic
+## Interface: 120107, 120105, 16001
+## AllowLoadGameType: standard, camelot
 
 ## Title: VuhDo ['vu:du:] - Options
 ## Author: Iza@Gilneas, humfras, Ivaria@Hyjal

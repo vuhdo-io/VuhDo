@@ -1,6 +1,5 @@
-## Interface: 120107, 120105, 16001
-## AllowLoadGameType: standard, camelot, forever
-## ExcludeLoadGameType: classic
+## Interface: 120107, 120105
+## AllowLoadGameType: standard
 
 ## Title: VuhDo ['vu:du:]
 ## Author: Iza@Gilneas, humfras, Ivaria@Hyjal
@@ -35,11 +34,9 @@ Libs\Libs.xml
 VuhDoLocalization.xml
 VuhDoConstSpells.lua
 VuhDoFlavorConst.lua
-Flavors\Retail\VuhDoSpells.xml [AllowLoadGameType standard][ExcludeLoadGameType camelot, forever]
-Flavors\Forever\VuhDoSpells.xml [AllowLoadGameType camelot, forever][ExcludeLoadGameType standard, classic]
+Flavors\Retail\VuhDoSpells.xml
 VuhDoCore.xml
-Flavors\Retail\VuhDoData.xml [AllowLoadGameType standard][ExcludeLoadGameType camelot, forever]
-Flavors\Forever\VuhDoData.xml [AllowLoadGameType camelot, forever][ExcludeLoadGameType standard, classic]
+Flavors\Retail\VuhDoData.xml
 VuhDo.xml
 
 VuhDoPanel.xml
