@@ -1306,6 +1306,15 @@ end
 
 
 --
+function VUHDO_getSpellbookSpellId(aSpellName)
+
+	return VUHDO_SPELLBOOK_CACHE_SPELL_NAME[aSpellName];
+
+end
+
+
+
+--
 function VUHDO_initTalentSpellCaches()
 
 	if InCombatLockdown() then
