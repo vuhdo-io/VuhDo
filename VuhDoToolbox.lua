@@ -1824,18 +1824,34 @@ end
 
 --
 function VUHDO_compressAllBouquets()
+
+	if not VUHDO_BOUQUETS or not VUHDO_BOUQUETS["STORED"] then
+		return;
+	end
+
 	for tName, _ in pairs(VUHDO_BOUQUETS["STORED"]) do
 		VUHDO_BOUQUETS["STORED"][tName] = VUHDO_compressTable(VUHDO_BOUQUETS["STORED"][tName]);
 	end
+
+	return;
+
 end
 
 
 
 --
 function VUHDO_decompressAllBouquets()
+
+	if not VUHDO_BOUQUETS or not VUHDO_BOUQUETS["STORED"] then
+		return;
+	end
+
 	for tName, _ in pairs(VUHDO_BOUQUETS["STORED"]) do
 		VUHDO_BOUQUETS["STORED"][tName] = VUHDO_decompressIfCompressed(VUHDO_BOUQUETS["STORED"][tName]);
 	end
+
+	return;
+
 end
 
 

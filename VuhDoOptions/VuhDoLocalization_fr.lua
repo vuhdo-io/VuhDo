@@ -1327,7 +1327,7 @@ VUHDO_I18N_IGNORE_LIST_RESET = "Liste d'ignorance des auras réinitialisée par 
 VUHDO_I18N_RESET_DEFAULT_BOUQUETS = "Êtes-vous sûr de vouloir réinitialiser tous les bouquets par défaut (non personnalisés) ?";
 VUHDO_I18N_RESET_INDICATORS = "Êtes-vous sûr de vouloir réinitialiser votre configuration personnalisée d'indicateurs ?";
 VUHDO_I18N_RESET_ALL = "Êtes-vous sûr de vouloir réinitialiser l'ensemble de l'addon aux paramètres d'usine ?";
-VUHDO_I18N_RESET_LANGUAGE = "Êtes-vous sûr de vouloir réinitialiser tous les paramètres après un changement de langue du client ?";
+VUHDO_I18N_RESET_LANGUAGE = "Are you sure that you want to reset all settings that depend on the client language? Custom bouquets, aura groups, profiles and key layouts are kept.";
 VUHDO_I18N_RESET_PANEL_POSITIONS = "Êtes-vous sûr de vouloir réinitialiser les positions de vos panneaux ?";
 VUHDO_I18N_RESET_PER_PANEL_SETTINGS = "Êtes-vous sûr de vouloir réinitialiser votre configuration par panneau ?";
 -- 2.17

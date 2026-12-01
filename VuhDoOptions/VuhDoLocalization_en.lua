@@ -1311,7 +1311,7 @@ VUHDO_I18N_IGNORE_LIST_RESET = "Aura ignore list reset to defaults.";
 VUHDO_I18N_RESET_DEFAULT_BOUQUETS = "Are you sure that you want to reset all default (not custom) bouquets?";
 VUHDO_I18N_RESET_INDICATORS = "Are you sure that you want to reset your custom indicator config?";
 VUHDO_I18N_RESET_ALL = "Are you sure that you want to reset the whole addon to factory defaults?";
-VUHDO_I18N_RESET_LANGUAGE = "Are you sure that you want to reset all settings after a client language change?";
+VUHDO_I18N_RESET_LANGUAGE = "Are you sure that you want to reset all settings that depend on the client language? Custom bouquets, aura groups, profiles and key layouts are kept.";
 VUHDO_I18N_RESET_PANEL_POSITIONS = "Are you sure that you want to reset your panel positions?";
 VUHDO_I18N_RESET_PER_PANEL_SETTINGS = "Are you sure that you want to reset your per-panel setup?";
 -- 2.17
