@@ -70,7 +70,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "RESTORATION_SHAMAN_HOTS" },
+				["1"] = { ["groupId"] = "RESTORATION_SHAMAN_HOTS", ["fixedSlots"] = true },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -136,7 +136,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "RESTORATION_DRUID_HOTS" },
+				["1"] = { ["groupId"] = "RESTORATION_DRUID_HOTS", ["fixedSlots"] = true },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -198,7 +198,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -265,7 +265,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "HOLY_PALADIN_HOTS" },
+				["1"] = { ["groupId"] = "HOLY_PALADIN_HOTS", ["fixedSlots"] = true },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -326,7 +326,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -390,7 +390,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "DISCIPLINE_PRIEST_HOTS" },
+				["1"] = { ["groupId"] = "DISCIPLINE_PRIEST_HOTS", ["fixedSlots"] = true },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -455,7 +455,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "HOLY_PRIEST_HOTS" },
+				["1"] = { ["groupId"] = "HOLY_PRIEST_HOTS", ["fixedSlots"] = true },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -517,7 +517,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -580,7 +580,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MISTWEAVER_MONK_HOTS" },
+				["1"] = { ["groupId"] = "MISTWEAVER_MONK_HOTS", ["fixedSlots"] = true },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -635,7 +635,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -698,7 +698,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "PRESERVATION_EVOKER_HOTS" },
+				["1"] = { ["groupId"] = "PRESERVATION_EVOKER_HOTS", ["fixedSlots"] = true },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -757,7 +757,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -818,7 +818,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -869,7 +869,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -917,7 +917,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -967,7 +967,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -1021,7 +1021,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -1073,7 +1073,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -1122,7 +1122,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
@@ -1173,7 +1173,7 @@ VUHDO_DEFAULT_KEY_LAYOUTS = {
 		},
 		["ANCHORS"] = {
 			["set"] = {
-				["1"] = { ["groupId"] = "MY_HOTS" },
+				["1"] = { ["groupId"] = "MY_HOTS", ["fixedSlots"] = false },
 				["2"] = { ["groupId"] = "RELEVANT_DEBUFFS" },
 				["3"] = { ["groupId"] = "BIG_DEFENSIVES" },
 			},
