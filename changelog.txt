@@ -81,6 +81,7 @@ Bugfixes:
   
   
 Improvements:  
+-- Added default key layouts for all classes  
   
   
 --------------------------------------------------------------  
