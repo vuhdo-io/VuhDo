@@ -346,7 +346,7 @@ do
 	local tName;
 	local tPos;
 	function VUHDO_keyLayoutImport(aEditBoxName)
-		tImportString = _G[aEditBoxName]:GetText();
+		tImportString = VUHDO_lnfImportEditBoxGetText(_G[aEditBoxName]);
 		tImportTable = VUHDO_keyLayoutStringToTable(tImportString);
 
 		if (tImportTable == nil or tImportTable["keyLayoutVersion"] == nil or tonumber(tImportTable["keyLayoutVersion"]) == nil or 
@@ -448,6 +448,8 @@ function VUHDO_keyLayoutExportButtonShown(aEditBox)
 	tEditText = VUHDO_keyLayoutTableToString(tKeyLayout);
 
 	aEditBox:SetText(tEditText);
+	aEditBox:SetFocus();
+	aEditBox:HighlightText();
 	aEditBox:SetTextInsets(0, 10, 5, 5);
 
 	aEditBox:Show();

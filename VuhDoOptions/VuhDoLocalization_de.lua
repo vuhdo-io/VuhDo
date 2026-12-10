@@ -1900,3 +1900,5 @@ VUHDO_I18N_RESTORE_DEFAULT_KEY_LAYOUTS = "Restore Deleted";
 VUHDO_I18N_RESTORED_DEFAULT_KEY_LAYOUTS = "Restored %d default key |4layout:layouts;.";
 VUHDO_I18N_NO_DEFAULT_KEY_LAYOUTS_TO_RESTORE = "No deleted default key layouts to restore.";
 VUHDO_I18N_RESET_DEFAULT_KEY_LAYOUTS_QUESTION = "Are you sure that you want to reset all default key layouts of your class to the latest version?";
+
+VUHDO_I18N_IMPORT_STRING_PASTED = "[ %d characters pasted ]";
