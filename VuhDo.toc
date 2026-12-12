@@ -1,4 +1,4 @@
-## Interface: 120107, 120105
+## Interface: 120107
 ## AllowLoadGameType: standard
 
 ## Title: VuhDo ['vu:du:]
