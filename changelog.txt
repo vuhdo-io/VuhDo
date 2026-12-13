@@ -60,9 +60,13 @@ Known issues:
   
   
 Bugfixes:  
+-- Fixed aura anchor 'Max Display' setting when 'Fixed Slots' is off  
+-- Fixed relog in restricted content (e.g. raid combat, M+ runs, PvP instances)  
   
   
 Improvements:  
+-- Added 'Strict Order' option for list-type aura groups when fixed slots is off  
+-- Added 'PW:S & Weakened Soul (Icons)' bouquet to default Priest aura groups (Forever)  
   
   
 --------------------------------------------------------------  
