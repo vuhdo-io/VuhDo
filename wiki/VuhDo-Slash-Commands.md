@@ -196,6 +196,7 @@ Anny has put up with a lot of "just one more bug" nights so this addon could kee
 | `/vd range <unit>` | Range diagnostics | Partial | — |
 | `/vd restrict [on\|off\|status]` | Force Blizzard addon restriction CVars | — | Full UI (`on`/`off`/toggle) |
 | `/vd aura dump [unit] [indicator] [-v]` | Aura diagnostics | — | — |
+| `/vd key dump [action]` | Key binding diagnostics | Chat only | — |
 | `/vd aura migrate` | Re-run aura configuration migration | Rebuild skipped | VuhDo only |
 | `/vd aura rebuild` | Rebuild aura overlay containers | Blocked | — |
 | `/vd aura restrict [on\|off\|auto]` | Force aura rendering mode | — | Full UI (`on`/`off`/`auto`) |
@@ -247,6 +248,21 @@ Forces Blizzard **addon restriction** CVars on or off (combat/encounter/challeng
 | **Effect** | Prints compact aura container / overlay diagnostics to chat (for bug reports). |
 
 **Examples:** `/vd aura dump` · `/vd aura dump raid3 -v` · `/vd aura dump player health_bar`
+
+#### Key binding dump
+
+| | |
+|---|---|
+| **Syntax** | `/vd key` — print key command help |
+| | `/vd key dump [action]` — dump key binding diagnostics |
+| **Action** | Optional. Limits the binding, key, wheel, and button attribute sections to one bound action. Use the exact action name (not case-sensitive); spaces are fine. |
+| **Output** | Opens the **VuhDo Key Diagnostics** window. |
+| **Combat** | The window can't be opened in combat, so the output goes to chat instead. |
+| **Effect** | Lists your mouse, key, mouse wheel, and auto-fire bindings, related cast settings and Blizzard bindings, the pet spellbook, spell name resolution, and the attributes set on a unit button. |
+
+**Tip:** Hover your mouse over the frame that is misbehaving when you run the command, so that button's attributes are the ones dumped. Otherwise your own player button is used.
+
+**Examples:** `/vd key dump` · `/vd key dump Flash Heal` · `/vd key dump target`
 
 ### Aura system
 
