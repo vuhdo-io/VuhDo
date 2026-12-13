@@ -187,7 +187,7 @@ Anny has put up with a lot of "just one more bug" nights so this addon could kee
 
 > **Warning: do not run these commands unless a VuhDo developer asks you to in a support ticket or bug report.**
 >
-> They exist for diagnosing problems and developing the addon, not for everyday play. Some of them change Blizzard CVars, force VuhDo into rendering modes it would not normally use, turn on profiling that costs performance, or reload your entire UI. Running them on your own can make VuhDo behave incorrectly or slow down your game until you undo the change. When support asks you to run one, use the exact command you were given and include the chat output in your ticket.
+> They exist for diagnosing problems and developing the addon, not for everyday play. Some of them change Blizzard CVars, force VuhDo into rendering modes it would not normally use, turn on profiling that costs performance, or reload your entire UI. Running them on your own can make VuhDo behave incorrectly or slow down your game until you undo the change. When support asks you to run one, use the exact command you were given and include the output in your ticket.
 
 ### Support and developer quick reference
 
@@ -245,7 +245,9 @@ Forces Blizzard **addon restriction** CVars on or off (combat/encounter/challeng
 | **Default unit** | `player` |
 | **Arguments** | Any order. `-v` turns on verbose output. A unit ID (`player`, `target`, `raidN`, `partyN`, etc.) picks the unit. Anything else is treated as an **indicator key** to limit the output to (not case-sensitive). |
 | **Indicator keys** | `HEALTH_BAR`, `MANA_BAR`, `BACKGROUND_BAR`, `AGGRO_BAR`, `THREAT_BAR`, `MOUSEOVER_HIGHLIGHT`, `SIDE_LEFT`, `SIDE_RIGHT`, `BAR_BORDER`, `CLUSTER_BORDER`, `SWIFTMEND_INDICATOR`, `THREAT_MARK`, `DISPEL_OVERLAY` |
-| **Effect** | Prints compact aura container / overlay diagnostics to chat (for bug reports). |
+| **Output** | Opens the **VuhDo Aura Diagnostics** window. Click **Select All**, then copy the text into your ticket. |
+| **Combat** | The window can't be opened in combat, so the output goes to chat instead. |
+| **Effect** | Dumps compact aura container / overlay diagnostics (for bug reports). |
 
 **Examples:** `/vd aura dump` · `/vd aura dump raid3 -v` · `/vd aura dump player health_bar`
 
@@ -256,7 +258,7 @@ Forces Blizzard **addon restriction** CVars on or off (combat/encounter/challeng
 | **Syntax** | `/vd key` — print key command help |
 | | `/vd key dump [action]` — dump key binding diagnostics |
 | **Action** | Optional. Limits the binding, key, wheel, and button attribute sections to one bound action. Use the exact action name (not case-sensitive); spaces are fine. |
-| **Output** | Opens the **VuhDo Key Diagnostics** window. |
+| **Output** | Opens the **VuhDo Key Diagnostics** window. Click **Select All**, then copy the text into your ticket. |
 | **Combat** | The window can't be opened in combat, so the output goes to chat instead. |
 | **Effect** | Lists your mouse, key, mouse wheel, and auto-fire bindings, related cast settings and Blizzard bindings, the pet spellbook, spell name resolution, and the attributes set on a unit button. |
 
@@ -285,7 +287,7 @@ VuhDo can profile OnUpdate/OnEvent handlers, deferred tasks, table pools, semaph
 
 | | |
 |---|---|
-| `/vd prof` | Opens the profiling UI and captures a combined metrics dump |
+| `/vd prof` | Opens the **VuhDo Profiling Metrics** window with a combined metrics dump that you can copy (prints to chat in combat) |
 | `/vd prof on` | Enables handler, task, pool, and semaphore profiling |
 | `/vd prof off` | Disables all of the above |
 | `/vd prof reset` | Resets all profiling metrics (including aura container metrics) |
