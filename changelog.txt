@@ -19,7 +19,7 @@ Bugfixes:
   
   
 Improvements:  
--- Added 'Strict Order' option for list-type aura groups when fixed slots is off  
+-- Added 'Strict Order' option for list-type aura groups when 'Fixed Slots' is off  
 -- Added 'PW:S & Weakened Soul (Icons)' bouquet to default Priest aura groups (Forever)  
   
   
