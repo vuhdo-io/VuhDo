@@ -169,7 +169,7 @@ Here, you can enable or disable an anchor to toggle its icons showing. (Note tha
 
 Use the `Anchor`-dropdown to choose which Anchor to work on. Each Anchor can hold one of your [Aura Groups](#which-auras-to-track-auras--groups). 
 
-The dropdown right below lets you choose which Aura Group to display on this Anchor, with the `Group`-button taking you to the selected Aura Group's edit page.
+The dropdown right below lets you choose which Aura Group to display on this Anchor, with the `Edit`-button taking you to the selected Aura Group's edit page. If it is a default group, VuhDo first offers to create an editable copy and assign it to this Anchor.
 
 <img src="images/auras-radio-buttons.png" alt="Radio Points for Anchor Selection" width="650"/>
 

@@ -10,25 +10,16 @@ Alternatively, set the health indicator bouquet on `VuhDo Options > Panels > Ind
 
 **2. I want to track a new helpful spell aura (e.g. a HoT). How do I add it?**
 
-**2a. Are you playing on Forever? If so, do the following:**
+By default, `Anchor 1` displays HoTs. The aura group it uses depends on your class and specialization:
 
-Select the anchor being used to display HoTs from the dropdown menu under `VuhDo Options > Panels > Auras`. It's likely `Anchor 1` (the default). Then click the `Group` button to take you to the associated aura group's settings under `VuhDo Options > Auras > Groups`. Now click `Copy` to create a copy of that aura group which will allow you to edit it. Your new aura group will have the same name with a `(Copy)` suffix e.g. `My HoTs (Combat Auras) (Copy)`.
+- **Healing specs** use their own group e.g. `Holy Priest HoTs`.
+- **All other specs** use `My HoTs (Combat Auras)`.
 
-Use the `Add Spell` dropdown menu to select the new aura you want to track from the predefined list or just type the spell name or ID in the edit box. Keep in mind the spell ID or name of the actual aura (HoT) that gets placed on the unit can differ from the spell ability name.
-
-Now you'll see a new entry (row) in the list of auras. If you want to track all auras with that same name (e.g. all ranks in Forever), then be sure to click the `Spell` button on the new entry and enable the `Match by name` checkbox.
-
-Now click the `Back` button and assign your new group (e.g. `My HoTs (Combat Auras) (Copy)`) to `Anchor 1` under `VuhDo Options > Panels > Auras`.
-
-**2b. Are you playing on Retail? If so, do the following:**
-
-Go under `VuhDo Options > Auras > Groups` and select the group from the dropdown menu corresponding to your class and specialization e.g. `Holy Priest HoTs`. Now click `Copy` to create a copy of that aura group which will allow you to edit it. Your new aura group will have the same name with a `(Copy)` suffix e.g. `Holy Priest HoTs (Copy)`.
+Go under `VuhDo Options > Panels > Auras`, select the anchor being used to display HoTs from the dropdown menu (default `Anchor 1`), then click the `Edit` button. Default aura groups can't be edited, so click `Yes` on the pop-up dialog to make a copy. VuhDo assigns that new copy to that anchor and opens it for you. The copy has the same name with a `(Copy)` suffix e.g. `Holy Priest HoTs (Copy)`. If the anchor already uses one of your own aura groups, `Edit` will open it directly.
 
 Use the `Add Spell` dropdown menu to select the new aura you want to track from the predefined list or just type the spell name or ID in the edit box. Keep in mind the spell ID or name of the actual aura (HoT) that gets placed on the unit can differ from the spell ability name.
 
-Now you'll see a new entry (row) in the list of auras. If you want to track all auras with that same name, then be sure to click the `Spell` button on the new entry and enable the `Match by name` checkbox.
-
-Now go under `VuhDo Options > Panels > Auras` and assign your new group (e.g. `Holy Priest HoTs (Copy)`) to whichever anchor you are using to track your HoTs (by default this is `Anchor 1`).
+**Keep your changes after a spec swap:** when `Load Auras` is enabled (the default for new characters), loading a key layout also restores the aura anchors saved in it. Once you are happy with your new group, save your active layout under `VuhDo Options > Tools > Key Layouts`, otherwise the anchor can revert to the default group. See question 7.
 
 **3. How do I stop showing icons for debuffs on group members?**
 
@@ -58,7 +49,10 @@ Check these in order:
 
 Spell bindings are saved as a part of your `Key Layout` and not in your `Profile`. Also, if the `Load Auras` checkbox is selected under `VuhDo Options > Tools > Key Layouts > Manage Key Layouts` then your aura anchors and aura groups will also be saved and loaded as a part of your `Key Layout` and not in your `Profile`.
 
+VuhDo comes with default key layouts for every class e.g. `VuhDo: Holy Priest` or `VuhDo: Warrior (Starter)`. New characters get them assigned to their specs automatically, with `Load Auras` enabled. Each default layout also sets the aura anchors for its spec (see question 2), so changes to your anchors or aura groups only survive a spec swap once you save the layout.
+
 - **Spell bindings and Auras:** `VuhDo Options > Tools > Key Layouts`. Save a layout and tie it to the spec checkboxes on that page (`Spec 1` through `Spec 4` on Midnight; `Primary` and `Secondary` on Forever).
+- **Default layouts:** `(Update Available)` next to a layout name means a newer version of that default exists. The `Update` button replaces the layout's aura anchors, and sometimes its bindings too, with the new defaults, overwriting your own changes (the confirmation tells you which). `VuhDo Options > Tools > Reset` can reset your class's default layouts or restore ones you deleted.
 - **Panel and bar appearance:** `VuhDo Options > Tools > Profiles`. Profiles can auto-load by spec and by group size.
 
 To switch manually or via a macro: `/vd load ProfileName` or `/vd load ProfileName,LayoutName`.
