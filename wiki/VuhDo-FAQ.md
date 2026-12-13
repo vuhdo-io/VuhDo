@@ -52,7 +52,7 @@ Spell bindings are saved as a part of your `Key Layout` and not in your `Profile
 VuhDo comes with default key layouts for every class e.g. `VuhDo: Holy Priest` or `VuhDo: Warrior (Starter)`. New characters get them assigned to their specs automatically, with `Load Auras` enabled. Each default layout also sets the aura anchors for its spec (see question 2), so changes to your anchors or aura groups only survive a spec swap once you save the layout.
 
 - **Spell bindings and Auras:** `VuhDo Options > Tools > Key Layouts`. Save a layout and tie it to the spec checkboxes on that page (`Spec 1` through `Spec 4` on Midnight; `Primary` and `Secondary` on Forever).
-- **Default layouts:** `(Update Available)` next to a layout name means a newer version of that default exists. The `Update` button replaces the layout's aura anchors, and sometimes its bindings too, with the new defaults, overwriting your own changes (the confirmation tells you which). `VuhDo Options > Tools > Reset` can reset your class's default layouts or restore ones you deleted.
+- **Default layouts:** `(Update Available)` next to a layout name means a newer version of that default exists. The `Update` button replaces the layout's aura anchors and bindings with the latest defaults, overwriting your changes. `VuhDo Options > Tools > Reset` can reset your class's default layouts or restore ones you have deleted.
 - **Panel and bar appearance:** `VuhDo Options > Tools > Profiles`. Profiles can auto-load by spec and by group size.
 
 To switch manually or via a macro: `/vd load ProfileName` or `/vd load ProfileName,LayoutName`.
