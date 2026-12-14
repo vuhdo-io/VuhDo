@@ -777,8 +777,8 @@ VUHDO_I18N_TT.K720 = "勾选后，光环血条将改为垂直显示。";
 VUHDO_I18N_TT.K721 = "勾选后，将血条填充方向旋转 180 度。";
 VUHDO_I18N_TT.K722 = "勾选后，反转血条填充方向。";
 VUHDO_I18N_TT.K723 = "Check to reserve fixed slots for auras based on max columns and rows. Without fixed slots some bouquets can show more than one icon.";
-VUHDO_I18N_TT.K724 = "点击配置层数文字的字体。";
-VUHDO_I18N_TT.K725 = "点击配置计时文字的字体。";
+VUHDO_I18N_TT.K724 = "点击配置层数文字。";
+VUHDO_I18N_TT.K725 = "点击配置计时文字。";
 VUHDO_I18N_TT.K726 = "点击从列表中移除此条目。";
 VUHDO_I18N_TT.K727 = "点击将此条目上移。";
 VUHDO_I18N_TT.K728 = "点击将此条目下移。";
@@ -979,6 +979,11 @@ VUHDO_I18N_TT.K923 = "Setup sharing / communication properties for transmitting 
 VUHDO_I18N_TT.K924 = "Enable data sharing to be able to receive profile etc. data from other VuhDo users.";
 VUHDO_I18N_TT.K925 = "Maximum number of auras to display.";
 VUHDO_I18N_TT.K926 = "Check to show auras in exact list order when Fixed Slots is off.";
+VUHDO_I18N_TT.K927 = "Timer text is shown only when the remaining duration is below this value.";
+VUHDO_I18N_TT.K930 = "Select how timer text is shown.";
+VUHDO_I18N_TT.K931 = "Select how timer text is shown. Default inherits from the aura anchor.";
+VUHDO_I18N_TT.K932 = "Click to configure the timer text mode and threshold for this anchor.";
+VUHDO_I18N_TT.K933 = "Select how timer text is shown. Global inherits from Colors > Auras.";
 
 VUHDO_I18N_DEFAULT_PROFILE = "预设存档";
 VUHDO_I18N_DEFAULT_LAYOUT = "预设按键配置";
@@ -1908,3 +1913,11 @@ VUHDO_I18N_RESET_DEFAULT_KEY_LAYOUTS_QUESTION = "Are you sure that you want to r
 VUHDO_I18N_IMPORT_STRING_PASTED = "[ %d characters pasted ]";
 
 VUHDO_I18N_AURA_GROUP_STRICT_ORDER = "Strict\nOrder";
+
+VUHDO_I18N_AURA_TIMER_THRESHOLD = "Timer Threshold";
+VUHDO_I18N_DURATION_MODE = "Timer Mode";
+VUHDO_I18N_THRESHOLD = "Threshold";
+VUHDO_I18N_AURA_TIMER_TEXT = "Timer\nText";
+VUHDO_I18N_AURA_STACKS_TEXT = "Stacks\nText";
+VUHDO_I18N_AURA_TIMER_MODE = "Timer\nMode";
+VUHDO_I18N_TIMER_SETTINGS = "Timer Settings";

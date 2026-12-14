@@ -82,8 +82,16 @@ VUHDO_AURA_GROUPS_ADD_SPELL_COMBO_MODEL = { };
 VUHDO_SPELL_ENTRY_MINE = true;
 VUHDO_SPELL_ENTRY_OTHERS = false;
 VUHDO_SPELL_ENTRY_IS_NAME_MATCH = false;
-VUHDO_SPELL_ENTRY_DURATION_MODE = VUHDO_SPELL_DURATION_MODE_THRESHOLD;
+VUHDO_SPELL_ENTRY_DURATION_MODE = VUHDO_SPELL_DURATION_MODE_INHERIT;
 VUHDO_SPELL_ENTRY_TIMER_THRESHOLD = 10;
+
+VUHDO_SPELL_ENTRY_DURATION_MODE_COMBO_MODEL = {
+	{ VUHDO_SPELL_DURATION_MODE_INHERIT, VUHDO_I18N_DEFAULT },
+	{ VUHDO_SPELL_DURATION_MODE_THRESHOLD, VUHDO_I18N_THRESHOLD },
+	{ VUHDO_SPELL_DURATION_MODE_FULL, VUHDO_I18N_FULL_DURATION },
+	{ VUHDO_SPELL_DURATION_MODE_ALIVE, VUHDO_I18N_ALIVE_TIME_INLINE },
+};
+
 VUHDO_SPELL_ENTRY_GLOW_STYLE = "none";
 
 VUHDO_GLOW_STYLE_COMBO_MODEL = { };
@@ -3271,7 +3279,7 @@ function VUHDO_auraGroupsListAddSpell()
 		["isNameMatch"] = tIsNameMatch,
 		["mine"] = true,
 		["others"] = false,
-		["durationMode"] = VUHDO_SPELL_DURATION_MODE_THRESHOLD,
+		["durationMode"] = VUHDO_SPELL_DURATION_MODE_INHERIT,
 		["timerThreshold"] = 10,
 		["glowIcon"] = false,
 		["glowIconColor"] = nil,
@@ -3441,8 +3449,6 @@ local tFrame;
 local tRootPane;
 local tTitleLabel;
 local tSpellName;
-local tControl;
-local tMode;
 function VUHDO_auraGroupEntrySpellButtonClicked(aButton)
 
 	tItemPanel = aButton:GetParent();
@@ -3495,24 +3501,6 @@ function VUHDO_auraGroupEntrySpellButtonClicked(aButton)
 
 	if tRootPane then
 		VUHDO_spellEntrySettingsUpdateTimerSliderEnabled(tRootPane);
-
-		tMode = VUHDO_SPELL_ENTRY_DURATION_MODE or VUHDO_SPELL_DURATION_MODE_THRESHOLD;
-
-		tControl = _G[tRootPane:GetName() .. "FullDurationCheckButton"];
-
-		if tControl then
-			tControl:SetChecked(tMode == VUHDO_SPELL_DURATION_MODE_FULL);
-
-			VUHDO_lnfCheckButtonClicked(tControl);
-		end
-
-		tControl = _G[tRootPane:GetName() .. "AliveTimeCheckButton"];
-
-		if tControl then
-			tControl:SetChecked(tMode == VUHDO_SPELL_DURATION_MODE_ALIVE);
-
-			VUHDO_lnfCheckButtonClicked(tControl);
-		end
 	end
 
 	return;
@@ -3533,7 +3521,7 @@ function VUHDO_spellEntrySettingsInitFromEntry(anEntry)
 	VUHDO_SPELL_ENTRY_IS_NAME_MATCH = tEntry["isNameMatch"] == true;
 	sSpellEntryIsNumeric = type(tEntry["value"]) == "number";
 
-	VUHDO_SPELL_ENTRY_DURATION_MODE = tEntry["durationMode"] or VUHDO_SPELL_DURATION_MODE_THRESHOLD;
+	VUHDO_SPELL_ENTRY_DURATION_MODE = tEntry["durationMode"] or VUHDO_SPELL_DURATION_MODE_INHERIT;
 	VUHDO_SPELL_ENTRY_TIMER_THRESHOLD = tEntry["timerThreshold"] or 10;
 	VUHDO_SPELL_ENTRY_GLOW_STYLE = tEntry["glowIconStyle"] or (tEntry["glowIcon"] == true and VUHDO_DEFAULT_AURA_GLOW_STYLE or "none");
 
@@ -3651,48 +3639,9 @@ end
 
 
 --
-local tButton;
-local tRootPane;
-local tFullDuration;
-local tAliveTime;
-local tNewChecked;
-function VUHDO_spellEntryDurationModeClicked(aButton)
+function VUHDO_spellEntryDurationModeChanged(aRootPane)
 
-	tButton = aButton;
-	tRootPane = tButton:GetParent();
-
-	if not tRootPane then
-		return;
-	end
-
-	tFullDuration = _G[tRootPane:GetName() .. "FullDurationCheckButton"];
-	tAliveTime = _G[tRootPane:GetName() .. "AliveTimeCheckButton"];
-
-	if not tFullDuration or not tAliveTime then
-		return;
-	end
-
-	tNewChecked = tButton:GetChecked();
-
-	if tButton == tFullDuration then
-		if tNewChecked then
-			tAliveTime:SetChecked(false);
-			VUHDO_SPELL_ENTRY_DURATION_MODE = VUHDO_SPELL_DURATION_MODE_FULL;
-		else
-			VUHDO_SPELL_ENTRY_DURATION_MODE = VUHDO_SPELL_DURATION_MODE_THRESHOLD;
-		end
-	else
-		if tNewChecked then
-			tFullDuration:SetChecked(false);
-			VUHDO_SPELL_ENTRY_DURATION_MODE = VUHDO_SPELL_DURATION_MODE_ALIVE;
-		else
-			VUHDO_SPELL_ENTRY_DURATION_MODE = VUHDO_SPELL_DURATION_MODE_THRESHOLD;
-		end
-	end
-
-	VUHDO_lnfCheckButtonClicked(tFullDuration);
-	VUHDO_lnfCheckButtonClicked(tAliveTime);
-	VUHDO_spellEntrySettingsUpdateTimerSliderEnabled(tRootPane);
+	VUHDO_spellEntrySettingsUpdateTimerSliderEnabled(aRootPane);
 	VUHDO_spellEntrySettingsChanged();
 
 	return;
@@ -3704,7 +3653,6 @@ end
 --
 local tRootPane;
 local tControl;
-local tMode;
 local function VUHDO_initSpellEntrySettingsFromModel(aFrame)
 
 	if not aFrame then
@@ -3736,22 +3684,10 @@ local function VUHDO_initSpellEntrySettingsFromModel(aFrame)
 		tControl:SetShown(sSpellEntryIsNumeric);
 	end
 
-	tControl = _G[tRootPane:GetName() .. "FullDurationCheckButton"];
+	tControl = _G[tRootPane:GetName() .. "DurationModeCombo"];
 
 	if tControl then
-		tMode = VUHDO_SPELL_ENTRY_DURATION_MODE or VUHDO_SPELL_DURATION_MODE_THRESHOLD;
-
-		tControl:SetChecked(tMode == VUHDO_SPELL_DURATION_MODE_FULL);
-		VUHDO_lnfCheckButtonClicked(tControl);
-	end
-
-	tControl = _G[tRootPane:GetName() .. "AliveTimeCheckButton"];
-
-	if tControl then
-		tMode = VUHDO_SPELL_ENTRY_DURATION_MODE or VUHDO_SPELL_DURATION_MODE_THRESHOLD;
-
-		tControl:SetChecked(tMode == VUHDO_SPELL_DURATION_MODE_ALIVE);
-		VUHDO_lnfCheckButtonClicked(tControl);
+		VUHDO_lnfComboBoxInitFromModel(tControl);
 	end
 
 	VUHDO_spellEntrySettingsUpdateTimerSliderEnabled(tRootPane);

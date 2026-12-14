@@ -779,8 +779,8 @@ VUHDO_I18N_TT.K720 = "Check to orient aura bars vertically instead of horizontal
 VUHDO_I18N_TT.K721 = "Check to rotate the bar fill direction by 180 degrees.";
 VUHDO_I18N_TT.K722 = "Check to invert the bar fill direction.";
 VUHDO_I18N_TT.K723 = "Check to reserve fixed slots for auras based on max columns and rows. Without fixed slots some bouquets can show more than one icon.";
-VUHDO_I18N_TT.K724 = "Click to configure the font for stack count text.";
-VUHDO_I18N_TT.K725 = "Click to configure the font for timer text.";
+VUHDO_I18N_TT.K724 = "Click to configure the stack count text.";
+VUHDO_I18N_TT.K725 = "Click to configure the timer text.";
 VUHDO_I18N_TT.K726 = "Click to remove this entry from the list.";
 VUHDO_I18N_TT.K727 = "Click to move this entry up in the list.";
 VUHDO_I18N_TT.K728 = "Click to move this entry down in the list.";
@@ -981,6 +981,11 @@ VUHDO_I18N_TT.K923 = "Setup sharing / communication properties for transmitting 
 VUHDO_I18N_TT.K924 = "Enable data sharing to be able to receive profile etc. data from other VuhDo users.";
 VUHDO_I18N_TT.K925 = "Maximum number of auras to display.";
 VUHDO_I18N_TT.K926 = "Check to show auras in exact list order when Fixed Slots is off.";
+VUHDO_I18N_TT.K927 = "Timer text is shown only when the remaining duration is below this value.";
+VUHDO_I18N_TT.K930 = "Select how timer text is shown.";
+VUHDO_I18N_TT.K931 = "Select how timer text is shown. Default inherits from the aura anchor.";
+VUHDO_I18N_TT.K932 = "Click to configure the timer text mode and threshold for this anchor.";
+VUHDO_I18N_TT.K933 = "Select how timer text is shown. Global inherits from Colors > Auras.";
 
 VUHDO_I18N_DEFAULT_PROFILE = "기본 프로필";
 VUHDO_I18N_DEFAULT_LAYOUT = "기본 배치";
@@ -1910,3 +1915,11 @@ VUHDO_I18N_RESET_DEFAULT_KEY_LAYOUTS_QUESTION = "Are you sure that you want to r
 VUHDO_I18N_IMPORT_STRING_PASTED = "[ %d characters pasted ]";
 
 VUHDO_I18N_AURA_GROUP_STRICT_ORDER = "Strict\nOrder";
+
+VUHDO_I18N_AURA_TIMER_THRESHOLD = "Timer Threshold";
+VUHDO_I18N_DURATION_MODE = "Timer Mode";
+VUHDO_I18N_THRESHOLD = "Threshold";
+VUHDO_I18N_AURA_TIMER_TEXT = "Timer\nText";
+VUHDO_I18N_AURA_STACKS_TEXT = "Stacks\nText";
+VUHDO_I18N_AURA_TIMER_MODE = "Timer\nMode";
+VUHDO_I18N_TIMER_SETTINGS = "Timer Settings";

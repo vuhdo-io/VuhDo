@@ -17,6 +17,7 @@ Bugfixes:
   
   
 Improvements:  
+-- Added aura timer mode and threshold  
   
   
 --------------------------------------------------------------  

@@ -92,7 +92,7 @@ local VUHDO_ACTIVE_AURA_FILTERS = VUHDO_ACTIVE_AURA_FILTERS;
 VUHDO_AURA_SPELL_TO_BOUQUETS = VUHDO_AURA_SPELL_TO_BOUQUETS or { };
 local VUHDO_AURA_SPELL_TO_BOUQUETS = VUHDO_AURA_SPELL_TO_BOUQUETS;
 
-VUHDO_AURA_MIGRATION_VERSION = 12;
+VUHDO_AURA_MIGRATION_VERSION = 13;
 local VUHDO_AURA_MIGRATION_VERSION = VUHDO_AURA_MIGRATION_VERSION;
 
 VUHDO_AURA_GROUP_COLOR_OFF = 1;
@@ -1737,6 +1737,63 @@ function VUHDO_resolveAuraTriState(anAnchorValue, aFieldName)
 	end
 
 	return VUHDO_DEFAULT_AURA_DEFAULTS[aFieldName];
+
+end
+
+
+
+do
+	--
+	local tTimerThreshold;
+	function VUHDO_resolveAuraTimerThreshold(anAnchorDurationMode, anAnchorTimerThreshold)
+
+		tTimerThreshold = anAnchorDurationMode == VUHDO_SPELL_DURATION_MODE_THRESHOLD and anAnchorTimerThreshold;
+
+		if not tTimerThreshold then
+			tTimerThreshold = ((VUHDO_PANEL_SETUP or sEmpty)["AURA_DEFAULTS"] or sEmpty)["timerThreshold"] or VUHDO_DEFAULT_AURA_DEFAULTS["timerThreshold"];
+		end
+
+		return tTimerThreshold - 0.01;
+
+	end
+end
+
+
+
+--
+function VUHDO_resolveAuraDurationMode(anAnchorDurationMode)
+
+	if anAnchorDurationMode and anAnchorDurationMode ~= VUHDO_SPELL_DURATION_MODE_INHERIT then
+		return anAnchorDurationMode;
+	end
+
+	return ((VUHDO_PANEL_SETUP or sEmpty)["AURA_DEFAULTS"] or sEmpty)["durationMode"] or VUHDO_DEFAULT_AURA_DEFAULTS["durationMode"];
+
+end
+
+
+
+--
+function VUHDO_getAuraListEntryTimerThreshold(anEntry)
+
+	if anEntry["durationMode"] == VUHDO_SPELL_DURATION_MODE_THRESHOLD and anEntry["timerThreshold"] then
+		return anEntry["timerThreshold"] - 0.01;
+	end
+
+	return nil;
+
+end
+
+
+
+--
+function VUHDO_getAuraListEntryDurationMode(anEntry)
+
+	if anEntry["durationMode"] == VUHDO_SPELL_DURATION_MODE_INHERIT then
+		return nil;
+	end
+
+	return anEntry["durationMode"];
 
 end
 
@@ -3487,6 +3544,115 @@ end
 
 do
 	--
+	local tDurationMode;
+	local tTimerThreshold;
+	local tEntryDurationMode;
+	local tEntryTimerThreshold;
+	local tHasSpellEntry;
+	local function VUHDO_getCommonSpellEntryTimerSettings(aGroup)
+
+		if not aGroup or aGroup["type"] ~= VUHDO_AURA_GROUP_TYPE_LIST then
+			return nil, nil;
+		end
+
+		tDurationMode = nil;
+		tTimerThreshold = nil;
+		tHasSpellEntry = false;
+
+		for _, tEntry in ipairs(aGroup["entries"] or sEmpty) do
+			if tEntry["entryType"] == VUHDO_AURA_LIST_ENTRY_SPELL then
+				tEntryDurationMode = tEntry["durationMode"];
+				tEntryTimerThreshold = tEntry["timerThreshold"];
+
+				if not tHasSpellEntry then
+					tHasSpellEntry = true;
+
+					tDurationMode = tEntryDurationMode;
+					tTimerThreshold = tEntryTimerThreshold;
+				elseif tDurationMode ~= tEntryDurationMode or tTimerThreshold ~= tEntryTimerThreshold then
+					return nil, nil;
+				end
+			end
+		end
+
+		return tDurationMode, tTimerThreshold;
+
+	end
+
+
+
+	--
+	local tPanelSetup;
+	local tAuraGroups;
+	local tAnchors;
+	local tCommonDurationMode;
+	local tCommonTimerThreshold;
+	function VUHDO_migrateAuraAnchorTimerSettings()
+
+		tPanelSetup = _G["VUHDO_PANEL_SETUP"];
+
+		if not tPanelSetup then
+			return;
+		end
+
+		tAuraGroups = (_G["VUHDO_CONFIG"] or sEmpty)["AURA_GROUPS"] or sEmpty;
+
+		for tPanelNum = 1, VUHDO_MAX_PANELS do
+			tAnchors = tPanelSetup[tPanelNum] and tPanelSetup[tPanelNum]["AURA_ANCHORS"];
+
+			for _, tAnchor in pairs(tAnchors or sEmpty) do
+				tCommonDurationMode, tCommonTimerThreshold = VUHDO_getCommonSpellEntryTimerSettings(tAuraGroups[tAnchor["groupId"]]);
+
+				if tAnchor["durationMode"] == nil then
+					if tCommonDurationMode == VUHDO_SPELL_DURATION_MODE_FULL or tCommonDurationMode == VUHDO_SPELL_DURATION_MODE_ALIVE then
+						tAnchor["durationMode"] = tCommonDurationMode;
+					elseif tCommonDurationMode == VUHDO_SPELL_DURATION_MODE_THRESHOLD and tCommonTimerThreshold
+						and tCommonTimerThreshold ~= _G["VUHDO_DEFAULT_AURA_DEFAULTS"]["timerThreshold"] then
+						tAnchor["durationMode"] = VUHDO_SPELL_DURATION_MODE_THRESHOLD;
+						tAnchor["timerThreshold"] = tCommonTimerThreshold;
+					else
+						tAnchor["durationMode"] = VUHDO_SPELL_DURATION_MODE_INHERIT;
+					end
+				end
+
+				if tAnchor["timerThreshold"] == nil then
+					tAnchor["timerThreshold"] = _G["VUHDO_DEFAULT_AURA_DEFAULTS"]["timerThreshold"];
+				end
+			end
+		end
+
+		return;
+
+	end
+end
+
+
+
+do
+	--
+	local tAuraGroups;
+	function VUHDO_migrateAuraSpellEntryTimerSettings()
+
+		tAuraGroups = (_G["VUHDO_CONFIG"] or sEmpty)["AURA_GROUPS"] or sEmpty;
+
+		for _, tGroup in pairs(tAuraGroups) do
+			for _, tEntry in ipairs(tGroup["entries"] or sEmpty) do
+				if tEntry["entryType"] == VUHDO_AURA_LIST_ENTRY_SPELL and tEntry["durationMode"] == VUHDO_SPELL_DURATION_MODE_THRESHOLD
+					and tEntry["timerThreshold"] == _G["VUHDO_DEFAULT_AURA_DEFAULTS"]["timerThreshold"] then
+					tEntry["durationMode"] = VUHDO_SPELL_DURATION_MODE_INHERIT;
+				end
+			end
+		end
+
+		return;
+
+	end
+end
+
+
+
+do
+	--
 	local tDebuff;
 	local tAuraAnchors;
 	local tPoint;
@@ -4063,8 +4229,10 @@ do
 			VUHDO_migrateAuraIgnoreListInvalidKeys();
 		end
 
-		if tCurrentMigrationVersion < 12 then
+		if tCurrentMigrationVersion < 13 then
 			VUHDO_migrateAuraDefaultsMissingKeys();
+			VUHDO_migrateAuraAnchorTimerSettings();
+			VUHDO_migrateAuraSpellEntryTimerSettings();
 		end
 
 		tPanelSetup["AURA_MIGRATION_VERSION"] = VUHDO_AURA_MIGRATION_VERSION;

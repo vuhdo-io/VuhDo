@@ -1549,7 +1549,7 @@
 								</Scripts>
 							</CheckButton>
 
-							<Frame name="$parentTimerTextLabel" inherits="VuhDoLabelFrameTemplate">
+							<Frame name="$parentDurationModeLabel" inherits="VuhDoLabelFrameTemplate">
 								<Size>
 									<AbsDimension x="58" y="18" />
 								</Size>
@@ -1562,72 +1562,53 @@
 								</Anchors>
 								<Layers>
 									<Layer>
-										<FontString name="$parentLabel" text="VUHDO_I18N_TIMER_TEXT" inherits="VuDoDefaultFontTemplate">
+										<FontString name="$parentLabel" text="VUHDO_I18N_DURATION_MODE" inherits="VuDoDefaultFontTemplate">
 										</FontString>
 									</Layer>
 								</Layers>
 							</Frame>
 
-							<CheckButton name="$parentFullDurationCheckButton" text="VUHDO_I18N_FULL_DURATION" inherits="VuhDoCheckButtonTemplate">
+							<Button name="$parentDurationModeCombo" inherits="VuhDoComboBoxTemplate">
 								<Size>
-									<AbsDimension x="108" y="32" />
+									<AbsDimension x="150" y="24" />
 								</Size>
 								<Anchors>
-									<Anchor point="TOPLEFT" relativeTo="$parentTimerTextLabel" relativePoint="BOTTOMLEFT">
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationModeLabel" relativePoint="BOTTOMLEFT">
 										<Offset>
-											<AbsDimension x="2" y="-4" />
+											<AbsDimension x="2" y="-8" />
 										</Offset>
 									</Anchor>
 								</Anchors>
 								<Scripts>
 									<OnLoad>
-										VUHDO_lnfCheckButtonOnLoad(self);
-										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K762);
-									</OnLoad>
-									<OnClick>
-										VUHDO_spellEntryDurationModeClicked(self);
-									</OnClick>
-								</Scripts>
-							</CheckButton>
+										VUHDO_setComboModel(self, "VUHDO_SPELL_ENTRY_DURATION_MODE", VUHDO_SPELL_ENTRY_DURATION_MODE_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K931);
 
-							<CheckButton name="$parentAliveTimeCheckButton" text="VUHDO_I18N_ALIVE_TIME_INLINE" inherits="VuhDoCheckButtonTemplate">
-								<Size>
-									<AbsDimension x="108" y="32" />
-								</Size>
-								<Anchors>
-									<Anchor point="TOPLEFT" relativeTo="$parentFullDurationCheckButton" relativePoint="TOPRIGHT">
-										<Offset>
-											<AbsDimension x="8" y="0" />
-										</Offset>
-									</Anchor>
-								</Anchors>
-								<Scripts>
-									<OnLoad>
-										VUHDO_lnfCheckButtonOnLoad(self);
-										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K763);
+										self:SetAttribute("custom_function_post", VUHDO_spellEntryDurationModeChanged);
 									</OnLoad>
-									<OnClick>
-										VUHDO_spellEntryDurationModeClicked(self);
-									</OnClick>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
 								</Scripts>
-							</CheckButton>
+							</Button>
 
 							<Frame name="$parentTimerThresholdSlider" inherits="VuhDoHSliderTemplate">
 								<Size>
 									<AbsDimension x="200" y="50" />
 								</Size>
 								<Anchors>
-									<Anchor point="TOPLEFT" relativeTo="$parentAliveTimeCheckButton" relativePoint="TOPRIGHT">
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationModeCombo" relativePoint="TOPRIGHT">
 										<Offset>
-											<AbsDimension x="8" y="4" />
+											<AbsDimension x="8" y="8" />
 										</Offset>
 									</Anchor>
 								</Anchors>
 								<Scripts>
 									<OnLoad>
 										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_TIMER_THRESHOLD");
-										VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_TIMER_THRESHOLD, 1, 30, " " .. VUHDO_I18N_SECS, 1);
-										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K764);
+										VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_AURA_TIMER_THRESHOLD, 1, 30, " " .. VUHDO_I18N_SECS, 1);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K927);
 
 										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
 									</OnLoad>
@@ -1639,9 +1620,9 @@
 									<AbsDimension x="62" y="18" />
 								</Size>
 								<Anchors>
-									<Anchor point="TOPLEFT" relativeTo="$parentFullDurationCheckButton" relativePoint="BOTTOMLEFT">
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationModeCombo" relativePoint="BOTTOMLEFT">
 										<Offset>
-											<AbsDimension x="0" y="-4" />
+											<AbsDimension x="0" y="-8" />
 										</Offset>
 									</Anchor>
 								</Anchors>
