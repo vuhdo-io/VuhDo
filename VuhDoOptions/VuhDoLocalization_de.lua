@@ -973,16 +973,16 @@ VUHDO_I18N_TT.K918 = "Global aura display defaults";
 VUHDO_I18N_TT.K919 = "Per-type filtering not available in 12.x";
 VUHDO_I18N_TT.K920 = "Configure aura groups";
 VUHDO_I18N_TT.K921 = "Global aura ignore list";
-VUHDO_I18N_TT.K922 = "Configure aura anchors for this panel";
+VUHDO_I18N_TT.K922 = "Auren-Ankerpunkte für dieses Fenster anpassen.";
 VUHDO_I18N_TT.K923 = "Setup sharing / communication properties for transmitting data from other VuhDo users.";
-VUHDO_I18N_TT.K924 = "Enable data sharing to be able to receive profile etc. data from other VuhDo users.";
-VUHDO_I18N_TT.K925 = "Maximum number of auras to display.";
-VUHDO_I18N_TT.K926 = "Check to show auras in exact list order when Fixed Slots is off.";
-VUHDO_I18N_TT.K927 = "Timer text is shown only when the remaining duration is below this value.";
-VUHDO_I18N_TT.K930 = "Select how timer text is shown.";
-VUHDO_I18N_TT.K931 = "Select how timer text is shown. Default inherits from the aura anchor.";
-VUHDO_I18N_TT.K932 = "Click to configure the timer text mode and threshold for this anchor.";
-VUHDO_I18N_TT.K933 = "Select how timer text is shown. Global inherits from Colors > Auras.";
+VUHDO_I18N_TT.K924 = "Aktivieren Sie das Teilen von Daten, damit andere VuhDo-Nutzende Ihnen z.B. Profile senden können.";
+VUHDO_I18N_TT.K925 = "Maximale Anzahl an Auren, die angezeigt werden sollen.";
+VUHDO_I18N_TT.K926 = "Wählen Sie diese Option, um Auren in der in der Liste angegebenen Reihenfolge anzuzeigen, wenn \"Fixierte Symbole\" aktiviert ist.";
+VUHDO_I18N_TT.K927 = "Timer Text wird nur angezeigt, wenn die verbleibende Dauer unter dem angegebenen Wert liegt.";
+VUHDO_I18N_TT.K930 = "Einstellen, wie der Timer Text angezeigt wird.";
+VUHDO_I18N_TT.K931 = "Einstellen, wie der Timer Text angezeigt wird. Erbt standardmäßig die Einstellungen des Ankerpunkts.";
+VUHDO_I18N_TT.K932 = "Klicken Sie hier, um den Timer Text Modus und Schwellenwert für diesen Ankerpunkt einzustellen.";
+VUHDO_I18N_TT.K933 = "Wählen Sie, wie der Timer Text angezeigt wird. Global verwendet die Einstellungen aus Farben > Auren.";
 
 VUHDO_I18N_DEFAULT_PROFILE = "Standardprofil";
 VUHDO_I18N_DEFAULT_LAYOUT = "Standard\nTastenbelegung";
@@ -1910,12 +1910,14 @@ VUHDO_I18N_RESET_DEFAULT_KEY_LAYOUTS_QUESTION = "Sicher, dass Sie alle Standard-
 
 VUHDO_I18N_IMPORT_STRING_PASTED = "[ %d Zeichen eingefügt ]";
 
-VUHDO_I18N_AURA_GROUP_STRICT_ORDER = "Strict\nOrder";
+VUHDO_I18N_AURA_GROUP_STRICT_ORDER = "Feste\nReihenfolg.";
 
-VUHDO_I18N_AURA_TIMER_THRESHOLD = "Timer Threshold";
-VUHDO_I18N_DURATION_MODE = "Timer Mode";
-VUHDO_I18N_THRESHOLD = "Threshold";
+VUHDO_I18N_AURA_TIMER_THRESHOLD = "Timer-Schwellenwert";
+VUHDO_I18N_DURATION_MODE = "Timer-Modus";
+VUHDO_I18N_THRESHOLD = "Schwellenwert";
 VUHDO_I18N_AURA_TIMER_TEXT = "Timer\nText";
-VUHDO_I18N_AURA_STACKS_TEXT = "Stacks\nText";
-VUHDO_I18N_AURA_TIMER_MODE = "Timer\nMode";
-VUHDO_I18N_TIMER_SETTINGS = "Timer Settings";
+VUHDO_I18N_AURA_STACKS_TEXT = "Stapel\nText";
+VUHDO_I18N_AURA_TIMER_MODE = "Timer\nModus";
+VUHDO_I18N_TIMER_SETTINGS = "Timer-Einstellungen";
+
+VUHDO_I18N_NEW_GROUP = "Neue Gruppe";
