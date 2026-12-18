@@ -92,7 +92,7 @@ local VUHDO_ACTIVE_AURA_FILTERS = VUHDO_ACTIVE_AURA_FILTERS;
 VUHDO_AURA_SPELL_TO_BOUQUETS = VUHDO_AURA_SPELL_TO_BOUQUETS or { };
 local VUHDO_AURA_SPELL_TO_BOUQUETS = VUHDO_AURA_SPELL_TO_BOUQUETS;
 
-VUHDO_AURA_MIGRATION_VERSION = 13;
+VUHDO_AURA_MIGRATION_VERSION = 14;
 local VUHDO_AURA_MIGRATION_VERSION = VUHDO_AURA_MIGRATION_VERSION;
 
 VUHDO_AURA_GROUP_COLOR_OFF = 1;
@@ -3653,6 +3653,89 @@ end
 
 do
 	--
+	local tGroupId;
+	local tGroup;
+	local tIsChanged;
+	local function VUHDO_clearAuraAnchorsHotListFixedSlots(aAuraAnchors, aAuraGroups, aDefaultGroups)
+
+		tIsChanged = false;
+
+		for _, tAnchor in pairs(aAuraAnchors or sEmpty) do
+			tGroupId = tAnchor["groupId"];
+
+			if tAnchor["fixedSlots"] and ("MY_HOTS" == tGroupId or "ALL_HOTS" == tGroupId) then
+				tGroup = aAuraGroups[tGroupId] or aDefaultGroups[tGroupId];
+
+				if tGroup and tGroup["type"] == VUHDO_AURA_GROUP_TYPE_LIST then
+					tAnchor["fixedSlots"] = false;
+
+					tIsChanged = true;
+				end
+			end
+		end
+
+		return tIsChanged;
+
+	end
+
+
+
+	--
+	local tPanelSetup;
+	local tAuraGroups;
+	local tDefaultGroups;
+	local tProfilePanelSetup;
+	local tLayoutAnchors;
+	local tIsProfileChanged;
+	function VUHDO_migrateAuraAnchorHotListFixedSlots()
+
+		tPanelSetup = _G["VUHDO_PANEL_SETUP"];
+
+		if not tPanelSetup then
+			return;
+		end
+
+		tAuraGroups = (_G["VUHDO_CONFIG"] or sEmpty)["AURA_GROUPS"] or sEmpty;
+		tDefaultGroups = _G["VUHDO_DEFAULT_AURA_GROUPS"] or sEmpty;
+
+		for tPanelNum = 1, VUHDO_MAX_PANELS do
+			VUHDO_clearAuraAnchorsHotListFixedSlots((tPanelSetup[tPanelNum] or sEmpty)["AURA_ANCHORS"], tAuraGroups, tDefaultGroups);
+		end
+
+		for _, tProfile in pairs(_G["VUHDO_PROFILES"] or sEmpty) do
+			tProfilePanelSetup = VUHDO_decompressIfCompressed(tProfile["PANEL_SETUP"]) or sEmpty;
+			tIsProfileChanged = false;
+
+			for tPanelNum = 1, VUHDO_MAX_PANELS do
+				if VUHDO_clearAuraAnchorsHotListFixedSlots((tProfilePanelSetup[tPanelNum] or sEmpty)["AURA_ANCHORS"], tAuraGroups, tDefaultGroups) then
+					tIsProfileChanged = true;
+				end
+			end
+
+			if tIsProfileChanged and "string" == type(tProfile["PANEL_SETUP"]) then
+				tProfile["PANEL_SETUP"] = VUHDO_compressTable(tProfilePanelSetup);
+			end
+		end
+
+		for _, tLayout in pairs(_G["VUHDO_SPELL_LAYOUTS"] or sEmpty) do
+			for tPanelNum, tStoredAnchors in pairs(tLayout["AURAS"] or sEmpty) do
+				tLayoutAnchors = VUHDO_decompressOrCopy(tStoredAnchors);
+
+				if VUHDO_clearAuraAnchorsHotListFixedSlots(tLayoutAnchors, tAuraGroups, tDefaultGroups) then
+					tLayout["AURAS"][tPanelNum] = VUHDO_compressTable(tLayoutAnchors);
+				end
+			end
+		end
+
+		return;
+
+	end
+end
+
+
+
+do
+	--
 	local tDebuff;
 	local tAuraAnchors;
 	local tPoint;
@@ -4233,6 +4316,10 @@ do
 			VUHDO_migrateAuraDefaultsMissingKeys();
 			VUHDO_migrateAuraAnchorTimerSettings();
 			VUHDO_migrateAuraSpellEntryTimerSettings();
+		end
+
+		if tCurrentMigrationVersion < 14 then
+			VUHDO_migrateAuraAnchorHotListFixedSlots();
 		end
 
 		tPanelSetup["AURA_MIGRATION_VERSION"] = VUHDO_AURA_MIGRATION_VERSION;
