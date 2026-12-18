@@ -2158,7 +2158,7 @@ function VUHDO_auraGroupsOnNewGroup()
 		["glowBarColor"] = nil,
 		["enabled"] = true,
 		["unitScope"] = VUHDO_AURA_GROUP_UNIT_SCOPE_FRIENDLY,
-		["displayName"] = VUHDO_ensureUniqueAuraGroupDisplayName(VUHDO_I18N_NEW .. " " .. VUHDO_I18N_GROUP),
+		["displayName"] = VUHDO_ensureUniqueAuraGroupDisplayName(VUHDO_I18N_NEW_GROUP),
 		["isHarmful"] = false,
 		["sound"] = nil,
 	};
