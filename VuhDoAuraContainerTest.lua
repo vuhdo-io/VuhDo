@@ -1561,6 +1561,10 @@ do
 
 		VUHDO_dumpAuraPanelAnchors();
 
+		if not sAuraDiagIndicator then
+			VUHDO_dumpAuraSoundDiagnostics(aUnit);
+		end
+
 		tButtons = VUHDO_getUnitButtonsSafe(aUnit);
 
 		if not tButtons or not next(tButtons) then
