@@ -64,6 +64,7 @@ Bugfixes:
   
 Improvements:  
 -- Added aura timer mode and threshold  
+-- Added per trigger aura group sounds with per spell overrides  
   
   
 --------------------------------------------------------------  
