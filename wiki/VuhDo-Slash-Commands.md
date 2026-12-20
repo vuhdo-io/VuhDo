@@ -245,13 +245,13 @@ Forces Blizzard **addon restriction** CVars on or off (combat/encounter/challeng
 | **Default unit** | `player` |
 | **Arguments** | Any order. `-v` turns on verbose output. A unit ID (`player`, `target`, `raidN`, `partyN`, etc.) picks the unit. Anything else is treated as an **indicator key** to limit the output to (not case-sensitive). |
 | **Indicator keys** | `HEALTH_BAR`, `MANA_BAR`, `BACKGROUND_BAR`, `AGGRO_BAR`, `THREAT_BAR`, `MOUSEOVER_HIGHLIGHT`, `SIDE_LEFT`, `SIDE_RIGHT`, `BAR_BORDER`, `CLUSTER_BORDER`, `SWIFTMEND_INDICATOR`, `THREAT_MARK`, `DISPEL_OVERLAY` |
-| **Output** | Opens the **VuhDo Aura Diagnostics** window. Click **Select All**, then copy the text into your ticket. |
-| **Combat** | The window can't be opened in combat, so the output goes to chat instead. |
-| **Effect** | Dumps compact aura container / overlay diagnostics (for bug reports). Unless you limit the output to an indicator, it also lists the aura sound state: `auraSounds` (mode, restriction, pending work, counts), `soundLuaGroup` (groups handled by the addon's own sound path) and `nativeSound` (every native sound registered for the unit, with the aura group it comes from). |
+| **Output** | Opens the **VuhDo Aura Diagnostics** window. Click **Select All**, then copy the text into your ticket. In restricted content, values hidden by Blizzard show as `<secret value>` in the text. They cannot be copied, so the window has a **Secret values** pane at the bottom that lists every secret value along with where it came from.  These must be screenshotted and the resulting image attached to your ticket. |
+| **Combat** | The window can't be opened in combat, so the output will go to the chat window instead. |
+| **Effect** | Dumps aura container / overlay diagnostics (for bug reports) as an indented report. |
 
 **Examples:** `/vd aura dump` · `/vd aura dump raid3 -v` · `/vd aura dump player health_bar`
 
-**Tip:** If an aura plays an unexpected sound, run `/vd aura dump player` and look at the `nativeSound` lines. Each line shows the spell, the trigger (`sound` = aura added, `soundStacks`, `soundRemoved`) and the name of the aura group that registered it. This way you can find a group (for example a test group) that has a sound set.
+**Tip:** If an aura plays an unexpected sound, run `/vd aura dump player` and look under `Native sounds registered for player` in the `Aura sounds` section. Each line shows the spell, the trigger (`aura added`, `stacks changed` or `aura removed`) and the name of the aura group it comes from (`from group`). This way you can find a group (for example a test group) that has a sound set.
 
 #### Key binding dump
 

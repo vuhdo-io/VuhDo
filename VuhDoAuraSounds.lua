@@ -2,6 +2,7 @@ local _;
 
 local pairs = pairs;
 local ipairs = ipairs;
+local tostring = tostring;
 local min = math.min;
 local max = math.max;
 local twipe = table.wipe;
@@ -19,6 +20,8 @@ local IsAddOnRestrictionActive = C_RestrictedActions and C_RestrictedActions.IsA
 local AddOnRestrictionType = Enum and Enum.AddOnRestrictionType;
 local UnitAuraSoundTrigger = Enum and Enum.UnitAuraSoundTrigger;
 
+local VUHDO_AURA_SOUND_TRIGGER_LABELS = { "aura added", "stacks changed", "aura removed" };
+
 local VUHDO_CONFIG;
 local VUHDO_RAID;
 local VUHDO_AURA_GROUPS;
@@ -34,7 +37,8 @@ local VUHDO_DEFAULT_SOUND_CHANNEL;
 
 local VUHDO_isConfigDemoUsers;
 local VUHDO_getAuraGroupDisplayName;
-local VUHDO_auraDiagLine;
+local VUHDO_auraDiagEmitSection;
+local VUHDO_auraDiagEmitItem;
 local VUHDO_appendAuraSoundMatcherFromListGroup;
 local VUHDO_getAuraGroup;
 local VUHDO_getAuraGroupForUnit;
@@ -95,7 +99,8 @@ function VUHDO_auraSoundsInitLocalOverrides()
 
 	VUHDO_isConfigDemoUsers = _G["VUHDO_isConfigDemoUsers"];
 	VUHDO_getAuraGroupDisplayName = _G["VUHDO_getAuraGroupDisplayName"];
-	VUHDO_auraDiagLine = _G["VUHDO_auraDiagLine"];
+	VUHDO_auraDiagEmitSection = _G["VUHDO_auraDiagEmitSection"];
+	VUHDO_auraDiagEmitItem = _G["VUHDO_auraDiagEmitItem"];
 	VUHDO_appendAuraSoundMatcherFromListGroup = _G["VUHDO_appendAuraSoundMatcherFromListGroup"];
 	VUHDO_getAuraGroup = _G["VUHDO_getAuraGroup"];
 	VUHDO_getAuraGroupForUnit = _G["VUHDO_getAuraGroupForUnit"];
@@ -425,6 +430,7 @@ do
 	local tRegistrationCount;
 	local tGroupId;
 	local tGroup;
+	local tSoundCount;
 	function VUHDO_dumpAuraSoundDiagnostics(aUnit)
 
 		tPendingUnitCount = 0;
@@ -443,39 +449,51 @@ do
 			tRegistrationCount = tRegistrationCount + 1;
 		end
 
-		VUHDO_auraDiagLine("auraSounds",
-			"containers", VUHDO_isAuraModeContainers(),
-			"nativeRestricted", VUHDO_isNativeAuraSoundRestricted(),
-			"combat", InCombatLockdown(),
-			"pendingClear", sPendingNativeAuraSoundClear,
-			"pendingUnits", tPendingUnitCount,
-			"registeredUnits", tRegisteredUnitCount,
-			"liveRegistrations", tRegistrationCount,
-			"lastClearRemoved", sLastClearedNativeAuraSoundCount,
-			"needsTracking", sNeedsAuraSoundTracking,
-			"hasNativeToRegister", sHasNativeAuraSoundsToRegister);
+		VUHDO_auraDiagEmitSection("Aura sounds");
+
+		VUHDO_auraDiagEmitItem(1, "State",
+			"containers mode", VUHDO_isAuraModeContainers(),
+			"native sounds restricted", VUHDO_isNativeAuraSoundRestricted(),
+			"in combat", InCombatLockdown(),
+			"needs tracking", sNeedsAuraSoundTracking,
+			"has native sounds to register", sHasNativeAuraSoundsToRegister);
+
+		VUHDO_auraDiagEmitItem(1, "Native registrations",
+			"pending clear", sPendingNativeAuraSoundClear,
+			"pending units", tPendingUnitCount,
+			"registered units", tRegisteredUnitCount,
+			"live registrations", tRegistrationCount,
+			"removed by last clear", sLastClearedNativeAuraSoundCount);
+
+		VUHDO_auraDiagEmitItem(1, format("Groups using the addon's own sound path (%d)", #sSoundEnabledAuraGroups));
 
 		for tCnt = 1, #sSoundEnabledAuraGroups do
 			tGroupId = sSoundEnabledAuraGroups[tCnt];
 			tGroup = VUHDO_getAuraGroup(tGroupId);
 
-			VUHDO_auraDiagLine("soundLuaGroup",
-				"groupId", tGroupId,
-				"name", format("\"%s\"", VUHDO_getAuraGroupDisplayName(tGroupId)),
+			VUHDO_auraDiagEmitItem(2, format("\"%s\" [group %s]", tostring(VUHDO_getAuraGroupDisplayName(tGroupId)), tostring(tGroupId)),
 				"type", tGroup and (tGroup["type"] or VUHDO_AURA_GROUP_TYPE_FILTER));
 		end
 
+		tSoundCount = 0;
+
 		for tSoundId, tRecord in pairs(sNativeAuraSoundIds) do
 			if tRecord["unit"] == aUnit then
-				VUHDO_auraDiagLine("nativeSound",
-					"id", tSoundId,
-					"unit", tRecord["unit"],
-					"spell", tRecord["spellId"],
-					"trigger", VUHDO_AURA_SOUND_TRIGGER_KEYS[tRecord["triggerIdx"]],
+				if tSoundCount == 0 then
+					VUHDO_auraDiagEmitItem(1, format("Native sounds registered for %s", aUnit));
+				end
+
+				tSoundCount = tSoundCount + 1;
+
+				VUHDO_auraDiagEmitItem(2, format("Spell %s %s", tostring(tRecord["spellId"]), VUHDO_AURA_SOUND_TRIGGER_LABELS[tRecord["triggerIdx"]] or tostring(VUHDO_AURA_SOUND_TRIGGER_KEYS[tRecord["triggerIdx"]])),
 					"sound", tRecord["sound"],
-					"groupId", tRecord["groupId"],
-					"name", format("\"%s\"", VUHDO_getAuraGroupDisplayName(tRecord["groupId"])));
+					"from group", format("\"%s\" [group %s]", tostring(VUHDO_getAuraGroupDisplayName(tRecord["groupId"])), tostring(tRecord["groupId"])),
+					"registration id", tSoundId);
 			end
+		end
+
+		if tSoundCount == 0 then
+			VUHDO_auraDiagEmitItem(1, format("No native sounds registered for %s", aUnit));
 		end
 
 		return;
