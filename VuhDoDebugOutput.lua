@@ -10,7 +10,9 @@ local select = select;
 local type = type;
 local unpack = unpack;
 local tostring = tostring;
-local pcall = pcall;
+local xpcall = xpcall;
+local geterrorhandler = geterrorhandler;
+local debugstack = debugstack;
 local format = string.format;
 local gsub = string.gsub;
 local tinsert = table.insert;
@@ -181,7 +183,6 @@ do
 
 	--
 	local tValueRegion;
-	local tIsFormatAccepted;
 	local function VUHDO_fillDebugOutputSecretCell(aCell, anEntry, anX, aY, aLabelWidth, aValueWidth)
 
 		aCell["label"]:SetText(format("%s%s|r", VUHDO_DEBUG_OUTPUT_COLOR_FIELD, anEntry["field"]));
@@ -201,11 +202,7 @@ do
 		if anEntry["opaqueType"] then
 			tValueRegion:SetText(format("(secret %s)", anEntry["opaqueType"]));
 		else
-			tIsFormatAccepted = pcall(tValueRegion.SetFormattedText, tValueRegion, anEntry["format"], unpack(anEntry, 1, anEntry["valueCount"]));
-
-			if not tIsFormatAccepted then
-				tValueRegion:SetFormattedText((gsub(anEntry["format"], "%%%.3g", "%%s")), unpack(anEntry, 1, anEntry["valueCount"]));
-			end
+			tValueRegion:SetFormattedText(anEntry["format"], unpack(anEntry, 1, anEntry["valueCount"]));
 		end
 
 		VUHDO_placeDebugOutputSecretRegion(tValueRegion, anX + aLabelWidth + VUHDO_DEBUG_OUTPUT_SECRET_COLUMN_GAP, aY, aValueWidth);
@@ -889,6 +886,20 @@ do
 
 
 	--
+	local tCaptureErrorStack;
+	local function VUHDO_captureDebugOutputErrorHandler(anError)
+
+		geterrorhandler()(anError);
+
+		tCaptureErrorStack = debugstack(1, 20, 3);
+
+		return tostring(anError) .. "\nStacktrace:\n" .. tCaptureErrorStack;
+
+	end
+
+
+
+	--
 	local tOriginalMsg;
 	local tOriginalMsgC;
 	local tOutputText;
@@ -916,7 +927,7 @@ do
 		VUHDO_Msg = VUHDO_appendDebugOutputLine;
 		VUHDO_MsgC = VUHDO_appendDebugOutputLine;
 
-		tSuccess, tError = pcall(aCallback, ...);
+		tSuccess, tError = xpcall(aCallback, VUHDO_captureDebugOutputErrorHandler, ...);
 
 		VUHDO_Msg = tOriginalMsg;
 		VUHDO_MsgC = tOriginalMsgC;

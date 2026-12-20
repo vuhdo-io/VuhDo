@@ -42,6 +42,7 @@ local floor = floor;
 local pairs = pairs;
 local next = next;
 local type = type;
+local pcall = pcall;
 local abs = abs;
 local GetAuraDataBySlot = C_UnitAuras and C_UnitAuras.GetAuraDataBySlot;
 local GetAuraDataBySpellName = C_UnitAuras and C_UnitAuras.GetAuraDataBySpellName;
