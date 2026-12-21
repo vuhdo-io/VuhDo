@@ -991,6 +991,9 @@ VUHDO_I18N_TT.K937 = "Play this sound when an aura matching this group is remove
 VUHDO_I18N_TT.K938 = "Minimum time in seconds between plays of the same sound for this group.";
 VUHDO_I18N_TT.K939 = "Sound channel used to play the sounds of this group.";
 VUHDO_I18N_TT.K940 = "Override the group's sound for this spell. Default uses the group's sound. Off plays no sound for this spell.";
+VUHDO_I18N_TT.K941 = "Keeps unit buttons on the right player when the group changes during combat. Players who join during combat are shown on spare buttons until combat ends.";
+VUHDO_I18N_TT.K942 = "Panel that shows players who join during combat when their group has no free slot.";
+VUHDO_I18N_TT.K943 = "Number of spare buttons kept on the fallback panel for players who join during combat.";
 
 VUHDO_I18N_DEFAULT_PROFILE = "Default Profile";
 VUHDO_I18N_DEFAULT_LAYOUT = "Default Layout";
@@ -1940,3 +1943,7 @@ VUHDO_I18N_AURA_SOUND_CHANNEL_MUSIC = "Music";
 VUHDO_I18N_AURA_SOUND_CHANNEL_AMBIENCE = "Ambience";
 VUHDO_I18N_AURA_SOUND_CHANNEL_DIALOG = "Dialog";
 VUHDO_I18N_AURA_SOUND_OFF = "Off";
+
+VUHDO_I18N_COMBAT_ROSTER = "Combat Roster";
+VUHDO_I18N_COMBAT_ROSTER_FALLBACK_PANEL = "Fallback panel";
+VUHDO_I18N_COMBAT_ROSTER_SPARE_BUTTONS = "Spare buttons";

@@ -991,6 +991,8 @@ function VUHDO_getOrCreateHealButton(aButtonNum, aPanelNum)
 
 			tFunc(tNewButton);
 		end
+
+		VUHDO_registerSecureHealButton(tNewButton, aPanelNum, aButtonNum);
 	end
 
 	return VUHDO_BUTTONS_PER_PANEL[aPanelNum][aButtonNum];

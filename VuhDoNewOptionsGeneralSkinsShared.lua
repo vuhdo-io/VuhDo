@@ -2893,6 +2893,7 @@ function VUHDO_loadProfile(aName)
 	VUHDO_initDynamicPanelModels();
 	VUHDO_initDebuffs();
 	VUHDO_bouqetsChanged(not InCombatLockdown());
+	VUHDO_initSecureShadowHeader();
 	VUHDO_reloadUI(true);
 	VUHDO_resetTooltip();
 	VUHDO_initBlizzFrames();

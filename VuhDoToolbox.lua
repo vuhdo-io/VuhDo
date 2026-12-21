@@ -1625,32 +1625,53 @@ local VUHDO_setMapToCurrentZone = VUHDO_setMapToCurrentZone;
 
 
 
---
-local tInfo;
-function VUHDO_replaceMacroTemplates(aText, aUnit)
-
-	if aUnit then
-		aText = gsub(aText, "[Vv][Uu][Hh][Dd][Oo]", aUnit);
+do
+	--
+	local tInfo;
+	function VUHDO_getMacroTemplateName(aUnit)
 
 		tInfo = VUHDO_RAID[aUnit];
 
-		if tInfo then
-			if not tInfo["hasSecretIdentity"] then
-				aText = gsub(aText, "[Vv][Dd][Nn][Aa][Mm][Ee]", VUHDO_getUnitExternalName(aUnit) or tInfo["name"] or "");
-			end
-
-			if tInfo["petUnit"] then
-				aText = gsub(aText, "[Vv][Dd][Pp][Ee][Tt]", tInfo["petUnit"]);
-			end
-
-			if tInfo["targetUnit"] then
-				aText = gsub(aText, "[Vv][Dd][Tt][Aa][Rr][Gg][Ee][Tt]", tInfo["targetUnit"]);
-			end
+		if not tInfo or tInfo["hasSecretIdentity"] then
+			return nil;
 		end
+
+		return VUHDO_getUnitExternalName(aUnit) or tInfo["name"] or "";
+
 	end
 
-	return aText;
 
+
+	--
+	local tInfo;
+	local tName;
+	function VUHDO_replaceMacroTemplates(aText, aUnit)
+
+		if aUnit then
+			aText = gsub(aText, "[Vv][Uu][Hh][Dd][Oo]", aUnit);
+
+			tName = VUHDO_getMacroTemplateName(aUnit);
+
+			if tName then
+				aText = gsub(aText, "[Vv][Dd][Nn][Aa][Mm][Ee]", tName);
+			end
+
+			tInfo = VUHDO_RAID[aUnit];
+
+			if tInfo then
+				if tInfo["petUnit"] then
+					aText = gsub(aText, "[Vv][Dd][Pp][Ee][Tt]", tInfo["petUnit"]);
+				end
+
+				if tInfo["targetUnit"] then
+					aText = gsub(aText, "[Vv][Dd][Tt][Aa][Rr][Gg][Ee][Tt]", tInfo["targetUnit"]);
+				end
+			end
+		end
+
+		return aText;
+
+	end
 end
 
 

@@ -192,6 +192,10 @@ end
 --
 local function VUHDO_determineGridRowPlaceBars(aPlaceNum, aRowNum, aPanelNum)
 
+	if not VUHDO_PANEL_DYN_MODELS[aPanelNum][aPlaceNum] then
+		return VUHDO_determineGridRowMaxBars(aRowNum, aPanelNum);
+	end
+
 	return #VUHDO_getGroupMembers(VUHDO_PANEL_DYN_MODELS[aPanelNum][aPlaceNum], aPanelNum, aPlaceNum);
 
 end
@@ -322,6 +326,7 @@ local tGridRow;
 local tNumBars;
 local tCurrHeight;
 local tRowHeight;
+local tLastRow;
 function VUHDO_getHealButtonPosVer(aPlaceNum, aRowNo, aPanelNum)
 
 	tButtonX = VUHDO_getColumnPos(aPlaceNum, aPanelNum, aRowNo);
@@ -345,8 +350,16 @@ function VUHDO_getHealButtonPosVer(aPlaceNum, aRowNo, aPanelNum)
 			end
 		end
 
-		if tScaling["alignBottom"] then
-			tGridRow = VUHDO_determineGridRow(aPlaceNum, aPanelNum);
+		tGridRow = VUHDO_determineGridRow(aPlaceNum, aPanelNum);
+		tLastRow = VUHDO_determineLastRow(aPanelNum);
+
+		if tLastRow > 0 and tGridRow > tLastRow then
+			tButtonY = tButtonY + VUHDO_getPixelPerfectSpacing(aPanelNum, "headerSpacing");
+
+			if tScaling["alignBottom"] then
+				tButtonY = tButtonY + VUHDO_getHeaderFooterTotalHeight(aPanelNum) - VUHDO_getHeaderTotalHeight(aPanelNum);
+			end
+		elseif tScaling["alignBottom"] then
 			tRowHeight = VUHDO_getRowHeight(tGridRow, aPanelNum);
 			tNumBars = VUHDO_determineGridRowPlaceBars(aPlaceNum, tGridRow, aPanelNum);
 			tCurrHeight = tNumBars * VUHDO_getHealButtonHeight(aPanelNum);

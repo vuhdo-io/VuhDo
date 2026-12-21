@@ -139,6 +139,11 @@ local tY;
 local tButton;
 local tGroupArray;
 local tDebuffFrame;
+local tLastColumnSize;
+local tNumSpares;
+local tGroupNum;
+local tSparePlaceNum;
+local tSpareRow;
 local function VUHDO_refreshPositionAllHealButtons(aPanel, aPanelNum)
 
 	tSetup = VUHDO_PANEL_SETUP[aPanelNum];
@@ -148,21 +153,29 @@ local function VUHDO_refreshPositionAllHealButtons(aPanel, aPanelNum)
 
 	tColIdx = 1;
 	tButtonIdx = 1;
+	tLastColumnSize = 0;
 
 	VUHDO_initLocalVars(aPanelNum);
+	VUHDO_resetSecureSpareSlots(aPanelNum);
 
 	for tModelIndex, tModelId in ipairs(tModels) do
 		tGroupArray = VUHDO_getGroupMembersSorted(tModelId, tSortBy, aPanelNum, tModelIndex);
+		tGroupNum = VUHDO_getSecureModelGroupNum(tModelId);
+		tLastColumnSize = #tGroupArray + VUHDO_addSecureGroupSpareSlots(aPanelNum, tModelIndex, tModelId, tGroupNum, #tGroupArray);
 
 		for tGroupIdx, tUnit in ipairs(tGroupArray) do
 
 			tButton = VUHDO_getOrCreateHealButton(tButtonIdx, aPanelNum);
 			tButtonIdx = tButtonIdx + 1;
 
+			tButton["rosterGroupNum"] = tGroupNum;
+
 			if tButton["raidid"] ~= tUnit or tButton:GetAttribute("unit") ~= tUnit then
 				VUHDO_resetButtonVisuals(tButton);
 				VUHDO_resetAlphaChainWrappers(tButton);
 				VUHDO_clearBooleanOverlays(tButton);
+
+				tButton["isSpareSetUp"] = nil;
 
 				VUHDO_setupAllHealButtonAttributes(tButton, tUnit, false, 70 == tModelId, false, false); -- VUHDO_ID_VEHICLES
 
@@ -193,6 +206,37 @@ local function VUHDO_refreshPositionAllHealButtons(aPanel, aPanelNum)
 
 		tColIdx = tColIdx + 1;
 	end
+
+	VUHDO_addSecureFallbackSpareSlots(aPanelNum, tColIdx - 1, tLastColumnSize);
+
+	tNumSpares = VUHDO_getSecureSpareSlotCount(aPanelNum);
+
+	for tSpareCnt = 1, tNumSpares do
+		tButton = VUHDO_getOrCreateHealButton(tButtonIdx + tSpareCnt - 1, aPanelNum);
+		tSparePlaceNum, tSpareRow = VUHDO_getSecureSpareSlot(aPanelNum, tSpareCnt);
+
+		tButton["rosterGroupNum"] = nil;
+
+		if not tButton["isSpareSetUp"] then
+			VUHDO_setupAllHealButtonAttributes(tButton, VUHDO_getSecureSpareUnit(), false, false, false, false);
+
+			tButton["isSpareSetUp"] = true;
+		end
+
+		tX, tY = VUHDO_getHealButtonPos(tSparePlaceNum, tSpareRow, aPanelNum);
+		if VUHDO_isDifferentButtonPoint(tButton, tX, -tY) then
+			tButton:Hide();
+			VUHDO_PixelUtil.SetPoint(tButton, "TOPLEFT", tPanelName, "TOPLEFT", tX, -tY);
+		end
+
+		if tButton["initRevision"] ~= VUHDO_getPanelButtonInitRev(aPanelNum) then
+			VUHDO_initHealButton(tButton, aPanelNum);
+		end
+
+		VUHDO_positionHealButton(tButton, aPanelNum);
+	end
+
+	VUHDO_setSecureSpareButtonStartIndex(aPanelNum, tButtonIdx);
 
 	while true do
 		tButton = VUHDO_getHealButton(tButtonIdx, aPanelNum);

@@ -456,6 +456,93 @@
 				</Frames>
 			</Frame>
 
+			<Frame name="$parentCombatRosterPanel" inherits="VuhDoPanelTemplate">
+				<Size>
+					<AbsDimension x="482" y="95" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="12" y="-270" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+
+					<CheckButton name="$parentEnableCheckButton" text="VUHDO_I18N_ENABLE" inherits="VuhDoCheckButtonTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-38" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_CONFIG.COMBAT_ROSTER.enabled");
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K941);
+							</OnLoad>
+							<OnClick>
+								VUHDO_lnfCheckButtonUpdateModel(self);
+								VUHDO_lnfCheckButtonClicked(self);
+								VUHDO_setCombatRosterEnabled(VUHDO_CONFIG["COMBAT_ROSTER"]["enabled"]);
+							</OnClick>
+						</Scripts>
+					</CheckButton>
+
+					<Frame name="$parentFallbackPanelSlider" inherits="VuhDoHSliderTemplate">
+						<Size>
+							<AbsDimension x="160" y="50" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="135" y="-34" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_CONFIG.COMBAT_ROSTER.fallbackPanel");
+								VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_COMBAT_ROSTER_FALLBACK_PANEL, 1, 10, "", 1);
+								VUHDO_lnfAddConstraint(self, VUHDO_LF_CONSTRAINT_DISABLE, "VUHDO_CONFIG.COMBAT_ROSTER.enabled", false);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K942);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentSpareButtonsSlider" inherits="VuhDoHSliderTemplate">
+						<Size>
+							<AbsDimension x="160" y="50" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="310" y="-34" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_CONFIG.COMBAT_ROSTER.spareButtons");
+								VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_COMBAT_ROSTER_SPARE_BUTTONS, 0, 10, "", 1);
+								VUHDO_lnfAddConstraint(self, VUHDO_LF_CONSTRAINT_DISABLE, "VUHDO_CONFIG.COMBAT_ROSTER.enabled", false);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K943);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentTitleLabel" inherits="VuhDoLabelFrameTemplate">
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_COMBAT_ROSTER" inherits="VuDoDefaultTitleFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+				</Frames>
+			</Frame>
+
 		</Frames>
 	</Frame>
 </Ui>

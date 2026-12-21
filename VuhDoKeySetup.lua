@@ -15,6 +15,7 @@ local VUHDO_buildExtraActionButtonMacroText;
 local VUHDO_buildMouseLookMacroText;
 local VUHDO_buildPingMacroText;
 local VUHDO_replaceMacroTemplates;
+local VUHDO_getMacroTemplateName;
 local VUHDO_isActionValid;
 local VUHDO_isSpellKnown;
 local VUHDO_findButtonFromChild;
@@ -204,6 +205,7 @@ function VUHDO_keySetupInitLocalOverrides()
 	VUHDO_buildMouseLookMacroText = _G["VUHDO_buildMouseLookMacroText"];
 	VUHDO_buildPingMacroText = _G["VUHDO_buildPingMacroText"];
 	VUHDO_replaceMacroTemplates = _G["VUHDO_replaceMacroTemplates"];
+	VUHDO_getMacroTemplateName = _G["VUHDO_getMacroTemplateName"];
 	VUHDO_isActionValid = _G["VUHDO_isActionValid"];
 	VUHDO_isSpellKnown = _G["VUHDO_isSpellKnown"];
 	VUHDO_findButtonFromChild = _G["VUHDO_findButtonFromChild"];
@@ -795,6 +797,10 @@ function VUHDO_setupAllHealButtonAttributes(aButton, aUnit, anIsDisable, aForceT
 		VUHDO_PixelUtil.EnableMouseWheel(aButton, 1);
 
 		return;
+	end
+
+	if not anIsTgButton and not anIsIcButton then
+		VUHDO_safeSetAttribute(aButton, "vuhdo-macro-name", aUnit and VUHDO_getMacroTemplateName(aUnit) or nil);
 	end
 
 	tPreAction = anIsDisable and "" or aForceTarget and "target" or nil;

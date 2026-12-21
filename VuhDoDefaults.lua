@@ -746,6 +746,12 @@ local VUHDO_DEFAULT_CONFIG = {
 	["IS_SHOW_GCD"] = false,
 	["IS_SCAN_TALENTS"] = true,
 	["IS_CLIQUE_COMPAT_MODE"] = false,
+
+	["COMBAT_ROSTER"] = {
+		["enabled"] = false,
+		["fallbackPanel"] = 1,
+		["spareButtons"] = 5,
+	},
 	["IS_CLIQUE_PASSTHROUGH"] = false,
 	["DIRECTION"] = {
 		["enable"] = true,

@@ -894,6 +894,7 @@ function VUHDO_initAllBurstCaches()
 	VUHDO_shieldAbsorbInitLocalOverrides();
 	VUHDO_spellTraceInitLocalOverrides();
 	VUHDO_playerTargetEventHandlerInitLocalOverrides();
+	VUHDO_secureShadowHeaderInitLocalOverrides();
 
 	return;
 
@@ -1093,6 +1094,8 @@ local function VUHDO_init()
 	if not InCombatLockdown() then
 		VUHDO_initKeyboardMacros();
 	end
+
+	VUHDO_initSecureShadowHeader();
 
 	VUHDO_incrementAuraAnchorConfigVersion();
 
@@ -1298,6 +1301,8 @@ do
 
 				VUHDO_updateAuraDataRestrictedState(false);
 
+				VUHDO_initSecureShadowHeader();
+
 				VUHDO_processPendingAuraContainerBuilds();
 
 				VUHDO_processPendingAuraHostUpdates();
@@ -1341,6 +1346,10 @@ do
 			end
 
 			VUHDO_processCombatUnsafeTasksBeforeLockdown();
+
+			if VUHDO_VARIABLES_LOADED then
+				VUHDO_pushSecureRosterMappings();
+			end
 
 			VUHDO_setIsOutOfCombat(false);
 
@@ -1964,6 +1973,9 @@ do
 			else
 				VUHDO_Msg(VUHDO_I18N_OPTIONS_NOT_LOADED, 1, 0.4, 0.4);
 			end
+
+		elseif strfind(tCommandWord, "shad") then
+			VUHDO_slashCmdSecureShadowHeader(strlower(tParsedTexts[2] or ""));
 
 		elseif strfind(tCommandWord, "hand") then
 			tSubCommand = strlower(tParsedTexts[2] or "");
