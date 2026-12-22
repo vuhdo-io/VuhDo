@@ -12,6 +12,7 @@ This will be a (hopefully) quick guide on how this system works and how to set u
   - [List-Type Auras: Add individual Spells/HoTs](#list-type-auras-add-individual-spellshots)
   - [Filter-Type Aura Groups](#filter-type-aura-groups)
   - [Bar Colors (Custom, Dispel, Glow)](#bar-colors-custom-dispel-glow)
+  - [Aura Sounds](#aura-sounds)
 - [How Auras get displayed: Panels → Auras](#how-auras-get-displayed-panels--auras)
   - [Aura Icon Setup](#aura-icon-setup)
   - [Aura Bar Setup](#aura-bar-setup)
@@ -55,27 +56,25 @@ This is a copy of the default `Restoration Druid HoTs` Group in WoW Forever I've
 
 Above the spell list, to the right you can see the dropdowns for `Type` and `Show On`. `Type` switches the Aura Group between being a Filter-Type or List-Type Aura. `Show On` decides if this Aura Group and its colors, when anchored, should only show up on friendly units, hostile units, or on both. See [Filter-Type Aura Groups](#filter-type-aura-groups) for a default-profile example.
 
-Auras will show up on your [Anchors](#how-auras-get-displayed-panels--auras) in the order you pick here. The first spell in the list will show up in the first position of your anchor. 
+Auras will show up on your [Anchors](#how-auras-get-displayed-panels--auras) in the order you pick here. The first spell in the list will show up in the first position of your anchor. To enforce this for an Anchor without Fixed slots later, you can check `Strict Order`, however, this may cause performance issues with larger lists.
 
 You can reorder them using the arrow buttons in the list, or remove them using the X button.
 
 Select a spell you'd like to add from the dropdown menu, or type in its name, then click `Add Spell` to add it to the list. `Add Empty` adds an empty space between Icons on your anchor, which can be useful for [Aura bars](#aura-bar-setup), for example. Additionally, you can add Bouquets from its respective dropdown.
 
-In addition to this, you can see a `Spell` Button in each added Aura's row. This is used to control how individual icons show up.
+You can also use the `Spell` Button in each added Aura's row. This lets you customize how individual icons show up.
 
 <img src="images/groups-spell-settings.png" alt="A Default List-Type Aura Group" width="650"/>
 
 At the top, you can configure whether you'd like to see this aura when it's applied by you, others, or both. Because of spell ranks, in Forever, there's also a checkbox to always match an aura by name instead of Spell ID, so you don't have to change your Aura Groups every time you learn a new spell. It's checked by default, so you don't have to worry about it usually.
 
-The `Timer Text` section lets you choose if you'd like to see the timer text for this Aura for its full duration, or have it count up instead of down. 
-
-With the `Show Timer` slider, you control from which point on it starts counting down, if neither other option is selected.
+The `Timer Mode` section lets you override the settings for when and how timers show up on your icons. You can set these per-spell here, [per-anchor later on](#how-auras-get-displayed-panels--auras), or via [the global defaults](#global-defaults-colors--auras).
 
 You can also choose a color overlay to put on this Aura via `Color Icon`. This will be especially important for [Aura Bars](#aura-bar-setup) later, since it allows you to make different colored Aura Bars. You may also choose a `Glow Icon` effect to show around your icon and customize its color. You can preview both options on the icon as you go.
 
 Below, under `Display Overrides` you can see overrides for the tri-state buttons in [Panels → Auras](#how-auras-get-displayed-panels--auras) and set up how you'd like your Aura icon to behave in its Pandemic window (at about 3-4 seconds left).
 The color selection for the `Pandemic Color` allows you to override the default one set in [Colors → Auras](#global-defaults-colors--auras). 
-Pandemic settings are Retail-only, since Pandemic windows aren't a thing in Forever, so Blizzard didn't include this options for addons in Forever.
+Pandemic settings are Retail-only, since Pandemic windows aren't a thing in Forever, so Blizzard didn't include this option for addons in Forever.
 
 
 ### Filter-Type Aura Groups
@@ -86,7 +85,7 @@ Filter-Type Aura Groups use filters to show groups of spells (i.e. Big Defensive
 
 You'll likely mostly use them for debuffs on friendly units, so I'll use a copy of `All Debuffs` to demonstrate.
 
-<img src="images/auras-filters-filters.png" alt="Circled settings for Show on, Auras, and Preset" width="650"/>
+<img src="images/groups-filters-filters.png" alt="Circled settings for Show on, Auras, and Preset" width="650"/>
 
 With `Show On`, you can choose if you'd like this group to show up on the frames of friendly, hostile, or both types of units later. (Keep in mind that you will still need to add it to an anchor later either way.)
 
@@ -95,7 +94,7 @@ The default profile's second panel (Private Tanks and Bosses) uses two aura anch
 In `Auras`, you can choose whether you'd like to show debuffs or buffs in this group. 
 With the `Presets` dropdown, you can decide if you'd like to base your group off an existing Aura Group, or make a custom one.  Using a preset, then making changes to it, will change this to say "Custom", but keep your settings from the preset.
 
-<img src="images/auras-filters-conditions.png" alt="Circled settings for the different filter conditions based on categories" width="650"/>
+<img src="images/groups-filters-conditions.png" alt="Circled settings for the different filter conditions based on categories" width="650"/>
 
 Now for the conditions. The options are `Match Any`, `Match All` and `Never Show`.
 
@@ -110,7 +109,7 @@ You can select up to 5 conditions here.
 **Never Show:** Any debuff matching the conditions you select here will be hidden.
 Selecting "Dispellable" here will only make the Aura Group show debuffs you *cannot* dispel.
 
-<img src="images/auras-filters-exclusions.png" alt="Circled settings for duration-based filtering and excluding dispel types" width="650"/>
+<img src="images/groups-filters-exclusions.png" alt="Circled settings for duration-based filtering and excluding dispel types" width="650"/>
 
 The last two filtering options are `Duration` and `Exclude Dispel Type`.
 
@@ -124,7 +123,7 @@ Changing the Color settings of an Aura Group applies the colors **regardless** o
 
 *Note that the main default Aura Group a lot of people will be using to track Debuffs, **"Dispellable Debuffs", already has its bar colors configured** to the "Dispel"-colors, so **you won't need to do this manually.***
 
-The choices for color types are `Custom`, `My Dispels` and `All Dispels`. Additionally, you can configure a bar glow, or a sound that plays, when any of the Auras in this Group are applied.
+The choices for color types are `Custom`, `My Dispels` and `All Dispels`. Additionally, you can configure a bar glow.
 
 **<u>Custom:</u>** You may set a custom color for when **any** of the Auras in this Group are active on the player. You can click the example bar shown to change the Colors for both Text and the bar itself for this Aura Group. 
  
@@ -144,6 +143,21 @@ If you'd like the color settings of a built-in Group to not apply anymore, simpl
 
 If you check `Show Dispel Overlay` in Colors → States, the VuhDo-style dispel overlay will be *replaced* by a Blizzard-style one. If your dispel color overlay looks strange all of a sudden, check if turning this off fixes things for you.
 
+### Aura Sounds
+
+Each Group has its own button for `Sounds` at the bottom of the Page. 
+
+<img src="images/groups-sounds.png" alt="Circled settings for per-group sounds" width="650"/>
+
+Here, you can select a sound for when an aura is added, stacks for an aura increase, or an aura expires.  
+
+The `Throttle` option lets you choose how much time needs to pass until a second sound is played, so you don't get drowned in noise when using this on a debuff-based group in a BG, for example. 
+
+Using the channel selection, you can choose which one of WoW's sound channels should be used to play this sound, since you can configure different volumes for each channel in the Blizzard settings.
+
+For [List-Type Aura Groups](#list-type-auras-add-individual-spellshots), you can also override the chosen sound per-spell:
+
+<img src="images/groups-spell-settings-sounds.png" alt="Circled settings for per-spell sounds" width="650"/>
 
 ## How Auras get displayed: Panels → Auras
 
@@ -171,7 +185,7 @@ Use the `Anchor`-dropdown to choose which Anchor to work on. Each Anchor can hol
 
 The dropdown right below lets you choose which Aura Group to display on this Anchor, with the `Edit`-button taking you to the selected Aura Group's edit page. If it is a default group, VuhDo first offers to create an editable copy and assign it to this Anchor.
 
-<img src="images/auras-radio-buttons.png" alt="Radio Points for Anchor Selection" width="650"/>
+<img src="images/auras-radio-buttons.png" alt="Radio buttons for Anchor position selection" width="650"/>
 
 With these buttons, you can choose where on your frames this Anchor's Aura Group shows up.
 
@@ -179,7 +193,7 @@ If you pick a spot from the top example bar, your auras will show up in a line s
 
 I recommend you never choose the same spot for two Anchors, as this will make them overlap.
 
-<img src="images/auras-dropdowns.png" alt="Top Left part of Panels→Auras" width="650"/>
+<img src="images/auras-dropdowns.png" alt="Dropdown-menus with anchor display settings" width="650"/>
 
 
 These dropdown menus let you choose exactly how your icons are going to show up. Let's go over each one.
@@ -222,9 +236,13 @@ Now for these sliders.
 
 <u>Bar Width/Height:</u> These will be discussed more [in the Aura Bar setup](#aura-bar-setup).
 
-<u>Timer:</u> Customize the font, size and position of timers on your icons.
+As for the buttons at the bottom:
 
 <u>Stacks:</u> Customize the font, size and position of stack counters (if Stack Type is set to text) on your icons.
+
+<u>Timer Text:</u> Customize the font, size and position of timers on your icons.
+
+<u>Timer Mode:</u> Customize when and how timers show up on your icons. You can set the defaults for this [here](#global-defaults-colors--auras), or, when using List-Type Aura Groups, override them per spell, which is explained in [this section](#list-type-auras-add-individual-spellshots).
 
 <img src="images/auras-tri-state.png" alt="Tri-state buttons in Panels→Auras" width="650"/>
 
@@ -236,11 +254,11 @@ These tri-state buttons are used to override the defaults set in [Colors -> Aura
 
 <u>Fixed Slots enabled:</u>
 
-<img src="images/auras-fixed-slots-enabled.png" alt="Icons with Fixed Slots enabled" width="350"/>
+<img src="images/showcase-auras-fixed-slots-enabled.png" alt="Icons with Fixed Slots enabled" width="350"/>
 
 <u>Fixed Slots disabled:</u>
 
-<img src="images/auras-fixed-slots-disabled.png" alt="Icons with Fixed Slots disabled" width="350"/>
+<img src="images/showcase-auras-fixed-slots-disabled.png" alt="Icons with Fixed Slots disabled" width="350"/>
 
 
 ### Aura Bar Setup
@@ -263,24 +281,24 @@ Okay, now to customize how they look. The easiest setup is to have the first one
 
 For this, choose an anchor point towards the top of your frame, and set `Growth` to `Down`, creating something like this:
 
-<img src="images/auras-bars-basic.png" alt="Basic Bar-style anchor setup" width="250"/>
+<img src="images/showcase-auras-bars-basic.png" alt="Basic Bar-style anchor setup" width="250"/>
 
 <img src="images/auras-size-horizontal.png" alt="Size for non-vertical bars is tied to Bar Height" width="450"/>
 
 Surprise, for vertical bars, check `Vertical`. You'll likely want to set `Growth` to `Left` or `Right`, so your bars show up next to each other:
 
-<img src="images/auras-bars-basic-vertical.png" alt="Basic vertical bar-style anchor setup" width="250"/>
+<img src="images/showcase-auras-bars-basic-vertical.png" alt="Basic vertical bar-style anchor setup" width="250"/>
 
 <img src="images/auras-size-vertical.png" alt="Size for vertical bars is tied to Bar Width" width="450"/>
 
 There's some more things you can do with these bars, though.
 First, let's look at `Invert`. Per default, your bars start out full and grow shorter over time. Using invert, the opposite is true:
 
-<img src="images/auras-bars-invert.png" alt="Inverted Aura Bars" width="500"/>
+<img src="images/showcase-auras-bars-invert.png" alt="Inverted Aura Bars" width="500"/>
 
 Instead of inverting the bar, you can also flip it horizontally (or vertically for a vertical setup, of course) using `Turn Axis`:
 
-<img src="images/auras-bars-turn-axis.png" alt="Inverted Aura Bars" width="500"/>
+<img src="images/showcase-auras-bars-turn-axis.png" alt="Inverted Aura Bars" width="500"/>
 
 Combinations of these options are, of course, also possible, so have fun experimenting!
 
@@ -307,11 +325,15 @@ In Colors → Auras, you can set the defaults for your Anchors.
 
 <u>Triangle Color:</u> Changes the default color for the triangle-style stack display. 
 
-<u>**Pandemic settings** apply to Retail only, since this isn't a mechanic in Forever, so Blizzard doesn't give addons the tools for this. </u>
+***Pandemic settings** apply to Retail only, since this isn't a mechanic in Forever, so Blizzard doesn't give addons the tools for this.*
 
 <u>Pandemic Color</u> will tint Aura icons (or bars) your chosen color when the duration is below ~4 seconds.
 
 Using <u>Pandemic Flash</u> will make the Aura quickly fade in and out during this same time window.
+
+<u>Timer Mode:</u>
+
+This gives you three options for when/how timers show up. `Threshold` makes the timer show up when only a certain amount of seconds is left. You can choose the threshold using the slider below. `Full Duration` will show the timer on your icons at all times, as the name suggests. `Alive Time` shows for how long the spell has been active, instead of counting down to its expiry.
 
 <u>**Order of Precedence:**</u>
 
