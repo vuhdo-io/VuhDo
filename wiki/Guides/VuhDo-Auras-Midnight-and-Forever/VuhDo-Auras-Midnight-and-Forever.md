@@ -376,7 +376,7 @@ There's three main ways to show Weakened Soul.
 
 *These go for PvE currently. In PvP, all kinds of Debuffs may show up in place of Weakened Soul.*
 
-<u>1. Show them alongside your HoTs, WS hidden underneath PW:S</u>
+**<u>1. Show them alongside your HoTs, WS hidden underneath PW:S</u>**
 
 - Go to Panels → Auras → Anchor 1
 - Make sure `Fixed Slots` is checked
@@ -386,14 +386,14 @@ There's three main ways to show Weakened Soul.
 - Replace it with the bouquet "PW:S & Weakened Soul (Icons)"
   (Choosing "PW:S & Weakened Soul" without (Icons) will show colored squares/rhombs instead.)
 
-<u>2. Show Weakened Soul by itself, separate from your HoTs</u>
+**<u>2. Show Weakened Soul by itself, separate from your HoTs</u>**
 
 - Go to Panels → Auras
 - Click `New` to create a new Anchor
 - Select "Priest Weakened Soul" from the Group-dropdown
 - Choose where on your frame you'd like it to display
 
-<u>3. Show Power Word: Shield and Weakened Soul as an indicator</u>
+**<u>3. Show Power Word: Shield and Weakened Soul as an indicator</u>**
 
 - Go to Panels → Indicators
 - For "Special Dot", select the "PW:S & Weakened Soul (Icons)" Bouquet
