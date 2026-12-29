@@ -14,6 +14,7 @@ Known issues:
   
   
 Bugfixes:  
+-- Fixed VuhDo Options text labels on Korean and Chinese locales  
   
   
 Improvements:  
