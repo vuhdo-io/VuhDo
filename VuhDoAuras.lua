@@ -53,7 +53,12 @@ local VUHDO_refreshListBouquetsForUnit;
 local VUHDO_isAuraDataRestricted;
 local VUHDO_isAuraModeContainers;
 local VUHDO_needsUnitAuraEvent;
-local VUHDO_checkAuraGroupSounds;
+local VUHDO_checkAuraGroupSoundsAdded;
+local VUHDO_checkAuraGroupSoundsUpdated;
+local VUHDO_checkAuraGroupSoundsRemoved;
+local VUHDO_rebuildAuraSoundTracking;
+local VUHDO_needsAuraSoundTracking;
+local VUHDO_auraGroupHasAnySound;
 local VUHDO_getPlayerDispelTypeNames;
 local VUHDO_getPlayerPurgeDispelTypeNames;
 local VUHDO_shouldDropRestrictedAuraEvent;
@@ -288,7 +293,12 @@ do
 		VUHDO_isAuraDataRestricted = _G["VUHDO_isAuraDataRestricted"];
 		VUHDO_isAuraModeContainers = _G["VUHDO_isAuraModeContainers"];
 		VUHDO_needsUnitAuraEvent = _G["VUHDO_needsUnitAuraEvent"];
-		VUHDO_checkAuraGroupSounds = _G["VUHDO_checkAuraGroupSounds"];
+		VUHDO_checkAuraGroupSoundsAdded = _G["VUHDO_checkAuraGroupSoundsAdded"];
+		VUHDO_checkAuraGroupSoundsUpdated = _G["VUHDO_checkAuraGroupSoundsUpdated"];
+		VUHDO_checkAuraGroupSoundsRemoved = _G["VUHDO_checkAuraGroupSoundsRemoved"];
+		VUHDO_rebuildAuraSoundTracking = _G["VUHDO_rebuildAuraSoundTracking"];
+		VUHDO_needsAuraSoundTracking = _G["VUHDO_needsAuraSoundTracking"];
+		VUHDO_auraGroupHasAnySound = _G["VUHDO_auraGroupHasAnySound"];
 		VUHDO_getPlayerDispelTypeNames = _G["VUHDO_getPlayerDispelTypeNames"];
 		VUHDO_getPlayerPurgeDispelTypeNames = _G["VUHDO_getPlayerPurgeDispelTypeNames"];
 		VUHDO_shouldDropRestrictedAuraEvent = _G["VUHDO_shouldDropRestrictedAuraEvent"];
@@ -907,7 +917,7 @@ do
 			if tGroup["enabled"] ~= false then
 				tEffectiveColorType = tGroup["colorType"] or VUHDO_AURA_GROUP_COLOR_OFF;
 
-				if tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or (tGroup["sound"] and tGroup["sound"] ~= "") then
+				if tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or VUHDO_auraGroupHasAnySound(tGroup) then
 					tActiveGroupIds[tGroupId] = true;
 				end
 			end
@@ -918,7 +928,7 @@ do
 				if tGroup["enabled"] ~= false and not (VUHDO_CONFIG["AURA_GROUP_DISABLED"] and VUHDO_CONFIG["AURA_GROUP_DISABLED"][tGroupId]) then
 					tEffectiveColorType = tGroup["colorType"] or VUHDO_AURA_GROUP_COLOR_OFF;
 
-					if tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or (tGroup["sound"] and tGroup["sound"] ~= "") then
+					if tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or VUHDO_auraGroupHasAnySound(tGroup) then
 						tActiveGroupIds[tGroupId] = true;
 					end
 				end
@@ -2301,7 +2311,25 @@ function VUHDO_onUnitAura(aUnit, aUpdateInfo)
 
 		if aUpdateInfo and aUpdateInfo["addedAuras"] then
 			for _, tAura in pairs(aUpdateInfo["addedAuras"]) do
-				VUHDO_checkAuraGroupSounds(aUnit, tAura);
+				VUHDO_checkAuraGroupSoundsAdded(aUnit, tAura);
+			end
+		end
+
+		if VUHDO_needsAuraSoundTracking() then
+			if not aUpdateInfo or aUpdateInfo["isFullUpdate"] then
+				VUHDO_rebuildAuraSoundTracking(aUnit);
+			else
+				if aUpdateInfo["updatedAuraInstanceIDs"] then
+					for _, tAuraInstanceId in pairs(aUpdateInfo["updatedAuraInstanceIDs"]) do
+						VUHDO_checkAuraGroupSoundsUpdated(aUnit, VUHDO_getAuraDataByInstanceId(aUnit, tAuraInstanceId));
+					end
+				end
+
+				if aUpdateInfo["removedAuraInstanceIDs"] then
+					for _, tAuraInstanceId in pairs(aUpdateInfo["removedAuraInstanceIDs"]) do
+						VUHDO_checkAuraGroupSoundsRemoved(aUnit, tAuraInstanceId);
+					end
+				end
 			end
 		end
 
@@ -2502,7 +2530,7 @@ do
 			return;
 		end
 
-		VUHDO_checkAuraGroupSounds(aUnit, anAuraData);
+		VUHDO_checkAuraGroupSoundsAdded(aUnit, anAuraData);
 
 		if VUHDO_UNIT_BUTTONS_PANEL[aUnit] then
 			for tPanelNum, _ in pairs(VUHDO_UNIT_BUTTONS_PANEL[aUnit]) do
