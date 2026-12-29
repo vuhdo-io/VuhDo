@@ -775,7 +775,7 @@ VUHDO_I18N_TT.K719 = "Höhe der Aurenbalken in Prozent der Gesundheitsbalkenhöh
 VUHDO_I18N_TT.K720 = "Aktivieren Sie diese Option, um Aurenbalken vertikal statt horizontal auszurichten.";
 VUHDO_I18N_TT.K721 = "Aktivieren Sie diese Option, um die Füllrichtung des Balkens um 180 Grad zu drehen.";
 VUHDO_I18N_TT.K722 = "Aktivieren Sie diese Option, um die Füllrichtung des Balkens zu invertieren.";
-VUHDO_I18N_TT.K723 = "Aktivieren Sie diese Option, um feste Plätze für Auren basierend auf den maximalen Spalten und Zeilen zu reservieren. Wenn \"Fixierte Symbole\" deaktiert ist, zeigen einige Bouquets u.U. mehr als ein Symbol anzeigen.";
+VUHDO_I18N_TT.K723 = "Aktivieren Sie diese Option, um feste Plätze für Auren basierend auf den maximalen Spalten und Zeilen zu reservieren. Wenn \"Fixierte Symbole\" deaktiviert ist, können einige Bouquets u.U. mehr als ein Symbol anzeigen.";
 VUHDO_I18N_TT.K724 = "Klicken Sie hier, um die Schriftart für den Stapel-Text festzulegen.";
 VUHDO_I18N_TT.K725 = "Klicken Sie hier, um die Schriftart für den Timer-Text festzulegen.";
 VUHDO_I18N_TT.K726 = "Klicken Sie hier, um diesen Eintrag aus der Liste zu entfernen.";
@@ -1321,7 +1321,7 @@ VUHDO_I18N_IGNORE_LIST_RESET = "Aura-Ignorierliste wurde zurückgesetzt.";
 VUHDO_I18N_RESET_DEFAULT_BOUQUETS = "Sicher, dass Sie die Standard-Bouquets (betrifft nicht benutzerdefinierte) zurücksetzen wollen?";
 VUHDO_I18N_RESET_INDICATORS = "Sicher, dass Sie Ihre benutzerdefinierten Indikatoren zurücksetzen wollen?";
 VUHDO_I18N_RESET_ALL = "Sicher, dass Sie das gesamte Addon zurücksetzen wollen?";
-VUHDO_I18N_RESET_LANGUAGE = "Sicher, dass Sie alle von der Client-Sprache abhängigen Einstellungen zurücksetzen wollen? Eigene Bouquets, Aurengruppen, Profile und Tastenbelegungen bleiben erhalten";
+VUHDO_I18N_RESET_LANGUAGE = "Sicher, dass Sie alle von der Client-Sprache abhängigen Einstellungen zurücksetzen wollen? Eigene Bouquets, Aurengruppen, Profile und Tastenbelegungen bleiben erhalten.";
 VUHDO_I18N_RESET_PANEL_POSITIONS = "Sicher, dass Sie die Fensterpositionen zurücksetzen wollen?";
 VUHDO_I18N_RESET_PER_PANEL_SETTINGS = "Sicher, dass Sie fensterspezifische Einstellungen zurücksetzen wollen?";
 -- 2.17
