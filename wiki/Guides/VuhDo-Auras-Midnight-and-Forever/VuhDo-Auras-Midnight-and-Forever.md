@@ -7,19 +7,22 @@ Instead, there's the new Aura system. This combines Buff and Debuff settings.
 This will be a (hopefully) quick guide on how this system works and how to set up your things. If you have any questions or something is unclear, feel free to open an issue on GitHub, or join the VuhDo Discord.
 
 ## Table Of Contents <!-- omit in toc -->
-- [TL:DR - Where'd all my HoT/Debuff settings go?](#tldr---whered-all-my-hotdebuff-settings-go)
-- [Which Auras to track: Auras → Groups](#which-auras-to-track-auras--groups)
-  - [List-Type Auras: Add individual Spells/HoTs](#list-type-auras-add-individual-spellshots)
-  - [Filter-Type Aura Groups](#filter-type-aura-groups)
-  - [Bar Colors (Custom, Dispel, Glow)](#bar-colors-custom-dispel-glow)
-  - [Aura Sounds](#aura-sounds)
-- [How Auras get displayed: Panels → Auras](#how-auras-get-displayed-panels--auras)
-  - [Aura Icon Setup](#aura-icon-setup)
-  - [Aura Bar Setup](#aura-bar-setup)
-- [Global Defaults: Colors → Auras](#global-defaults-colors--auras)
-- [What about ignoring spells?](#what-about-ignoring-spells)
-- [What is that Panels → Private Auras tab?](#what-is-that-panels--private-auras-tab)
-- [What about Bouquets?](#what-about-bouquets)
+- [Auras - setting up HoT and Debuff Icons](#auras---setting-up-hot-and-debuff-icons)
+  - [TL:DR - Where'd all my HoT/Debuff settings go?](#tldr---whered-all-my-hotdebuff-settings-go)
+  - [Which Auras to track: Auras → Groups](#which-auras-to-track-auras--groups)
+    - [List-Type Auras: Add individual Spells/HoTs](#list-type-auras-add-individual-spellshots)
+    - [Filter-Type Aura Groups](#filter-type-aura-groups)
+    - [Bar Colors (Custom, Dispel, Glow)](#bar-colors-custom-dispel-glow)
+    - [Aura Sounds](#aura-sounds)
+  - [How Auras get displayed: Panels → Auras](#how-auras-get-displayed-panels--auras)
+    - [Aura Icon Setup](#aura-icon-setup)
+    - [Aura Bar Setup](#aura-bar-setup)
+  - [Global Defaults: Colors → Auras](#global-defaults-colors--auras)
+  - [What about ignoring spells?](#what-about-ignoring-spells)
+  - [What is that Panels → Private Auras tab?](#what-is-that-panels--private-auras-tab)
+  - [What about Bouquets?](#what-about-bouquets)
+  - [Special Cases](#special-cases)
+    - [Weakened Soul](#weakened-soul)
 
 
 
@@ -362,6 +365,39 @@ Bouquets still work, though some validators are no longer available due to the r
 Aura entries in bouquets follow the same tracking rules as list-type aura groups: only helpful auras on friendly units and harmful auras on hostile units.
 
 Aura Groups (no matter if filter-type or list-type) can be put into Bouquets using the `Flag: Aura Group Active` flag. You can then select the group from the bottom `Group`-dropdown.
+
+## Special Cases
+
+### Weakened Soul
+
+Unfortunately, Blizzard's restrictions on tracking debuffs on allies also affect Weakened Soul. This means, tracking Weakened Soul requires some extra steps.
+
+There's three main ways to show Weakened Soul.
+
+*These go for PvE currently. In PvP, all kinds of Debuffs may show up in place of Weakened Soul.*
+
+**<u>1. Show them alongside your HoTs, WS hidden underneath PW:S</u>**
+
+- Go to Panels → Auras → Anchor 1
+- Make sure `Fixed Slots` is checked
+- Select Holy Priest HoTs/Discipline Priest HoTs, if not already selected
+- click `Edit`
+- Delete the entry for Power Word: Shield from the list
+- Replace it with the bouquet "PW:S & Weakened Soul (Icons)"
+  (Choosing "PW:S & Weakened Soul" without (Icons) will show colored squares/rhombs instead.)
+
+**<u>2. Show Weakened Soul by itself, separate from your HoTs</u>**
+
+- Go to Panels → Auras
+- Click `New` to create a new Anchor
+- Select "Priest Weakened Soul" from the Group-dropdown
+- Choose where on your frame you'd like it to display
+
+**<u>3. Show Power Word: Shield and Weakened Soul as an indicator</u>**
+
+- Go to Panels → Indicators
+- For "Special Dot", select the "PW:S & Weakened Soul (Icons)" Bouquet
+
 
 <!-- ## Common Setup Examples & Special Cases
 
