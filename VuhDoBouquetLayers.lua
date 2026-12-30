@@ -66,6 +66,7 @@ local VUHDO_OVERLAY_CONTAINERS = VUHDO_OVERLAY_CONTAINERS or { };
 local VUHDO_OVERLAY_SLOT_HOSTS = VUHDO_OVERLAY_SLOT_HOSTS or { };
 
 local sSecretsEnabled = VUHDO_SECRETS_ENABLED;
+local sSecretCapabilitiesEnabled = VUHDO_SECRET_CAPABILITIES_ENABLED;
 
 local sBooleanOverlayLayers = { };
 setmetatable(sBooleanOverlayLayers, VUHDO_META_NEW_ARRAY);
@@ -1308,6 +1309,19 @@ end
 
 
 
+--
+local function VUHDO_getLayerTemplateHealthPercent(aUnit, aLayerTemplate)
+
+	if aLayerTemplate["healthPercentUnit"] == aUnit then
+		return aLayerTemplate["healthPercent"];
+	end
+
+	return UnitHealthPercent(aUnit, true);
+
+end
+
+
+
 do
 	--
 	local tSourceTexture;
@@ -1431,6 +1445,7 @@ do
 	--
 	local tUnit;
 	local tThresholdOpacityCurve;
+	local tThresholdOpacity;
 	local function VUHDO_getGradientThresholdOpacity(aButton, aLayerTemplate)
 
 		if sPendingGradientOpacity then
@@ -1441,7 +1456,13 @@ do
 		tThresholdOpacityCurve = aLayerTemplate["thresholdOpacityCurve"];
 
 		if tUnit and tThresholdOpacityCurve then
-			return UnitHealthPercent(tUnit, true, tThresholdOpacityCurve);
+			if not sSecretCapabilitiesEnabled then
+				return UnitHealthPercent(tUnit, true, tThresholdOpacityCurve);
+			end
+
+			_, _, _, tThresholdOpacity = tThresholdOpacityCurve:EvaluateUnpacked(VUHDO_getLayerTemplateHealthPercent(tUnit, aLayerTemplate));
+
+			return tThresholdOpacity;
 		end
 
 		return nil;
@@ -1692,9 +1713,14 @@ do
 			return;
 		end
 
-		tTextR = UnitHealthPercent(tUnit, true, tTextCurves["R"]);
-		tTextG = UnitHealthPercent(tUnit, true, tTextCurves["G"]);
-		tTextB = UnitHealthPercent(tUnit, true, tTextCurves["B"]);
+		if tTextCurves["colorCurve"] then
+			tTextR, tTextG, tTextB = tTextCurves["colorCurve"]:EvaluateUnpacked(VUHDO_getLayerTemplateHealthPercent(tUnit, aLayerTemplate));
+		else
+			tTextR = UnitHealthPercent(tUnit, true, tTextCurves["R"]);
+			tTextG = UnitHealthPercent(tUnit, true, tTextCurves["G"]);
+			tTextB = UnitHealthPercent(tUnit, true, tTextCurves["B"]);
+		end
+
 		VUHDO_setBarBooleanTextInactiveColor(aBar, tTextR, tTextG, tTextB);
 		VUHDO_setBarTextColor(aBar, tTextR, tTextG, tTextB);
 
@@ -1710,6 +1736,7 @@ do
 	local tOpacityCurvesByScale;
 	local tScaledOpacityCurve;
 	local tFillTexture;
+	local tScaledOpacity;
 	local function VUHDO_applyThresholdOpacityVertexColor(aButton, aBar, aLayerTemplate, aColor)
 
 		if not aColor or not aColor["useBackground"] then
@@ -1730,8 +1757,14 @@ do
 			return;
 		end
 
+		if sSecretCapabilitiesEnabled then
+			_, _, _, tScaledOpacity = tScaledOpacityCurve:EvaluateUnpacked(VUHDO_getLayerTemplateHealthPercent(tUnit, aLayerTemplate));
+		else
+			tScaledOpacity = UnitHealthPercent(tUnit, true, tScaledOpacityCurve);
+		end
+
 		tFillTexture = aBar:GetStatusBarTexture();
-		tFillTexture:SetVertexColor(aColor["R"] or 1, aColor["G"] or 1, aColor["B"] or 1, UnitHealthPercent(tUnit, true, tScaledOpacityCurve));
+		tFillTexture:SetVertexColor(aColor["R"] or 1, aColor["G"] or 1, aColor["B"] or 1, tScaledOpacity);
 
 		return;
 

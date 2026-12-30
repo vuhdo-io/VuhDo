@@ -741,6 +741,10 @@ VUHDO_UNIT_AURA_SOURCE_BOTH = 3;
 VUHDO_FORCE_SECRETS_ENABLED = false;
 VUHDO_SECRETS_ENABLED = VUHDO_FORCE_SECRETS_ENABLED or (issecretvalue ~= nil);
 
+VUHDO_SECRET_CAPABILITIES_ENABLED = hasallsecretcaps ~= nil;
+VUHDO_SECRET_CAPABILITY_TYPE_INDEX = Enum.SecretCapability and Enum.SecretCapability.Index or 0;
+VUHDO_SECRET_CAPABILITY_TYPE_TOGGLE = Enum.SecretCapability and Enum.SecretCapability.Toggle or 0;
+
 VUHDO_FORCE_AURA_DATA_RESTRICTED = false;
 VUHDO_AURA_DATA_RESTRICTED = false;
 

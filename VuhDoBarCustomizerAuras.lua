@@ -3880,7 +3880,10 @@ do
 			if tShowStacks and tStackType == 2 and aChargeTexture then
 				tApplications = anAuraData["applications"];
 
-				if tApplications and (issecretvalue(tApplications) or tApplications > 0) then
+				-- FIXME: 12.2 absorb amounts are Scalar secrets and cannot be converted to Index for SetSpriteSheetCell
+				if issecretvalue(tApplications) and not VUHDO_hasSecretIndexCapability(tApplications) then
+					aChargeTexture:Hide();
+				elseif tApplications and (issecretvalue(tApplications) or tApplications > 0) then
 					aChargeTexture:SetTexture("Interface\\AddOns\\VuhDo\\Images\\aura_stacks_spritesheet");
 					aChargeTexture:SetSpriteSheetCell(tApplications, 1, 8);
 

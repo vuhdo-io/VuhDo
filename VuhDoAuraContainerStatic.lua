@@ -307,7 +307,11 @@ do
 			if tAuraFrame then
 				VUHDO_applyStaticBouquetSlotGeometry(tAuraFrame, aButton, aContainerData["containerTemplate"], aStaticSlot);
 
-				tAuraFrame:SetAlphaFromBoolean(tSecretBool, 1, 0);
+				if VUHDO_hasSecretToggleCapability(tSecretBool) then
+					tAuraFrame:SetAlphaFromBoolean(tSecretBool, 1, 0);
+				else
+					tAuraFrame:SetAlpha(1);
+				end
 			end
 
 			return;

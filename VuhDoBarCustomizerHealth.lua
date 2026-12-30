@@ -71,10 +71,12 @@ local VUHDO_AURA_GROUP_GLOW_ACTIVE_KEY;
 local VUHDO_IMMEDIATE = Enum.StatusBarInterpolation.Immediate;
 
 local sSecretsEnabled = VUHDO_SECRETS_ENABLED;
+local sSecretCapabilitiesEnabled = VUHDO_SECRET_CAPABILITIES_ENABLED;
 local sShieldCalculator;
 local sTotalShieldCalculator;
 local sHealAbsorbCalculator;
 local sHideWhenFullHealthCurve;
+local sOverhealTextAlphaCurve;
 local sIsOverhealText;
 local sIsAggroText;
 local sHealthInterpolation = { };
@@ -196,6 +198,7 @@ function VUHDO_customHealthInitShared()
 	end
 
 	sHideWhenFullHealthCurve = VUHDO_buildHideWhenFullHealthCurve();
+	sOverhealTextAlphaCurve = sOverhealTextAlphaCurve or VUHDO_buildOverhealTextAlphaCurve();
 
 	twipe(VUHDO_NAME_TEXTS);
 
@@ -217,26 +220,47 @@ end
 
 
 
---
-local tCurve;
-local tShieldBarColor;
-local tLowAlpha;
-function VUHDO_buildHideWhenFullHealthCurve()
+do
+	--
+	local tCurve;
+	local tShieldBarColor;
+	local tLowAlpha;
+	function VUHDO_buildHideWhenFullHealthCurve()
 
-	if not sSecretsEnabled then
-		return nil;
+		if not sSecretsEnabled then
+			return nil;
+		end
+
+		tShieldBarColor = VUHDO_PANEL_SETUP["BAR_COLORS"]["SHIELD"];
+		tLowAlpha = (tShieldBarColor and tShieldBarColor["useOpacity"] and tShieldBarColor["O"]) or 1;
+
+		tCurve = CreateColorCurve();
+		tCurve:SetType(Enum.LuaCurveType.Step);
+		tCurve:AddPoint(0.0, CreateColor(1, 1, 1, tLowAlpha));
+		tCurve:AddPoint(1.0, CreateColor(1, 1, 1, 0));
+
+		return tCurve;
+
 	end
 
-	tShieldBarColor = VUHDO_PANEL_SETUP["BAR_COLORS"]["SHIELD"];
-	tLowAlpha = (tShieldBarColor and tShieldBarColor["useOpacity"] and tShieldBarColor["O"]) or 1;
 
-	tCurve = CreateColorCurve();
-	tCurve:SetType(Enum.LuaCurveType.Step);
-	tCurve:AddPoint(0.0, CreateColor(1, 1, 1, tLowAlpha));
-	tCurve:AddPoint(1.0, CreateColor(1, 1, 1, 0));
 
-	return tCurve;
+	--
+	local tCurve;
+	function VUHDO_buildOverhealTextAlphaCurve()
 
+		if not sSecretCapabilitiesEnabled then
+			return nil;
+		end
+
+		tCurve = CreateColorCurve();
+		tCurve:SetType(Enum.LuaCurveType.Linear);
+		tCurve:AddPoint(0.0, CreateColor(1, 1, 1, 0));
+		tCurve:AddPoint(1.0, CreateColor(1, 1, 1, 1));
+
+		return tCurve;
+
+	end
 end
 
 
@@ -322,6 +346,7 @@ do
 	local tTotalShield;
 	local tHealthMax;
 	local tAlpha;
+	local tHideWhenFullColor;
 	local tHealthBar;
 	local tShieldBar;
 	local tOvershieldBar;
@@ -382,8 +407,13 @@ do
 			tShieldBar:Show();
 
 			if tHealthBar["isInverted"] and sHideWhenFullHealthCurve then
-				tAlpha = UnitHealthPercent(aUnit, true, sHideWhenFullHealthCurve);
-				tShieldBar:SetAlpha(tAlpha and tAlpha["a"] or 1);
+				if sSecretCapabilitiesEnabled then
+					_, _, _, tAlpha = sHideWhenFullHealthCurve:EvaluateUnpacked(UnitHealthPercent(aUnit, true));
+					tShieldBar:SetAlpha(tAlpha);
+				else
+					tHideWhenFullColor = UnitHealthPercent(aUnit, true, sHideWhenFullHealthCurve);
+					tShieldBar:SetAlpha(tHideWhenFullColor and tHideWhenFullColor["a"] or 1);
+				end
 			end
 
 			VUHDO_updateIncShieldPredictionAnchors(tButton, tPanelNum);
@@ -670,7 +700,14 @@ local tRatio, tBar, tScale;
 local tPanelNum;
 local tIndicatorConfig;
 local tFontString;
+local tAlpha;
 function VUHDO_overhealTextCallback(aUnit, aProviderName, aValue, anIndicatorName, aBouquetName, ...)
+
+	if sSecretCapabilitiesEnabled and issecretvalue(aValue) then
+		_, _, _, tAlpha = sOverhealTextAlphaCurve:EvaluateUnpacked(aValue);
+	else
+		tAlpha = type(aValue) == "string" and 0 or aValue;
+	end
 
 	for _, tButton in pairs(VUHDO_getUnitButtonsSafe(aUnit)) do
 		tPanelNum = VUHDO_BUTTON_CACHE[tButton];
@@ -682,7 +719,7 @@ function VUHDO_overhealTextCallback(aUnit, aProviderName, aValue, anIndicatorNam
 			tFontString = VUHDO_getOverhealText(tBar);
 
 			tFontString:SetText(format(...));
-			tFontString:SetAlpha(type(aValue) == "string" and 0 or aValue);
+			tFontString:SetAlpha(tAlpha);
 
 			if aProviderName["sourceKey"] == "OVERHEAL" then
 				tInfo = VUHDO_RAID[aUnit];

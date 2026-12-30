@@ -69,19 +69,13 @@ local sBossUnitIds = { "boss1", "boss2", "boss3", "boss4", "boss5", "boss6", "bo
 local sLastBossUnitGuids = { };
 local sEmpty = { };
 
-local sAddonRestrictionCvars = {
-	"addonChallengeModeRestrictionsForced",
-	"addonCombatRestrictionsForced",
-	"addonEncounterRestrictionsForced",
-	"addonPvPMatchRestrictionsForced",
-	"addonMapRestrictionsForced",
-	"addonChatRestrictionsForced",
-};
-
-local sAddonRestrictionEnableCvars = {
-	"addonChallengeModeRestrictionsForced",
-	"addonCombatRestrictionsForced",
-	"addonEncounterRestrictionsForced",
+local VUHDO_ADDON_RESTRICTION_TYPE_NAMES = {
+	"ChallengeMode",
+	"Combat",
+	"Encounter",
+	"PvPMatch",
+	"Map",
+	"Chat",
 };
 
 local VUHDO_parseAddonMessage;
@@ -3375,55 +3369,50 @@ end
 
 
 
---
-local tCvar;
-local tCvarValue;
-local tCvarList;
-function VUHDO_setForcedAddonRestrictions(anIsEnabled)
+do
+	--
+	local tTypeName;
+	function VUHDO_setForcedAddonRestrictions(anIsEnabled)
 
-	if anIsEnabled then
-		tCvarList = sAddonRestrictionEnableCvars;
-	else
-		tCvarList = sAddonRestrictionCvars;
+		for tCnt = 1, #VUHDO_ADDON_RESTRICTION_TYPE_NAMES do
+			tTypeName = VUHDO_ADDON_RESTRICTION_TYPE_NAMES[tCnt];
+
+			if not anIsEnabled or tTypeName ~= "Chat" then
+				SetCVar(format("addon%sRestrictionsForced", tTypeName), anIsEnabled and "1" or "0");
+			end
+		end
+
+		if anIsEnabled then
+			VUHDO_Msg("Forced addon restrictions ENABLED - reloading UI.");
+		else
+			VUHDO_Msg("Forced addon restrictions DISABLED - reloading UI.");
+		end
+
+		ReloadUI();
+
+		return;
+
 	end
 
-	for tCnt = 1, #tCvarList do
-		tCvar = tCvarList[tCnt];
 
-		SetCVar(tCvar, anIsEnabled and "1" or "0");
+
+	--
+	local tTypeName;
+	function VUHDO_printForcedAddonRestrictionStatus()
+
+		for tCnt = 1, #VUHDO_ADDON_RESTRICTION_TYPE_NAMES do
+			tTypeName = VUHDO_ADDON_RESTRICTION_TYPE_NAMES[tCnt];
+
+			VUHDO_Msg(format("AddOnRestriction %s: %s, %s", tTypeName,
+				GetCVar(format("addon%sRestrictionsForced", tTypeName)) == "1" and "forced" or "not forced",
+				IsAddOnRestrictionActive(Enum.AddOnRestrictionType[tTypeName]) and "active" or "inactive"));
+		end
+
+		VUHDO_Msg("ShouldAurasBeSecret: " .. (ShouldAurasBeSecret() and "yes" or "no"));
+
+		return;
+
 	end
-
-	if anIsEnabled then
-		VUHDO_Msg("Forced addon restrictions ENABLED - reloading UI.");
-	else
-		VUHDO_Msg("Forced addon restrictions DISABLED - reloading UI.");
-	end
-
-	ReloadUI();
-
-	return;
-
-end
-
-
-
---
-function VUHDO_printForcedAddonRestrictionStatus()
-
-	for tCnt = 1, #sAddonRestrictionCvars do
-		tCvar = sAddonRestrictionCvars[tCnt];
-		tCvarValue = GetCVar(tCvar) or "0";
-
-		VUHDO_Msg(tCvar .. " = " .. tCvarValue);
-	end
-
-	VUHDO_Msg("ShouldAurasBeSecret: " .. (ShouldAurasBeSecret() and "yes" or "no"));
-	VUHDO_Msg("AddOnRestriction Combat: " .. (IsAddOnRestrictionActive(Enum.AddOnRestrictionType["Combat"]) and "active" or "inactive"));
-	VUHDO_Msg("AddOnRestriction Encounter: " .. (IsAddOnRestrictionActive(Enum.AddOnRestrictionType["Encounter"]) and "active" or "inactive"));
-	VUHDO_Msg("AddOnRestriction ChallengeMode: " .. (IsAddOnRestrictionActive(Enum.AddOnRestrictionType["ChallengeMode"]) and "active" or "inactive"));
-
-	return;
-
 end
 
 
