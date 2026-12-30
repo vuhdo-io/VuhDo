@@ -1,4 +1,7 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<Script file="VuhDoNewOptionsPanelBasic.lua" />
+
 	<Frame name="VuhDoNewOptionsPanelBasicTemplate" virtual="true">
 		<Frames>
 			<Frame name="$parentColumsPanel" inherits="VuhDoPanelTemplate">
@@ -400,6 +403,193 @@
 					</CheckButton>
 
 				</Frames>
+			</Frame>
+
+			<Frame name="$parentPositionPanel" inherits="VuhDoPanelTemplate">
+				<Size>
+					<AbsDimension x="180" y="90" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="310" y="-302" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+
+					<Frame name="$parentTitleLabel" inherits="VuhDoLabelFrameTemplate">
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_POSITION" justifyH="LEFT" inherits="VuDoDefaultTitleFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Frame name="$parentOffsetXLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="14" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-33" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="X" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<EditBox name="$parentOffsetXEditBox" letters="8" inherits="VuhDoEditBoxTemplate">
+						<Size>
+							<AbsDimension x="70" y="22" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="34" y="-31" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K941);
+							</OnLoad>
+							<OnShow>VUHDO_lnfPatchFont(self, "Hint"); VUHDO_lnfPatchFont(self, "");</OnShow>
+							<OnEnterPressed>self:ClearFocus();</OnEnterPressed>
+							<OnEscapePressed>VUHDO_panelBasicPositionEditBoxOnEscapePressed(self);</OnEscapePressed>
+							<OnEditFocusLost>self:HighlightText(0, 0); VUHDO_panelBasicPositionEditBoxOnEditFocusLost(self, false);</OnEditFocusLost>
+						</Scripts>
+					</EditBox>
+
+					<Button name="$parentOffsetXMinusButton" text="-" inherits="VuhDoButtonTemplate">
+						<Size>
+							<AbsDimension x="24" y="22" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="112" y="-31" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K943);
+							</OnLoad>
+							<OnClick>VUHDO_panelBasicPositionMoveButtonOnClick(false, -1);</OnClick>
+						</Scripts>
+					</Button>
+
+					<Button name="$parentOffsetXPlusButton" text="+" inherits="VuhDoButtonTemplate">
+						<Size>
+							<AbsDimension x="24" y="22" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="140" y="-31" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K944);
+							</OnLoad>
+							<OnClick>VUHDO_panelBasicPositionMoveButtonOnClick(false, 1);</OnClick>
+						</Scripts>
+					</Button>
+
+					<Frame name="$parentOffsetYLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="14" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-60" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="Y" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<EditBox name="$parentOffsetYEditBox" letters="8" inherits="VuhDoEditBoxTemplate">
+						<Size>
+							<AbsDimension x="70" y="22" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="34" y="-58" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K942);
+							</OnLoad>
+							<OnShow>VUHDO_lnfPatchFont(self, "Hint"); VUHDO_lnfPatchFont(self, "");</OnShow>
+							<OnEnterPressed>self:ClearFocus();</OnEnterPressed>
+							<OnEscapePressed>VUHDO_panelBasicPositionEditBoxOnEscapePressed(self);</OnEscapePressed>
+							<OnEditFocusLost>self:HighlightText(0, 0); VUHDO_panelBasicPositionEditBoxOnEditFocusLost(self, true);</OnEditFocusLost>
+						</Scripts>
+					</EditBox>
+
+					<Button name="$parentOffsetYMinusButton" text="-" inherits="VuhDoButtonTemplate">
+						<Size>
+							<AbsDimension x="24" y="22" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="112" y="-58" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K945);
+							</OnLoad>
+							<OnClick>VUHDO_panelBasicPositionMoveButtonOnClick(true, -1);</OnClick>
+						</Scripts>
+					</Button>
+
+					<Button name="$parentOffsetYPlusButton" text="+" inherits="VuhDoButtonTemplate">
+						<Size>
+							<AbsDimension x="24" y="22" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="140" y="-58" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K946);
+							</OnLoad>
+							<OnClick>VUHDO_panelBasicPositionMoveButtonOnClick(true, 1);</OnClick>
+						</Scripts>
+					</Button>
+
+				</Frames>
+				<Scripts>
+					<OnLoad>VUHDO_panelBasicPositionPanelOnLoad(self);</OnLoad>
+					<OnShow>VUHDO_panelBasicPositionPanelOnShow();</OnShow>
+				</Scripts>
 			</Frame>
 
 			<Frame name="$parentSortByPanel" inherits="VuhDoPanelTemplate">

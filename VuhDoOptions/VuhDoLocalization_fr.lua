@@ -999,6 +999,12 @@ VUHDO_I18N_TT.K937 = "Play this sound when an aura matching this group is remove
 VUHDO_I18N_TT.K938 = "Minimum time in seconds between plays of the same sound for this group.";
 VUHDO_I18N_TT.K939 = "Sound channel used to play the sounds of this group.";
 VUHDO_I18N_TT.K940 = "Override the group's sound for this spell. Default uses the group's sound. Off plays no sound for this spell.";
+VUHDO_I18N_TT.K941 = "Left/right position of the panel. Lower numbers move it left, higher numbers move it right. To center the panel, set Anchor to top or bottom center and enter 0.";
+VUHDO_I18N_TT.K942 = "Up/down position of the panel. Lower numbers move it down, higher numbers move it up. To center the panel, set Anchor to left or right center and enter 0.";
+VUHDO_I18N_TT.K943 = "Moves the panel left by 1.";
+VUHDO_I18N_TT.K944 = "Moves the panel right by 1.";
+VUHDO_I18N_TT.K945 = "Moves the panel down by 1.";
+VUHDO_I18N_TT.K946 = "Moves the panel up by 1.";
 
 VUHDO_I18N_DEFAULT_PROFILE = "Profil\npar défaut";
 VUHDO_I18N_DEFAULT_LAYOUT = "Disposition \npar défaut";
