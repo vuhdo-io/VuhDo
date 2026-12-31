@@ -45,6 +45,8 @@ IF SOMETHING LOOKS WRONG
   possible, a screenshot.
 
 CREDITS AND LICENSES
+  - Author of the skin: Ianto-C'thunEU.
+  - The license of this skin is granted to VuhDo and its developers.
   - VuhDo belongs to its authors: Iza@Gilneas, humfras and
     Ivaria@Hyjal. This skin is not part of VuhDo.
   - Fonts: Space Grotesk, Orbitron and JetBrains Mono, under the SIL
@@ -98,6 +100,8 @@ SI ALGO SE VE MAL
   pestaña en la que ocurre y, si puedes, añade una captura.
 
 CRÉDITOS Y LICENCIAS
+  - Autor de la skin: Ianto-C'thunEU.
+  - La licencia de esta skin se cede a VuhDo y sus desarrolladores.
   - VuhDo es de sus autores: Iza@Gilneas, humfras e Ivaria@Hyjal.
     Esta skin no forma parte de VuhDo.
   - Fuentes: Space Grotesk, Orbitron y JetBrains Mono, con licencia
