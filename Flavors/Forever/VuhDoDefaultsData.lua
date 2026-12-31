@@ -351,6 +351,7 @@ VUHDO_DEFAULT_AURA_GROUPS_FLAVOR_ENTRIES = {
 			["canApplyAura"] = 1,
 		},
 		["maxDurationSeconds"] = 15,
+		["isDisabledInBattleground"] = true,
 		["priority"] = 50,
 		["colorType"] = VUHDO_AURA_GROUP_COLOR_OFF,
 		["canColorBar"] = false,

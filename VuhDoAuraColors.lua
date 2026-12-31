@@ -50,6 +50,7 @@ local VUHDO_hasInferredAura;
 local VUHDO_createTablePool;
 local VUHDO_auraMatchesFilter;
 local VUHDO_getAuraGroupEffectiveUnitScope;
+local VUHDO_isAuraGroupDisabledByBattleground;
 local VUHDO_isAuraGroupInScopeForUnit;
 local VUHDO_isAuraIgnored;
 local VUHDO_isAuraDataRestricted;
@@ -263,6 +264,7 @@ local function VUHDO_auraColorsInitLocalOverridesFunctions()
 	VUHDO_isLegacyMissingBuffBarColor = _G["VUHDO_isLegacyMissingBuffBarColor"];
 	VUHDO_syncAllOverlayUnits = _G["VUHDO_syncAllOverlayUnits"];
 	VUHDO_buildAuraGroupNativeFilterString = _G["VUHDO_buildAuraGroupNativeFilterString"];
+	VUHDO_isAuraGroupDisabledByBattleground = _G["VUHDO_isAuraGroupDisabledByBattleground"];
 	VUHDO_auraSourceMatchesFilter = _G["VUHDO_auraSourceMatchesFilter"];
 	VUHDO_invalidateOverlayBuildKeys = _G["VUHDO_invalidateOverlayBuildKeys"];
 	VUHDO_invalidateNativeAuraSoundScanCache = _G["VUHDO_invalidateNativeAuraSoundScanCache"];
@@ -468,7 +470,7 @@ do
 		for tGroupId, tGroup in pairs(VUHDO_CONFIG["AURA_GROUPS"] or sEmpty) do
 			tEffectiveColorType = tGroup["colorType"] or ((tGroup["canColorBar"] or tGroup["canColorText"]) and VUHDO_AURA_GROUP_COLOR_DISPEL or VUHDO_AURA_GROUP_COLOR_OFF);
 
-			if tGroup["enabled"] ~= false and (tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or
+			if tGroup["enabled"] ~= false and not VUHDO_isAuraGroupDisabledByBattleground(tGroup) and (tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or
 				(tEffectiveColorType == VUHDO_AURA_GROUP_COLOR_OFF and VUHDO_BOUQUET_TRACKED_AURA_GROUP_IDS[tGroupId])) then
 				if tGroup["isInferred"] then
 					tColorBarGroup = sCanColorBarGroupPool:get();
@@ -581,6 +583,7 @@ do
 
 				if not (VUHDO_CONFIG["AURA_GROUPS"] and VUHDO_CONFIG["AURA_GROUPS"][tGroupId]) and tGroup["enabled"] ~= false and not (VUHDO_CONFIG["AURA_GROUP_DISABLED"] and VUHDO_CONFIG["AURA_GROUP_DISABLED"][tGroupId]) and
 					not (VUHDO_DEFAULT_AURA_GROUPS[tGroupId] and VUHDO_DEFAULT_AURA_GROUPS[tGroupId]["enabled"] == false) and
+					not VUHDO_isAuraGroupDisabledByBattleground(tGroup) and
 					(tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or (tEffectiveColorType == VUHDO_AURA_GROUP_COLOR_OFF and VUHDO_BOUQUET_TRACKED_AURA_GROUP_IDS[tGroupId])) then
 					if tGroup["isInferred"] then
 						tColorBarGroup = sCanColorBarGroupPool:get();

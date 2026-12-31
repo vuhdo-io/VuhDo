@@ -69,6 +69,9 @@ local VUHDO_getBouquetLayerTemplate;
 local VUHDO_getUnitButtonsPanel;
 local VUHDO_updateHealthBarsFor;
 local VUHDO_getAuraListEntryMatchValue;
+local VUHDO_isInBattleground;
+local VUHDO_markAuraGroupChanged;
+local VUHDO_timeRegisterBouquets;
 
 VUHDO_UNIT_AURA_CACHE = VUHDO_UNIT_AURA_CACHE or { };
 local VUHDO_UNIT_AURA_CACHE = VUHDO_UNIT_AURA_CACHE;
@@ -186,6 +189,7 @@ local sSlotDataPool;
 local sReverseIndexArrayPool;
 
 local sHasActiveAuraFilters = false;
+local sIsInBattleground = false;
 
 local sAllGroups = { };
 local sScaleCounts = { };
@@ -309,6 +313,9 @@ do
 		VUHDO_getUnitButtonsPanel = _G["VUHDO_getUnitButtonsPanel"];
 		VUHDO_updateHealthBarsFor = _G["VUHDO_updateHealthBarsFor"];
 		VUHDO_getAuraListEntryMatchValue = _G["VUHDO_getAuraListEntryMatchValue"];
+		VUHDO_isInBattleground = _G["VUHDO_isInBattleground"];
+		VUHDO_markAuraGroupChanged = _G["VUHDO_markAuraGroupChanged"];
+		VUHDO_timeRegisterBouquets = _G["VUHDO_timeRegisterBouquets"];
 
 		VUHDO_updateAuraDisplaysForUnit = _G["VUHDO_deferUpdateAuraDisplaysForUnit"];
 		VUHDO_updateHealthBarsFor = _G["VUHDO_deferUpdateHealthBarsFor"];
@@ -624,7 +631,60 @@ do
 			return nil;
 		end
 
+		if sIsInBattleground and tGroup["isDisabledInBattleground"] then
+			return nil;
+		end
+
 		return tGroup;
+
+	end
+
+
+
+	--
+	function VUHDO_isAuraGroupDisabledByBattleground(aGroup)
+
+		return sIsInBattleground and aGroup["isDisabledInBattleground"] == true;
+
+	end
+
+
+
+	--
+	local tIsInBattleground;
+	local tIsAnyGroupChanged;
+	function VUHDO_updateAuraGroupBattlegroundState()
+
+		tIsInBattleground = VUHDO_isInBattleground();
+
+		if tIsInBattleground == sIsInBattleground then
+			return;
+		end
+
+		sIsInBattleground = tIsInBattleground;
+		tIsAnyGroupChanged = false;
+
+		for tGroupId, tGroup in pairs(VUHDO_DEFAULT_AURA_GROUPS) do
+			if tGroup["isDisabledInBattleground"] and not VUHDO_AURA_GROUPS[tGroupId] then
+				VUHDO_markAuraGroupChanged(tGroupId, true, true);
+
+				tIsAnyGroupChanged = true;
+			end
+		end
+
+		for tGroupId, tGroup in pairs(VUHDO_AURA_GROUPS) do
+			if tGroup["isDisabledInBattleground"] then
+				VUHDO_markAuraGroupChanged(tGroupId, true, true);
+
+				tIsAnyGroupChanged = true;
+			end
+		end
+
+		if tIsAnyGroupChanged then
+			VUHDO_timeRegisterBouquets(0.3);
+		end
+
+		return;
 
 	end
 
@@ -914,7 +974,7 @@ do
 		end
 
 		for tGroupId, tGroup in pairs(VUHDO_CONFIG["AURA_GROUPS"] or sEmpty) do
-			if tGroup["enabled"] ~= false then
+			if tGroup["enabled"] ~= false and not VUHDO_isAuraGroupDisabledByBattleground(tGroup) then
 				tEffectiveColorType = tGroup["colorType"] or VUHDO_AURA_GROUP_COLOR_OFF;
 
 				if tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or VUHDO_auraGroupHasAnySound(tGroup) then
@@ -925,7 +985,7 @@ do
 
 		for tGroupId, tGroup in pairs(VUHDO_DEFAULT_AURA_GROUPS or sEmpty) do
 			if not (VUHDO_CONFIG["AURA_GROUPS"] or sEmpty)[tGroupId] then
-				if tGroup["enabled"] ~= false and not (VUHDO_CONFIG["AURA_GROUP_DISABLED"] and VUHDO_CONFIG["AURA_GROUP_DISABLED"][tGroupId]) then
+				if tGroup["enabled"] ~= false and not (VUHDO_CONFIG["AURA_GROUP_DISABLED"] and VUHDO_CONFIG["AURA_GROUP_DISABLED"][tGroupId]) and not VUHDO_isAuraGroupDisabledByBattleground(tGroup) then
 					tEffectiveColorType = tGroup["colorType"] or VUHDO_AURA_GROUP_COLOR_OFF;
 
 					if tEffectiveColorType >= VUHDO_AURA_GROUP_COLOR_DISPEL or VUHDO_auraGroupHasAnySound(tGroup) then

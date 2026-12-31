@@ -374,7 +374,7 @@ Unfortunately, Blizzard's restrictions on tracking debuffs on allies also affect
 
 There's three main ways to show Weakened Soul.
 
-*These go for PvE currently. In PvP, all kinds of Debuffs may show up in place of Weakened Soul.*
+*These only work in PvE. Weakened Soul can't be told apart from debuffs applied by enemy players, so the "Priest Weakened Soul" group is inactive in battlegrounds and arenas. Power Word: Shield itself is still shown there.*
 
 **<u>1. Show them alongside your HoTs, WS hidden underneath PW:S</u>**
 

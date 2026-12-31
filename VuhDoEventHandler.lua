@@ -1340,6 +1340,8 @@ do
 
 		elseif "ENCOUNTER_END" == anEvent or "ZONE_CHANGED_NEW_AREA" == anEvent then
 			if VUHDO_VARIABLES_LOADED then
+				VUHDO_updateAuraGroupBattlegroundState();
+
 				VUHDO_processPendingAuraContainerBuilds();
 
 				VUHDO_TIMERS["REFRESH_AURA_CONTAINERS"] = 0.5;
@@ -1444,6 +1446,8 @@ do
 			VUHDO_initAddonMessages();
 
 			if VUHDO_VARIABLES_LOADED then
+				VUHDO_updateAuraGroupBattlegroundState();
+
 				VUHDO_syncAuraContainersForAllRaidUnits();
 
 				VUHDO_timeRefreshMissingBuffContainers(0.3);
