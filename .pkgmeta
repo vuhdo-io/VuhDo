@@ -42,3 +42,4 @@ ignore:
 	
 move-folders:
     VuhDo/VuhDoOptions: VuhDoOptions
+    VuhDo/VuhDo_Harbinger: VuhDo_Harbinger

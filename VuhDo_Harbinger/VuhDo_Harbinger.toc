@@ -1,0 +1,34 @@
+## Interface: 120107
+## Title: VuhDo ['vu:du:] - Harbinger skin
+## Notes: Harbinger Tech skin for the VuhDo options window. Choose it under Tools > Reset > Skin.
+## Version: 1.0.3
+## X-Name: Harbinger
+## IconTexture: Interface\AddOns\VuhDo\Images\TemporaryPortrait-Female-BloodElf-VuhDo
+
+## Category-enUS: Unit Frames
+## Category-deDE: Einheitenfenster
+## Category-esES: Marcos de unidades
+## Category-esMX: Marcos de unidades
+## Category-frFR: Portraits d'unités
+## Category-itIT: Riquadri delle unità
+## Category-koKR: 개체창
+## Category-ptBR: Quadros de unidade
+## Category-ruRU: Рамки портретов
+## Category-zhCN: 单位框体
+## Category-zhTW: 單位框架
+
+## Dependencies: VuhDoOptions
+## DefaultState: Enabled
+
+VuhDo_Harbinger.lua
+VuhDo_Harbinger_PanelData.lua
+VuhDo_Harbinger_Layout.lua
+VuhDo_Harbinger_Bouquet.lua
+VuhDo_Harbinger_Spells.lua
+VuhDo_Harbinger_Buffs.lua
+VuhDo_Harbinger_Auras.lua
+VuhDo_Harbinger_Panels.lua
+VuhDo_Harbinger_Indicators.lua
+VuhDo_Harbinger_Colors.lua
+VuhDo_Harbinger_Tools.lua
+VuhDo_Harbinger_Move.lua
