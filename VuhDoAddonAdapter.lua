@@ -46,6 +46,8 @@ VUHDO_LibSpec = LibStub("LibSpecialization", true);
 VUHDO_LibSharedMedia:Register("font", "Arial Black", "Interface\\AddOns\\VuhDo\\Fonts\\ariblk.ttf");
 VUHDO_LibSharedMedia:Register("font", "Emblem",	"Interface\\AddOns\\VuhDo\\Fonts\\Emblem.ttf");
 VUHDO_LibSharedMedia:Register("font", "Vixar",	"Interface\\AddOns\\VuhDo\\Fonts\\vixar.ttf");
+VUHDO_LibSharedMedia:Register("font", "Quicksand SemiBold", "Interface\\AddOns\\VuhDo\\Fonts\\Quicksand-SemiBold.ttf");
+VUHDO_LibSharedMedia:Register("font", "Quicksand Bold", "Interface\\AddOns\\VuhDo\\Fonts\\Quicksand-Bold.ttf");
 
 local function VUHDO_registerLsmBar(...)
 	for tCnt = 1, select('#', ...) do
