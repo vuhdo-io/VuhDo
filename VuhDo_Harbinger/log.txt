@@ -1,0 +1,78 @@
+================================================================
+ VuhDo - Harbinger skin
+ Update log / Registro de actualizaciones
+ Newest version first / La versión más reciente, arriba
+================================================================
+
+
+1.0.4  (2027-01-01)
+VuhDo 3.228 (alpha 9) - World of Warcraft 12.1.7
+----------------------------------------------------------------
+
+[ENGLISH]
+  - Colors > Raid Icons: the second pair of Background and Text names
+    that VuhDo added no longer shows over the table.
+
+[ESPAÑOL]
+  - Colores > Icono de banda: ya no aparece sobre la tabla la segunda
+    pareja de rótulos Fondo y Texto que ha añadido VuhDo.
+
+
+1.0.3  (2026-12-30)
+VuhDo 3.228 - World of Warcraft 12.1.7
+----------------------------------------------------------------
+
+[ENGLISH]
+  Adapted to the new options of VuhDo 3.228:
+  - Panels > General: new Position box (X and Y) beside Sort by and
+    Anchor.
+  - Panels > Text: room for the realm (or surname) options of the name.
+  - Panels > Auras: Edit button for the group, pandemic options and
+    Timer Mode, with its own window.
+  - Panels > Indicators: the glow of the special dot is now a
+    drop-down list.
+  - Auras > Groups: Sounds button with its own window, and Strict
+    Order. The spell window has the timer mode, the pandemic options
+    and the sounds.
+  - Colors > Auras: pandemic warnings and their colour, timer mode and
+    its threshold.
+  - Tools > Reset: new Default Layouts box; the short boxes go two in
+    a row.
+  - Tools > Key Layouts: names above the fields, and the Update button.
+  - General > Misc: room for Cyrillic Fallback.
+  Also:
+  - The Text Options window opens in the middle of the options window.
+
+[ESPAÑOL]
+  Adaptada a las opciones nuevas de VuhDo 3.228:
+  - Paneles > General: nuevo recuadro Posición (X e Y) junto a Ordenar
+    por y Ancla.
+  - Paneles > Texto: sitio para las opciones de reino (o apellido) del
+    nombre.
+  - Paneles > Auras: botón Edit del grupo, opciones de pandemia y Timer
+    Mode, con su propia ventana.
+  - Paneles > Indicadores: el resplandor del punto especial es ahora
+    una lista desplegable.
+  - Auras > Grupos: botón Sounds con su propia ventana, y Strict Order.
+    La ventana del hechizo incluye el modo del temporizador, las
+    opciones de pandemia y los sonidos.
+  - Colores > Auras: avisos de pandemia y su color, modo del
+    temporizador y su umbral.
+  - Herram. > Reiniciar: nuevo recuadro Default Layouts; los recuadros
+    cortos van de dos en dos.
+  - Herram. > Key Layouts: nombres encima de los campos y botón Update.
+  - General > Varios: sitio para Cyrillic Fallback.
+  Además:
+  - La ventana Opciones de texto se abre en el centro de la ventana de
+    opciones.
+
+
+1.0.2
+VuhDo 3.219 - World of Warcraft 12.1.0
+----------------------------------------------------------------
+
+[ENGLISH]
+  - Version before this log was started.
+
+[ESPAÑOL]
+  - Versión anterior al inicio de este registro.
