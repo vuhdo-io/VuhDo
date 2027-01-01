@@ -181,12 +181,15 @@ do
 	--
 	local tOffsetX;
 	local tOffsetY;
+	local tPixelSize;
 	function VUHDO_panelBasicPositionMoveButtonOnClick(anIsVertical, aDelta)
 
 		tOffsetX, tOffsetY = VUHDO_panelBasicGetPositionOffsets(DESIGN_MISC_PANEL_NUM);
 
 		if tOffsetX and VUHDO_mayMoveHealPanels() then
-			VUHDO_panelBasicSetPositionOffsets(DESIGN_MISC_PANEL_NUM, tOffsetX + (anIsVertical and 0 or aDelta), tOffsetY + (anIsVertical and aDelta or 0));
+			tPixelSize = VUHDO_getPixelToUIUnitFactor() / VUHDO_getPixelScale();
+
+			VUHDO_panelBasicSetPositionOffsets(DESIGN_MISC_PANEL_NUM, tOffsetX + (anIsVertical and 0 or aDelta * tPixelSize), tOffsetY + (anIsVertical and aDelta * tPixelSize or 0));
 		end
 
 		VUHDO_panelBasicUpdatePositionEditBoxes();
