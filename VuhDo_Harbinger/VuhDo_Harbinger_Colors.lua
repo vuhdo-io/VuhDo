@@ -507,6 +507,10 @@ local function layoutRaidIcons()
 	placeHeader(F(C .. "BackgroundLabel"), F(C), tColumnX, FIRST_ROW - HEADER_UP, tColumnW);
 	placeHeader(F(C .. "TextLabel"), F(C), tColumnX + tColumnW, FIRST_ROW - HEADER_UP, tColumnW);
 
+	-- VuhDo's names over its second column of icons (there is one column here).
+	L.hide(F(C .. "BackgroundLabel2"));
+	L.hide(F(C .. "TextLabel2"));
+
 	local tY = TABLE_TOP;
 
 	for tIcon = 1, 8 do

@@ -2,7 +2,7 @@
 ## Title: VuhDo ['vu:du:] - Harbinger skin
 ## Notes: Harbinger Tech skin for the VuhDo options window. Choose it under Tools > Reset > Skin.
 ## Author: Ianto-C'thunEU
-## Version: 1.0.3
+## Version: 1.0.4
 ## X-Name: Harbinger
 ## IconTexture: Interface\AddOns\VuhDo\Images\TemporaryPortrait-Female-BloodElf-VuhDo
 

@@ -5,6 +5,19 @@
 ================================================================
 
 
+1.0.4  (2027-01-01)
+VuhDo 3.228 (alpha 9) - World of Warcraft 12.1.7
+----------------------------------------------------------------
+
+[ENGLISH]
+  - Colors > Raid Icons: the second pair of Background and Text names
+    that VuhDo added no longer shows over the table.
+
+[ESPAÑOL]
+  - Colores > Icono de banda: ya no aparece sobre la tabla la segunda
+    pareja de rótulos Fondo y Texto que ha añadido VuhDo.
+
+
 1.0.3  (2026-12-30)
 VuhDo 3.228 - World of Warcraft 12.1.7
 ----------------------------------------------------------------
