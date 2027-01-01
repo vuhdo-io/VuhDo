@@ -22,7 +22,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-10" />
+									<AbsDimension x="13" y="-7" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -41,7 +41,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-36" />
+									<AbsDimension x="13" y="-35" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -57,7 +57,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="80" y="-32" />
+									<AbsDimension x="79" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -79,7 +79,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-64" />
+									<AbsDimension x="13" y="-63" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -98,7 +98,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="14" y="-82" />
+									<AbsDimension x="13" y="-81" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -117,7 +117,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="14" y="-336" />
+									<AbsDimension x="13" y="-331" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -134,7 +134,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="71" y="-336" />
+									<AbsDimension x="70" y="-331" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -151,7 +151,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="278" y="-64" />
+									<AbsDimension x="277" y="-63" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -170,7 +170,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="278" y="-82" />
+									<AbsDimension x="277" y="-81" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -189,7 +189,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="278" y="-336" />
+									<AbsDimension x="277" y="-331" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -206,7 +206,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="335" y="-336" />
+									<AbsDimension x="334" y="-331" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -223,7 +223,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="392" y="-336" />
+									<AbsDimension x="391" y="-331" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -240,7 +240,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="180" y="-150" />
+									<AbsDimension x="179" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -276,7 +276,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="180" y="-188" />
+									<AbsDimension x="179" y="-183" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -312,7 +312,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="180" y="-232" />
+									<AbsDimension x="179" y="-221" />
 								</Offset>
 							</Anchor>
 						</Anchors>

@@ -19,7 +19,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-150" />
+									<AbsDimension x="13" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -38,7 +38,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-44" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -67,7 +67,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-106" />
+									<AbsDimension x="13" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -87,7 +87,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-78" />
+									<AbsDimension x="13" y="-76" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -103,12 +103,12 @@
 
 			<Frame name="$parentWheelPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="169" y="88" />
+					<AbsDimension x="310" y="85" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="328" y="-12" />
+							<AbsDimension x="12" y="-215" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -126,7 +126,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="32" y="-40" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>

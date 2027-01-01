@@ -16,7 +16,7 @@
 		<Frames>
 			<Frame name="$parentRaidIconPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="240" y="215" />
+					<AbsDimension x="240" y="252" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -40,7 +40,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="128" y="-7" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -59,7 +59,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-62" />
+									<AbsDimension x="13" y="-99" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -81,7 +81,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="50" y="-108" />
+									<AbsDimension x="45" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -250,7 +250,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="200" y="-74" />
+									<AbsDimension x="195" y="-111" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -271,7 +271,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="18" y="-181" />
+									<AbsDimension x="13" y="-218" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -289,7 +289,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="18" y="-40" />
+									<AbsDimension x="13" y="-73" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -331,7 +331,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="130" y="-30" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -351,7 +351,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-68" />
+									<AbsDimension x="13" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -372,7 +372,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="50" y="-120" />
+									<AbsDimension x="45" y="-121" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -533,7 +533,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="200" y="-88" />
+									<AbsDimension x="195" y="-89" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -553,7 +553,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="18" y="-195" />
+									<AbsDimension x="13" y="-196" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -570,7 +570,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="22" y="-225" />
+									<AbsDimension x="17" y="-226" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -586,7 +586,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="22" y="-270" />
+									<AbsDimension x="17" y="-271" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -602,7 +602,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="18" y="-245" />
+									<AbsDimension x="13" y="-246" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -622,7 +622,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="18" y="-290" />
+									<AbsDimension x="13" y="-291" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -645,12 +645,12 @@
 
 			<Frame name="$parentFrameStrataPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="190" y="75" />
+					<AbsDimension x="240" y="70" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="258" y="-233" />
+							<AbsDimension x="258" y="-270" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -660,7 +660,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-33" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
