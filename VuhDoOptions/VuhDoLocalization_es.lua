@@ -1841,9 +1841,9 @@ VUHDO_I18N_AURA_SHOW_ON = "Show On";
 VUHDO_I18N_AURA_SHOW_ON_FRIENDLY = "Friendly";
 VUHDO_I18N_AURA_SHOW_ON_BOTH = "Both";
 VUHDO_I18N_MATCH_BY_NAME = "Buscar por nombre";
-VUHDO_I18N_COLOR_ON_PANDEMIC = "Color en ventana de renovaci\195\179n";
-VUHDO_I18N_FLASH_ON_PANDEMIC = "Destello en ventana de renovaci\195\179n";
-VUHDO_I18N_PANDEMIC = "Ventana de renovaci\195\179n";
+VUHDO_I18N_COLOR_ON_PANDEMIC = "Color de Pandemia";
+VUHDO_I18N_FLASH_ON_PANDEMIC = "Destello de Pandemia";
+VUHDO_I18N_PANDEMIC = "Pandemia";
 VUHDO_I18N_AURA_GROUP_BOUQUET_CYCLE = "This bouquet already refers to this aura group. Adding it would create a loop.";
 
 VUHDO_I18N_REALM = "Reino";
