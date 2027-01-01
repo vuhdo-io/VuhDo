@@ -81,6 +81,8 @@ local sAlphabetFontPathCache = { };
 local sNoCyrillicFontPaths = {
 	["Interface\\AddOns\\VuhDo\\Fonts\\Emblem.ttf"] = true,
 	["Interface\\AddOns\\VuhDo\\Fonts\\vixar.ttf"] = true,
+	["Interface\\AddOns\\VuhDo\\Fonts\\Quicksand-SemiBold.ttf"] = true,
+	["Interface\\AddOns\\VuhDo\\Fonts\\Quicksand-Bold.ttf"] = true,
 
 	["Interface\\AddOns\\SharedMedia\\fonts\\adventure\\Adventure.ttf"] = true,
 	["Interface\\AddOns\\SharedMedia\\fonts\\all_hooked_up\\HookedUp.ttf"] = true,
