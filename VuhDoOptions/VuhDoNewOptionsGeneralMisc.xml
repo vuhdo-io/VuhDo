@@ -473,7 +473,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-38" />
+									<AbsDimension x="13" y="-35" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -497,7 +497,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="135" y="-34" />
+									<AbsDimension x="135" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -518,7 +518,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="310" y="-34" />
+									<AbsDimension x="310" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
