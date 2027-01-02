@@ -642,6 +642,7 @@ do
 	local tSeenTexts;
 	local tConfig;
 	local tDefaultGroups;
+	local tExtraSpellIds;
 	function VUHDO_lnfAutoCompleteBuildAuraIndex(aState)
 
 		if InCombatLockdown() and #aState["keys"] > 0 then
@@ -654,6 +655,12 @@ do
 		tDefaultGroups = _G["VUHDO_DEFAULT_AURA_GROUPS"];
 
 		VUHDO_lnfAutoCompleteCollectAuraGroupEntries(tDefaultGroups or sEmpty, tSeenTexts, tKeyedEntries);
+
+		tExtraSpellIds = _G["VUHDO_DEFAULT_AURA_GROUPS_EXTRA_SPELL_IDS"];
+
+		for _, tExtraSpellId in ipairs(tExtraSpellIds) do
+			VUHDO_lnfAutoCompleteAddIdOrName(tSeenTexts, tKeyedEntries, tExtraSpellId);
+		end
 
 		tConfig = _G["VUHDO_CONFIG"];
 

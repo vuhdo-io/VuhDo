@@ -7,7 +7,7 @@
 
 			<Frame name="$parentIgnorePanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="238" y="220" />
+					<AbsDimension x="276" y="220" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -44,7 +44,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="33" y="-58" />
+									<AbsDimension x="13" y="-40" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -157,7 +157,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="40" y="-180" />
+									<AbsDimension x="13" y="-180" />
 								</Offset>
 							</Anchor>
 						</Anchors>

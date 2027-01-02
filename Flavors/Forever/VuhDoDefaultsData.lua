@@ -147,6 +147,12 @@ VUHDO_CLASS_DEFAULT_SPELL_ASSIGNMENT = {
 
 
 
+VUHDO_DEFAULT_AURA_GROUPS_EXTRA_SPELL_IDS = {
+	20707, -- Soulstone Resurrection
+};
+
+
+
 VUHDO_DEFAULT_AURA_GROUPS_FLAVOR_ENTRIES = {
 	["RESTORATION_DRUID_HOTS"] = {
 		["type"] = 2,
@@ -351,6 +357,7 @@ VUHDO_DEFAULT_AURA_GROUPS_FLAVOR_ENTRIES = {
 			["canApplyAura"] = 1,
 		},
 		["maxDurationSeconds"] = 15,
+		["isDisabledInBattleground"] = true,
 		["priority"] = 50,
 		["colorType"] = VUHDO_AURA_GROUP_COLOR_OFF,
 		["canColorBar"] = false,

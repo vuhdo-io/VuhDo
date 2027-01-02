@@ -29,12 +29,12 @@
 		<Frames>
 			<Frame name="$parentEnablePanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="140" y="108" />
+					<AbsDimension x="436" y="72" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="250" y="-12" />
+							<AbsDimension x="12" y="-12" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -44,7 +44,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-27" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -60,7 +60,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-65" />
+									<AbsDimension x="227" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -86,12 +86,12 @@
 
 			<Frame name="$parentColorPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="232" y="363" />
+					<AbsDimension x="436" y="211" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="12" y="-12" />
+							<AbsDimension x="12" y="-90" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -197,7 +197,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="177" y="-202" />
+									<AbsDimension x="391" y="-50" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -213,7 +213,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="131" y="-202" />
+									<AbsDimension x="345" y="-50" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -229,7 +229,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="177" y="-240" />
+									<AbsDimension x="391" y="-88" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -245,7 +245,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="131" y="-240" />
+									<AbsDimension x="345" y="-88" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -261,7 +261,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="177" y="-278" />
+									<AbsDimension x="391" y="-126" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -277,7 +277,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="131" y="-278" />
+									<AbsDimension x="345" y="-126" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -293,7 +293,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="177" y="-316" />
+									<AbsDimension x="391" y="-164" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -309,7 +309,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="131" y="-316" />
+									<AbsDimension x="345" y="-164" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -469,7 +469,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-202" />
+									<AbsDimension x="227" y="-50" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -490,7 +490,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-240" />
+									<AbsDimension x="227" y="-88" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -511,7 +511,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-278" />
+									<AbsDimension x="227" y="-126" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -532,7 +532,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-316" />
+									<AbsDimension x="227" y="-164" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -556,13 +556,51 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="187" y="-26" />
+									<AbsDimension x="134" y="-26" />
 								</Offset>
 							</Anchor>
 						</Anchors>
 						<Layers>
 							<Layer>
-								<FontString name="$parentLabel" text="VUHDO_I18N_TEXT" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								<FontString name="$parentLabel" text="VUHDO_I18N_TEXT" justifyH="RIGHT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Frame name="$parentBackgroundLabel2" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="75" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="302" y="-26" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_BACKGROUND" justifyH="RIGHT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Frame name="$parentTextLabel2" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="75" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="348" y="-26" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_TEXT" justifyH="RIGHT" inherits="VuDoDefaultFontTemplate">
 								</FontString>
 							</Layer>
 						</Layers>

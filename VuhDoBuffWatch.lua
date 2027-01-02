@@ -1816,7 +1816,6 @@ do
 
 	--
 	local tCountStr;
-	local tRemainingSeconds;
 	local tTimerLabel;
 	local tDurationTextBinding;
 	local function VUHDO_setBuffSwatchTimer(aSwatchName, aSecsNum, aCount, aDuration)
@@ -1841,9 +1840,7 @@ do
 			tDurationTextBinding:SetDuration(aDuration);
 			tDurationTextBinding:SetEnabled(true);
 
-			tRemainingSeconds = aDuration:GetRemainingDuration();
-
-			tTimerLabel:SetAlpha(tRemainingSeconds or 0);
+			tTimerLabel:SetAlpha(1);
 
 			return;
 		end

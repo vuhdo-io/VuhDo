@@ -3,7 +3,7 @@
 		<Frames>
 			<Frame name="$parentTextposPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="180" y="182" />
+					<AbsDimension x="171" y="182" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -30,7 +30,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="40" y="-50" />
+									<AbsDimension x="37" y="-50" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -361,7 +361,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="150" y="-10" />
+									<AbsDimension x="147" y="-10" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -376,7 +376,7 @@
 
 					<Frame name="$parentXAdjustSlider" inherits="VuhDoHSliderTemplate">
 						<Size>
-							<AbsDimension x="160" y="32" />
+							<AbsDimension x="151" y="32" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
@@ -399,12 +399,12 @@
 
 			<Frame name="$parentHitpointsPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="365" y="180" />
+					<AbsDimension x="332" y="203" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="152" y="-242" />
+							<AbsDimension x="189" y="-244" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -417,7 +417,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="130" y="-4" />
+									<AbsDimension x="111" y="-16" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -478,7 +478,7 @@
 								<Anchors>
 									<Anchor point="TOPLEFT">
 										<Offset>
-											<AbsDimension x="120" y="-15" />
+											<AbsDimension x="111" y="-15" />
 										</Offset>
 									</Anchor>
 								</Anchors>
@@ -495,7 +495,7 @@
 								<Anchors>
 									<Anchor point="TOPLEFT">
 										<Offset>
-											<AbsDimension x="120" y="-53" />
+											<AbsDimension x="111" y="-53" />
 										</Offset>
 									</Anchor>
 								</Anchors>
@@ -512,7 +512,7 @@
 								<Anchors>
 									<Anchor point="TOPLEFT">
 										<Offset>
-											<AbsDimension x="120" y="-91" />
+											<AbsDimension x="111" y="-91" />
 										</Offset>
 									</Anchor>
 								</Anchors>
@@ -529,7 +529,7 @@
 								<Anchors>
 									<Anchor point="TOPLEFT">
 										<Offset>
-											<AbsDimension x="120" y="-129" />
+											<AbsDimension x="111" y="-129" />
 										</Offset>
 									</Anchor>
 								</Anchors>
@@ -550,7 +550,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-34" />
+									<AbsDimension x="10" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -566,7 +566,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="19" y="-84" />
+									<AbsDimension x="10" y="-88" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -652,12 +652,12 @@
 
 			<Frame name="$parentShowWhatPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="120" y="247" />
+					<AbsDimension x="171" y="247" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="12" y="-199" />
+							<AbsDimension x="12" y="-200" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -667,7 +667,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="10" y="-26" />
+									<AbsDimension x="13" y="-26" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -683,7 +683,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="10" y="-57" />
+									<AbsDimension x="13" y="-57" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -707,7 +707,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="10" y="-88" />
+									<AbsDimension x="13" y="-88" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -724,7 +724,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="10" y="-119" />
+									<AbsDimension x="13" y="-119" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -741,7 +741,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="10" y="-150" />
+									<AbsDimension x="13" y="-150" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -757,7 +757,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="10" y="-181" />
+									<AbsDimension x="13" y="-181" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -773,7 +773,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="10" y="-212" />
+									<AbsDimension x="13" y="-212" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -799,12 +799,12 @@
 
 			<Frame name="$parentBarTextPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="320" y="220" />
+					<AbsDimension x="332" y="226" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="197" y="-12" />
+							<AbsDimension x="189" y="-12" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -812,12 +812,12 @@
 
 					<Frame name="$parentNameTextSizeSlider" inherits="VuhDoHSliderTemplate">
 						<Size>
-							<AbsDimension x="190" y="32" />
+							<AbsDimension x="200" y="32" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="120" y="-95" />
+									<AbsDimension x="123" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -832,12 +832,12 @@
 
 					<Frame name="$parentLifeTextSizeSlider" inherits="VuhDoHSliderTemplate">
 						<Size>
-							<AbsDimension x="190" y="32" />
+							<AbsDimension x="200" y="32" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="120" y="-137" />
+									<AbsDimension x="123" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -855,12 +855,12 @@
 
 					<Frame name="$parentMaxCharsSlider" inherits="VuhDoHSliderTemplate">
 						<Size>
-							<AbsDimension x="140" y="32" />
+							<AbsDimension x="150" y="32" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="170" y="-180" />
+									<AbsDimension x="173" y="-183" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -878,7 +878,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="12" y="-183" />
+									<AbsDimension x="13" y="-187" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -897,7 +897,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="120" y="-10" />
+									<AbsDimension x="123" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -916,7 +916,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="120" y="-48" />
+									<AbsDimension x="123" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -935,7 +935,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="220" y="-10" />
+									<AbsDimension x="233" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -954,7 +954,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="220" y="-48" />
+									<AbsDimension x="233" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -979,7 +979,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="12" y="-48" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -996,7 +996,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="12" y="-94" />
+									<AbsDimension x="13" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -1012,7 +1012,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="12" y="-136" />
+									<AbsDimension x="13" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>

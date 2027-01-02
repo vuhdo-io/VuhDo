@@ -4,7 +4,6 @@ local GetTime = GetTime;
 local pairs = pairs;
 local string = string;
 local xpcall = xpcall;
-local geterrorhandler = geterrorhandler;
 local unpack = unpack;
 local debugprofilestop = debugprofilestop;
 local MeasureCall = C_AddOnProfiler and C_AddOnProfiler.MeasureCall;
@@ -1485,10 +1484,10 @@ do
 	local tStack;
 	local function VUHDO_deferredTaskErrorHandler(anError)
 
-		geterrorhandler()(anError);
-
 		-- debugstack(start, count1, count2): count1 frames from the top, count2 from the bottom (WoW API; does not skip levels).
 		tStack = debugstack(1, 20, 3);
+
+		VUHDO_callErrorHandler(anError, tStack);
 
 		return tostring(anError) .. "\nStacktrace:\n" .. tStack;
 

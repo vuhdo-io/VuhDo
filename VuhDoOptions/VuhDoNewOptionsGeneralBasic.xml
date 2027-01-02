@@ -3,12 +3,12 @@
 		<Frames>
 			<Frame name="$parentLockPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="130" y="112" />
+					<AbsDimension x="200" y="150" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="258" y="-183" />
+							<AbsDimension x="258" y="-228" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -183,7 +183,7 @@
 
 			<Frame name="$parentFilterPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="238" y="210" />
+					<AbsDimension x="240" y="210" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -213,7 +213,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-31" />
+									<AbsDimension x="125" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -245,7 +245,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-125" />
+									<AbsDimension x="13" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -261,7 +261,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-163" />
+									<AbsDimension x="13" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -277,7 +277,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-69" />
+									<AbsDimension x="125" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -293,7 +293,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-125" />
+									<AbsDimension x="125" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -309,7 +309,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-163" />
+									<AbsDimension x="125" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -335,7 +335,7 @@
 
 			<Frame name="$parentGeneralPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="200" y="165" />
+					<AbsDimension x="200" y="210" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -350,7 +350,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-33" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -377,7 +377,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-110" />
+									<AbsDimension x="13" y="-108" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -398,7 +398,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="20" y="-69" />
+									<AbsDimension x="13" y="-67" />
 								</Offset>
 							</Anchor>
 						</Anchors>

@@ -995,7 +995,7 @@ local function VUHDO_lnfSkinStyleFontFace(aRegion)
 
 	tEntry = VUHDO_lnfSkinSnapshotFontString(aRegion);
 
-	if not tEntry then
+	if not tEntry or not tEntry["fontPath"] then
 		return;
 	end
 

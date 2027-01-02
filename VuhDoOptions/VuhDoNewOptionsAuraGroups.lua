@@ -1183,6 +1183,10 @@ do
 			end
 		end
 
+		for _, tExtraSpellId in ipairs(VUHDO_DEFAULT_AURA_GROUPS_EXTRA_SPELL_IDS) do
+			tSpellIds[tExtraSpellId] = true;
+		end
+
 		tSortTable = { };
 
 		for tSpellId, _ in pairs(tSpellIds) do
@@ -2179,7 +2183,7 @@ function VUHDO_auraGroupsOnNewGroup()
 		["glowBarColor"] = nil,
 		["enabled"] = true,
 		["unitScope"] = VUHDO_AURA_GROUP_UNIT_SCOPE_FRIENDLY,
-		["displayName"] = VUHDO_ensureUniqueAuraGroupDisplayName(VUHDO_I18N_NEW .. " " .. VUHDO_I18N_GROUP),
+		["displayName"] = VUHDO_ensureUniqueAuraGroupDisplayName(VUHDO_I18N_NEW_GROUP),
 		["isHarmful"] = false,
 		["sound"] = nil,
 	};

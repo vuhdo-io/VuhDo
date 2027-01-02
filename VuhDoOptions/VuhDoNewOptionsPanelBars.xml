@@ -15,7 +15,7 @@
 
 			<Frame name="$parentTexturePanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="351" y="89" />
+					<AbsDimension x="440" y="89" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -58,7 +58,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="216" y="-12" />
+									<AbsDimension x="305" y="-12" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -71,7 +71,7 @@
 
 					<Frame name="$parentTextureSlider" inherits="VuhDoHSliderTemplate">
 						<Size>
-							<AbsDimension x="320" y="50" />
+							<AbsDimension x="409" y="50" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
@@ -122,7 +122,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-30" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -142,7 +142,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="226" y="-30" />
+									<AbsDimension x="226" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -162,7 +162,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="226" y="-68" />
+									<AbsDimension x="226" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -180,7 +180,7 @@
 
 			<Frame name="$parentMiscPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="160" y="120" />
+					<AbsDimension x="242" y="150" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -204,7 +204,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="30" y="-30" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -218,12 +218,12 @@
 
 					<Frame name="$parentFlashSensivitySlider" inherits="VuhDoHSliderTemplate">
 						<Size>
-							<AbsDimension x="130" y="50" />
+							<AbsDimension x="212" y="50" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-68" />
+									<AbsDimension x="13" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -243,12 +243,12 @@
 
 			<Frame name="$parentColorPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="126" y="150" />
+					<AbsDimension x="192" y="150" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="178" y="-233" />
+							<AbsDimension x="260" y="-233" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -267,7 +267,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-30" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -283,7 +283,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-68" />
+									<AbsDimension x="13" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -299,7 +299,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-106" />
+									<AbsDimension x="13" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>

@@ -227,15 +227,15 @@ Forces Blizzard **addon restriction** CVars on or off (combat/encounter/challeng
 
 | | |
 |---|---|
-| **Syntax** | `/vd restrict on` — force restrictions **on** (enables a subset of restriction CVars) |
+| **Syntax** | `/vd restrict on` — force restrictions **on** (enables every restriction CVar except chat) |
 | | `/vd restrict off` — force restrictions **off** |
 | | `/vd restrict status` — print the current restriction settings and whether restrictions are active (no reload) |
 | | `/vd restrict` — toggle based on `addonChallengeModeRestrictionsForced` |
 | **Reload UI** | Yes, for `on`, `off`, and bare toggle (not for `status`). |
 
-**CVars touched when enabling:** `addonChallengeModeRestrictionsForced`, `addonCombatRestrictionsForced`, `addonEncounterRestrictionsForced`.
+**CVars touched when enabling:** `addonChallengeModeRestrictionsForced`, `addonCombatRestrictionsForced`, `addonEncounterRestrictionsForced`, `addonPvPMatchRestrictionsForced`, `addonMapRestrictionsForced`.
 
-**CVars touched when disabling:** additionally includes `addonPvPMatchRestrictionsForced`, `addonMapRestrictionsForced`, `addonChatRestrictionsForced`.
+**CVars touched when disabling:** additionally includes `addonChatRestrictionsForced`, which is never forced on so that chat and addon messages stay readable while testing.
 
 #### Aura dump
 

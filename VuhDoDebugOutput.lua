@@ -11,7 +11,6 @@ local type = type;
 local unpack = unpack;
 local tostring = tostring;
 local xpcall = xpcall;
-local geterrorhandler = geterrorhandler;
 local debugstack = debugstack;
 local format = string.format;
 local gsub = string.gsub;
@@ -857,7 +856,7 @@ do
 			end
 		end
 
-		if tValueCount == 1 and tEntry["opaqueType"] == "boolean" then
+		if tValueCount == 1 and tEntry["opaqueType"] == "boolean" and (not issecretvalue(tEntry[1]) or VUHDO_hasSecretToggleCapability(tEntry[1])) then
 			tEntry["opaqueType"] = nil;
 			tEntry["isBoolean"] = true;
 		end
@@ -889,9 +888,9 @@ do
 	local tCaptureErrorStack;
 	local function VUHDO_captureDebugOutputErrorHandler(anError)
 
-		geterrorhandler()(anError);
-
 		tCaptureErrorStack = debugstack(1, 20, 3);
+
+		VUHDO_callErrorHandler(anError, tCaptureErrorStack);
 
 		return tostring(anError) .. "\nStacktrace:\n" .. tCaptureErrorStack;
 

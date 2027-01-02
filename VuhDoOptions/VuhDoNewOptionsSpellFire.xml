@@ -4,7 +4,7 @@
 
 			<Frame name="$parentTriggerWhatPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="365" y="202" />
+					<AbsDimension x="365" y="228" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -22,7 +22,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="130" y="-132" />
+									<AbsDimension x="130" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -71,7 +71,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-132" />
+									<AbsDimension x="13" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -168,7 +168,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="130" y="-100" />
+									<AbsDimension x="130" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -205,7 +205,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="130" y="-163" />
+									<AbsDimension x="130" y="-183" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -240,7 +240,7 @@
 
 			<Frame name="$parentAutoTriggerPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="130" y="152" />
+					<AbsDimension x="130" y="228" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -315,12 +315,12 @@
 
 			<Frame name="$parentMiscPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="130" y="114" />
+					<AbsDimension x="130" y="188" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="383" y="-170" />
+							<AbsDimension x="383" y="-246" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -372,12 +372,12 @@
 
 			<Frame name="$parentSmartCastPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="236" y="188" />
+					<AbsDimension x="365" y="188" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="12" y="-220" />
+							<AbsDimension x="12" y="-246" />
 						</Offset>
 					</Anchor>
 				</Anchors>

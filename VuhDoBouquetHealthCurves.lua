@@ -7,6 +7,8 @@ local twipe = table.wipe;
 local floor = math.floor;
 
 local CreateCurve = C_CurveUtil and C_CurveUtil.CreateCurve;
+local CreateColorCurve = C_CurveUtil and C_CurveUtil.CreateColorCurve;
+local CreateColor = CreateColor;
 
 local VUHDO_initClassColors;
 
@@ -15,6 +17,7 @@ local VUHDO_USER_CLASS_GRADIENT_COLORS;
 local VUHDO_ID_CLASSES;
 local VUHDO_ID_PETS;
 
+local sSecretCapabilitiesEnabled = VUHDO_SECRET_CAPABILITIES_ENABLED;
 local sThresholdItems = { };
 local sBreakpoints = { };
 local sBreakpointCnt = 0;
@@ -241,34 +244,18 @@ end
 
 do
 	--
-	local tChannelCurve;
 	local tFirstValue;
-	local tIsFlat;
-	local function VUHDO_buildColorChannel(aValues)
+	local function VUHDO_getFlatColorChannelValue(aValues)
 
 		tFirstValue = aValues[1];
-		tIsFlat = true;
 
 		for tIdx = 2, sColorPointCnt do
 			if aValues[tIdx] ~= tFirstValue then
-				tIsFlat = false;
-
-				break;
+				return nil;
 			end
 		end
 
-		if tIsFlat then
-			return tFirstValue;
-		end
-
-		tChannelCurve = CreateCurve();
-		tChannelCurve:SetType(Enum.LuaCurveType.Linear);
-
-		for tIdx = 1, sColorPointCnt do
-			tChannelCurve:AddPoint(sColorPointFractions[tIdx], aValues[tIdx]);
-		end
-
-		return tChannelCurve;
+		return tFirstValue;
 
 	end
 
@@ -302,14 +289,64 @@ do
 
 
 	--
+	local tChannelCurve;
+	local tFlatValue;
+	local function VUHDO_buildColorChannel(aValues)
+
+		tFlatValue = VUHDO_getFlatColorChannelValue(aValues);
+
+		if tFlatValue then
+			return tFlatValue;
+		end
+
+		tChannelCurve = CreateCurve();
+		tChannelCurve:SetType(Enum.LuaCurveType.Linear);
+
+		for tIdx = 1, sColorPointCnt do
+			tChannelCurve:AddPoint(sColorPointFractions[tIdx], aValues[tIdx]);
+		end
+
+		return tChannelCurve;
+
+	end
+
+
+
+	--
+	local tChannels;
+	local tColorCurve;
 	function VUHDO_buildColorChannels()
 
-		return {
-			["R"] = VUHDO_buildColorChannel(sColorPointReds),
-			["G"] = VUHDO_buildColorChannel(sColorPointGreens),
-			["B"] = VUHDO_buildColorChannel(sColorPointBlues),
-			["A"] = VUHDO_buildColorChannel(sColorPointAlphas),
+		if not sSecretCapabilitiesEnabled then
+			return {
+				["R"] = VUHDO_buildColorChannel(sColorPointReds),
+				["G"] = VUHDO_buildColorChannel(sColorPointGreens),
+				["B"] = VUHDO_buildColorChannel(sColorPointBlues),
+				["A"] = VUHDO_buildColorChannel(sColorPointAlphas),
+			};
+		end
+
+		tChannels = {
+			["R"] = VUHDO_getFlatColorChannelValue(sColorPointReds),
+			["G"] = VUHDO_getFlatColorChannelValue(sColorPointGreens),
+			["B"] = VUHDO_getFlatColorChannelValue(sColorPointBlues),
+			["A"] = VUHDO_getFlatColorChannelValue(sColorPointAlphas),
 		};
+
+		if tChannels["R"] and tChannels["G"] and tChannels["B"] and tChannels["A"] then
+			return tChannels;
+		end
+
+		tColorCurve = CreateColorCurve();
+		tColorCurve:SetType(Enum.LuaCurveType.Linear);
+
+		for tIdx = 1, sColorPointCnt do
+			tColorCurve:AddPoint(sColorPointFractions[tIdx], CreateColor(sColorPointReds[tIdx], sColorPointGreens[tIdx], sColorPointBlues[tIdx], sColorPointAlphas[tIdx]));
+		end
+
+		tChannels["colorCurve"] = tColorCurve;
+
+		return tChannels;
 
 	end
 end
@@ -577,7 +614,7 @@ do
 			return nil;
 		end
 
-		tCurve = CreateCurve();
+		tCurve = sSecretCapabilitiesEnabled and CreateColorCurve() or CreateCurve();
 		tCurve:SetType(Enum.LuaCurveType.Linear);
 
 		VUHDO_collectHealthBreakpoints(false);
@@ -586,7 +623,7 @@ do
 			tHealthFraction = sBreakpoints[tBreakpointIdx];
 			tOpacity = VUHDO_getHealthChainOpacityAt(tHealthFraction, sThresholdItems, 1, true);
 
-			tCurve:AddPoint(tHealthFraction, tOpacity);
+			tCurve:AddPoint(tHealthFraction, sSecretCapabilitiesEnabled and CreateColor(1, 1, 1, tOpacity) or tOpacity);
 		end
 
 		twipe(sThresholdItems);
@@ -605,7 +642,7 @@ do
 
 		VUHDO_collectHealthThresholdItems(aBouquet);
 
-		tCurve = CreateCurve();
+		tCurve = sSecretCapabilitiesEnabled and CreateColorCurve() or CreateCurve();
 		tCurve:SetType(Enum.LuaCurveType.Linear);
 
 		VUHDO_collectHealthBreakpoints(false);
@@ -618,7 +655,7 @@ do
 				tOpacity = tOpacity * aScale;
 			end
 
-			tCurve:AddPoint(tHealthFraction, tOpacity);
+			tCurve:AddPoint(tHealthFraction, sSecretCapabilitiesEnabled and CreateColor(1, 1, 1, tOpacity) or tOpacity);
 		end
 
 		twipe(sThresholdItems);
@@ -662,9 +699,6 @@ end
 
 do
 	--
-	local tRedCurve;
-	local tGreenCurve;
-	local tBlueCurve;
 	local tTextCurves;
 	local tTextR;
 	local tTextG;
@@ -678,14 +712,23 @@ do
 			return nil;
 		end
 
-		tRedCurve = CreateCurve();
-		tRedCurve:SetType(Enum.LuaCurveType.Linear);
+		if sSecretCapabilitiesEnabled then
+			tTextCurves = {
+				["colorCurve"] = CreateColorCurve(),
+			};
 
-		tGreenCurve = CreateCurve();
-		tGreenCurve:SetType(Enum.LuaCurveType.Linear);
+			tTextCurves["colorCurve"]:SetType(Enum.LuaCurveType.Linear);
+		else
+			tTextCurves = {
+				["R"] = CreateCurve(),
+				["G"] = CreateCurve(),
+				["B"] = CreateCurve(),
+			};
 
-		tBlueCurve = CreateCurve();
-		tBlueCurve:SetType(Enum.LuaCurveType.Linear);
+			tTextCurves["R"]:SetType(Enum.LuaCurveType.Linear);
+			tTextCurves["G"]:SetType(Enum.LuaCurveType.Linear);
+			tTextCurves["B"]:SetType(Enum.LuaCurveType.Linear);
+		end
 
 		VUHDO_resetBreakpoints();
 
@@ -716,16 +759,14 @@ do
 				end
 			end
 
-			tRedCurve:AddPoint(tHealthFraction, tTextR);
-			tGreenCurve:AddPoint(tHealthFraction, tTextG);
-			tBlueCurve:AddPoint(tHealthFraction, tTextB);
+			if tTextCurves["colorCurve"] then
+				tTextCurves["colorCurve"]:AddPoint(tHealthFraction, CreateColor(tTextR, tTextG, tTextB, 1));
+			else
+				tTextCurves["R"]:AddPoint(tHealthFraction, tTextR);
+				tTextCurves["G"]:AddPoint(tHealthFraction, tTextG);
+				tTextCurves["B"]:AddPoint(tHealthFraction, tTextB);
+			end
 		end
-
-		tTextCurves = {
-			["R"] = tRedCurve,
-			["G"] = tGreenCurve,
-			["B"] = tBlueCurve,
-		};
 
 		return tTextCurves;
 

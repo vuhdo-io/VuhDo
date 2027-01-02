@@ -122,6 +122,7 @@ VUHDO_DISPEL_COLOR_GENERATION = 0;
 local VUHDO_ALL_CLASS_IDS = { 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 40 };
 
 local sSecretsEnabled = VUHDO_SECRETS_ENABLED;
+local sSecretCapabilitiesEnabled = VUHDO_SECRET_CAPABILITIES_ENABLED;
 local sEmpty = { };
 
 local sDebuffTypeCurves;
@@ -2882,6 +2883,19 @@ end
 
 do
 	--
+	local function VUHDO_getSecretContextHealthPercent(aUnit, aSecretContext)
+
+		if not aSecretContext["healthPercent"] then
+			aSecretContext["healthPercent"] = UnitHealthPercent(aUnit, true);
+		end
+
+		return aSecretContext["healthPercent"];
+
+	end
+
+
+
+	--
 	local function VUHDO_evaluateHealthColorChannel(aUnit, aChannel)
 
 		if type(aChannel) == "number" then
@@ -2934,10 +2948,26 @@ do
 			VUHDO_recordBouquetColorResolution();
 		end
 
-		aSecretContext["healthColorR"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["R"]);
-		aSecretContext["healthColorG"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["G"]);
-		aSecretContext["healthColorB"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["B"]);
-		aSecretContext["healthColorA"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["A"]);
+		-- FIXME: 12.2 UnitHealthPercent and UnitPowerPercent return Scalar instead of Color for a color curve
+		if tChannels["colorCurve"] then
+			if VUHDO_BOUQUET_PROFILING_ENABLED then
+				VUHDO_recordBouquetHealthColorCurveCall();
+			end
+
+			aSecretContext["healthColorR"], aSecretContext["healthColorG"], aSecretContext["healthColorB"], aSecretContext["healthColorA"]
+				= tChannels["colorCurve"]:EvaluateUnpacked(VUHDO_getSecretContextHealthPercent(aUnit, aSecretContext));
+
+			aSecretContext["healthColorR"] = tChannels["R"] or aSecretContext["healthColorR"];
+			aSecretContext["healthColorG"] = tChannels["G"] or aSecretContext["healthColorG"];
+			aSecretContext["healthColorB"] = tChannels["B"] or aSecretContext["healthColorB"];
+			aSecretContext["healthColorA"] = tChannels["A"] or aSecretContext["healthColorA"];
+		else
+			aSecretContext["healthColorR"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["R"]);
+			aSecretContext["healthColorG"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["G"]);
+			aSecretContext["healthColorB"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["B"]);
+			aSecretContext["healthColorA"] = VUHDO_evaluateHealthColorChannel(aUnit, tChannels["A"]);
+		end
+
 		aSecretContext["isHealthColorResolved"] = true;
 
 		return aSecretContext["healthColorR"], aSecretContext["healthColorG"],
@@ -2948,6 +2978,7 @@ do
 
 
 	--
+	local tChannels;
 	local function VUHDO_resolvePowerColor(aUnit, aPowerType, aSecretContext)
 
 		tChannels = aSecretContext["powerChannels"] and aSecretContext["powerChannels"][aPowerType];
@@ -2965,10 +2996,25 @@ do
 			VUHDO_recordBouquetColorResolution();
 		end
 
-		aSecretContext["powerColorR"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["R"]);
-		aSecretContext["powerColorG"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["G"]);
-		aSecretContext["powerColorB"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["B"]);
-		aSecretContext["powerColorA"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["A"]);
+		if tChannels["colorCurve"] then
+			if VUHDO_BOUQUET_PROFILING_ENABLED then
+				VUHDO_recordBouquetPowerColorCurveCall();
+			end
+
+			aSecretContext["powerColorR"], aSecretContext["powerColorG"], aSecretContext["powerColorB"], aSecretContext["powerColorA"]
+				= tChannels["colorCurve"]:EvaluateUnpacked(UnitPowerPercent(aUnit, aPowerType, false));
+
+			aSecretContext["powerColorR"] = tChannels["R"] or aSecretContext["powerColorR"];
+			aSecretContext["powerColorG"] = tChannels["G"] or aSecretContext["powerColorG"];
+			aSecretContext["powerColorB"] = tChannels["B"] or aSecretContext["powerColorB"];
+			aSecretContext["powerColorA"] = tChannels["A"] or aSecretContext["powerColorA"];
+		else
+			aSecretContext["powerColorR"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["R"]);
+			aSecretContext["powerColorG"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["G"]);
+			aSecretContext["powerColorB"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["B"]);
+			aSecretContext["powerColorA"] = VUHDO_evaluatePowerColorChannel(aUnit, aPowerType, tChannels["A"]);
+		end
+
 		aSecretContext["powerColorType"] = aPowerType;
 
 		return aSecretContext["powerColorR"], aSecretContext["powerColorG"],
@@ -3037,13 +3083,20 @@ do
 				if tResultSlot["useBarTextureGradient"] then
 					tThresholdOpacityCurve = aLayerTemplate["thresholdOpacityCurve"];
 
-					if tIsActive and tThresholdOpacityCurve then
+					if tIsActive and tThresholdOpacityCurve and sSecretCapabilitiesEnabled then
+						_, _, _, tResultSlot["thresholdOpacity"] = tThresholdOpacityCurve:EvaluateUnpacked(VUHDO_getSecretContextHealthPercent(aUnit, txState["secretContext"]));
+					elseif tIsActive and tThresholdOpacityCurve then
 						tResultSlot["thresholdOpacity"] = UnitHealthPercent(aUnit, true, tThresholdOpacityCurve);
 					else
 						tResultSlot["thresholdOpacity"] = nil;
 					end
 				else
 					tResultSlot["thresholdOpacity"] = nil;
+				end
+
+				if txState["secretContext"]["healthPercent"] then
+					aLayerTemplate["healthPercent"] = txState["secretContext"]["healthPercent"];
+					aLayerTemplate["healthPercentUnit"] = aUnit;
 				end
 			end
 		elseif tSecretType == VUHDO_SECRET_TYPE_POWER_PERCENT then
@@ -3305,7 +3358,10 @@ do
 
 			txState["secretContext"]["blizzardClassColor"] = nil;
 			txState["secretContext"]["isHealthColorResolved"] = false;
+			txState["secretContext"]["healthPercent"] = nil;
 			txState["secretContext"]["powerColorType"] = nil;
+
+			aLayerTemplate["healthPercentUnit"] = nil;
 
 			if not tHealthChannels and aInfo["hasSecretClass"] then
 				txState["secretContext"]["blizzardClassColor"] = aInfo["blizzardClassColor"];

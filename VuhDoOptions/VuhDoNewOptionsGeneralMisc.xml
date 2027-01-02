@@ -3,7 +3,7 @@
 		<Frames>
 			<Frame name="$parentHideStandardPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="240" y="245" />
+					<AbsDimension x="240" y="252" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
@@ -18,7 +18,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-156" />
+									<AbsDimension x="13" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -34,7 +34,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-118" />
+									<AbsDimension x="13" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -50,7 +50,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-118" />
+									<AbsDimension x="123" y="-107" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -67,7 +67,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-80" />
+									<AbsDimension x="13" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -83,7 +83,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-80" />
+									<AbsDimension x="123" y="-69" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -99,7 +99,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-42" />
+									<AbsDimension x="13" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -115,7 +115,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-42" />
+									<AbsDimension x="123" y="-31" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -131,7 +131,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="123" y="-156" />
+									<AbsDimension x="123" y="-145" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -147,7 +147,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-194" />
+									<AbsDimension x="13" y="-183" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -480,7 +480,7 @@
 						<Scripts>
 							<OnLoad>
 								VUHDO_lnfSetModel(self, "VUHDO_CONFIG.COMBAT_ROSTER.enabled");
-								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K941);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K947);
 							</OnLoad>
 							<OnClick>
 								VUHDO_lnfCheckButtonUpdateModel(self);
@@ -506,7 +506,7 @@
 								VUHDO_lnfSetModel(self, "VUHDO_CONFIG.COMBAT_ROSTER.fallbackPanel");
 								VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_COMBAT_ROSTER_FALLBACK_PANEL, 1, 10, "", 1);
 								VUHDO_lnfAddConstraint(self, VUHDO_LF_CONSTRAINT_DISABLE, "VUHDO_CONFIG.COMBAT_ROSTER.enabled", false);
-								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K942);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K948);
 							</OnLoad>
 						</Scripts>
 					</Frame>
@@ -527,7 +527,7 @@
 								VUHDO_lnfSetModel(self, "VUHDO_CONFIG.COMBAT_ROSTER.spareButtons");
 								VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_COMBAT_ROSTER_SPARE_BUTTONS, 0, 10, "", 1);
 								VUHDO_lnfAddConstraint(self, VUHDO_LF_CONSTRAINT_DISABLE, "VUHDO_CONFIG.COMBAT_ROSTER.enabled", false);
-								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K943);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K949);
 							</OnLoad>
 						</Scripts>
 					</Frame>

@@ -670,8 +670,9 @@ do
 
 				tUnitCharmed = UnitIsCharmed(aUnit);
 
+				-- FIXME: 12.2 UnitIsCharmed returns a secret without the Toggle capability
 				if sSecretsEnabled and issecretvalue(tUnitCharmed) then
-					if not tIsDead and tInfo["canAttack"] then
+					if not tIsDead and tInfo["canAttack"] and VUHDO_hasSecretToggleCapability(tUnitCharmed) then
 						tInfo["hasSecretCharmed"] = true;
 						tInfo["secretCharmed"] = tUnitCharmed;
 						tInfo["charmed"] = false;

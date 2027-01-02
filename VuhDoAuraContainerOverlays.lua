@@ -437,6 +437,11 @@ do
 
 		if tBgBar then
 			tOcclusionR, tOcclusionG, tOcclusionB, tOcclusionO = tBgBar:GetStatusBarColor();
+
+			-- FIXME: 12.2 GetStatusBarColor returns secrets without the Color capability
+			if issecretvalue(tOcclusionR) or issecretvalue(tOcclusionG) or issecretvalue(tOcclusionB) then
+				tOcclusionR, tOcclusionG, tOcclusionB = 0, 0, 0;
+			end
 		end
 
 		tBarButtonSetup = {

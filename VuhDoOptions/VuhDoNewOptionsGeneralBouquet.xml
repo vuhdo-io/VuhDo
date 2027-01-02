@@ -105,12 +105,12 @@
 
 			<Frame name="$parentMainPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="270" y="125" />
+					<AbsDimension x="274" y="128" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="20" y="-13" />
+							<AbsDimension x="12" y="-12" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -137,12 +137,12 @@
 
 					<Button name="$parentBouquetsComboBox" hidden="false" inherits="VuhDoScrollComboBoxTemplate">
 						<Size>
-							<AbsDimension x="217" y="1" />
+							<AbsDimension x="221" y="1" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT" relativePoint="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-40" />
+									<AbsDimension x="13" y="-42" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -162,7 +162,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT" relativePoint="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-55" />
+									<AbsDimension x="13" y="-57" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -181,7 +181,7 @@
 						<Anchors>
 							<Anchor point="TOPLEFT">
 								<Offset>
-									<AbsDimension x="13" y="-65" />
+									<AbsDimension x="13" y="-68" />
 								</Offset>
 							</Anchor>
 						</Anchors>
@@ -287,12 +287,12 @@
 
 			<Frame name="$parentDetailsPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="200" y="415" />
+					<AbsDimension x="204" y="415" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="304" y="-20" />
+							<AbsDimension x="292" y="-12" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -389,7 +389,7 @@
 
 					<ScrollFrame name="$parentScrollPanel" inherits="VuhDoScrollPanelTemplate">
 						<Size>
-							<AbsDimension x="200" y="283" />
+							<AbsDimension x="204" y="283" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
@@ -488,12 +488,12 @@
 
 			<Frame name="$parentBuffPanel" inherits="VuhDoPanelTemplate">
 				<Size>
-					<AbsDimension x="270" y="272" />
+					<AbsDimension x="274" y="281" />
 				</Size>
 				<Anchors>
 					<Anchor point="TOPLEFT">
 						<Offset>
-							<AbsDimension x="20" y="-160" />
+							<AbsDimension x="12" y="-146" />
 						</Offset>
 					</Anchor>
 				</Anchors>
@@ -586,7 +586,7 @@
 
 					<Frame name="$parentBuffOrIndicatorFrame" hidden="true">
 						<Size>
-							<AbsDimension x="230" y="272" />
+							<AbsDimension x="234" y="272" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">
@@ -976,7 +976,7 @@
 
 					<Frame name="$parentStatusbarFrame" hidden="true">
 						<Size>
-							<AbsDimension x="200" y="272" />
+							<AbsDimension x="204" y="272" />
 						</Size>
 						<Anchors>
 							<Anchor point="TOPLEFT">

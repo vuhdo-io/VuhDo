@@ -13,7 +13,10 @@ local select = select;
 local tostring = tostring;
 local type = type;
 local strsub = string.sub;
+local strfind = strfind;
+local strmatch = strmatch;
 local random = math.random;
+local geterrorhandler = geterrorhandler;
 
 local GetTime = GetTime;
 local InCombatLockdown = InCombatLockdown;
@@ -1479,4 +1482,29 @@ function VUHDO_generateCycleId(aCycleId, anIsFallback)
 		return GetTime() .. "_" .. math.random(1000, 9999);
 	end
 
+end
+
+
+
+do
+	--
+	local tFile;
+	local tLine;
+	function VUHDO_callErrorHandler(anError, aStack)
+
+		if type(anError) == "string" and not strfind(anError, "%.lua:%d+:") then
+			tFile, tLine = strmatch(aStack, "\n%[([^%]\n]+)%]:(%d+):");
+
+			if tFile then
+				geterrorhandler()(format("%s:%s: %s", tFile, tLine, anError));
+
+				return;
+			end
+		end
+
+		geterrorhandler()(anError);
+
+		return;
+
+	end
 end

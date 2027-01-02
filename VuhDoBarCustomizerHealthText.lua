@@ -8,6 +8,8 @@ local UnitHealthMissing = UnitHealthMissing;
 local UnitHealthPercent = UnitHealthPercent;
 local AbbreviateNumbers = AbbreviateNumbers;
 local CreateCurve = C_CurveUtil and C_CurveUtil.CreateCurve;
+local CreateColorCurve = C_CurveUtil and C_CurveUtil.CreateColorCurve;
+local CreateColor = CreateColor;
 local TruncateWhenZero = C_StringUtil and C_StringUtil.TruncateWhenZero;
 local WrapString = C_StringUtil and C_StringUtil.WrapString;
 local UnitGetDetailedHealPrediction = UnitGetDetailedHealPrediction;
@@ -42,113 +44,109 @@ local VUHDO_RAID_NAME_COUNTS;
 local VUHDO_NAME_SUFFIX_SEPARATOR;
 
 local sSecretsEnabled = VUHDO_SECRETS_ENABLED;
+local sSecretCapabilitiesEnabled = VUHDO_SECRET_CAPABILITIES_ENABLED;
 local sIsOverhealText;
 local sIsAggroText;
 local sLifeColor;
 local sIsNoRangeFade;
 local sHealthTextCalculator;
-local sHideIrrelevantCurve;
-local sHideMissingZeroCurve;
-local sShowWhenFullCurve;
-local sShowWhenIrrelevantCurve;
+local sIrrelevantLifeTextAlphaCurve;
+local sIrrelevantBarTextSoloAlphaCurve;
+local sMissingZeroLifeTextAlphaCurve;
+local sMissingZeroBarTextSoloAlphaCurve;
 local sScaleTo100CeilCurve;
 
 
 
---
-local tThresholdDecimal;
-local tCurve;
-local function VUHDO_buildHideIrrelevantCurve()
+do
+	--
+	local tLifeTextAlphaCurve;
+	local tBarTextSoloAlphaCurve;
+	local function VUHDO_createLifeTextAlphaCurves()
 
-	if not sSecretsEnabled then
-		return nil;
+		if sSecretCapabilitiesEnabled then
+			tLifeTextAlphaCurve = CreateColorCurve();
+			tLifeTextAlphaCurve:SetType(Enum.LuaCurveType.Step);
+
+			return tLifeTextAlphaCurve, nil;
+		end
+
+		tLifeTextAlphaCurve = CreateCurve();
+		tLifeTextAlphaCurve:SetType(Enum.LuaCurveType.Step);
+
+		tBarTextSoloAlphaCurve = CreateCurve();
+		tBarTextSoloAlphaCurve:SetType(Enum.LuaCurveType.Step);
+
+		return tLifeTextAlphaCurve, tBarTextSoloAlphaCurve;
+
 	end
 
-	tCurve = CreateCurve();
-	tCurve:SetType(Enum.LuaCurveType.Step);
 
-	tThresholdDecimal = VUHDO_CONFIG["EMERGENCY_TRIGGER"] / 100;
 
-	if tThresholdDecimal <= 0 or tThresholdDecimal >= 1 then
-		tCurve:AddPoint(0.0, 1);
-		tCurve:AddPoint(1.0, 1);
+	--
+	local function VUHDO_addLifeTextAlphaPoint(aLifeTextAlphaCurve, aBarTextSoloAlphaCurve, aHealthFraction, aLifeTextAlpha, aBarTextSoloAlpha)
 
-		return tCurve;
+		if aBarTextSoloAlphaCurve then
+			aLifeTextAlphaCurve:AddPoint(aHealthFraction, aLifeTextAlpha);
+			aBarTextSoloAlphaCurve:AddPoint(aHealthFraction, aBarTextSoloAlpha);
+		else
+			aLifeTextAlphaCurve:AddPoint(aHealthFraction, CreateColor(aLifeTextAlpha, aBarTextSoloAlpha, 0, 1));
+		end
+
+		return;
+
 	end
 
-	tCurve:AddPoint(0.0, 1);
-	tCurve:AddPoint(tThresholdDecimal, 0);
-	tCurve:AddPoint(1.0, 0);
-
-	return tCurve;
-
-end
 
 
+	--
+	local tThresholdFraction;
+	local tLifeTextAlphaCurve;
+	local tBarTextSoloAlphaCurve;
+	function VUHDO_buildIrrelevantLifeTextAlphaCurves()
 
---
-local function VUHDO_buildHideMissingZeroCurve()
+		if not sSecretsEnabled then
+			return nil, nil;
+		end
 
-	if not sSecretsEnabled then
-		return nil;
+		tLifeTextAlphaCurve, tBarTextSoloAlphaCurve = VUHDO_createLifeTextAlphaCurves();
+
+		tThresholdFraction = VUHDO_CONFIG["EMERGENCY_TRIGGER"] / 100;
+
+		if tThresholdFraction <= 0 or tThresholdFraction >= 1 then
+			VUHDO_addLifeTextAlphaPoint(tLifeTextAlphaCurve, tBarTextSoloAlphaCurve, 0.0, 1, 0);
+			VUHDO_addLifeTextAlphaPoint(tLifeTextAlphaCurve, tBarTextSoloAlphaCurve, 1.0, 1, 0);
+
+			return tLifeTextAlphaCurve, tBarTextSoloAlphaCurve;
+		end
+
+		VUHDO_addLifeTextAlphaPoint(tLifeTextAlphaCurve, tBarTextSoloAlphaCurve, 0.0, 1, 0);
+		VUHDO_addLifeTextAlphaPoint(tLifeTextAlphaCurve, tBarTextSoloAlphaCurve, tThresholdFraction, 0, 1);
+		VUHDO_addLifeTextAlphaPoint(tLifeTextAlphaCurve, tBarTextSoloAlphaCurve, 1.0, 0, 1);
+
+		return tLifeTextAlphaCurve, tBarTextSoloAlphaCurve;
+
 	end
 
-	tCurve = CreateCurve();
-	tCurve:SetType(Enum.LuaCurveType.Step);
-
-	tCurve:AddPoint(0.0, 1);
-	tCurve:AddPoint(1.0, 0);
-
-	return tCurve;
-
-end
 
 
+	--
+	local tLifeTextAlphaCurve;
+	local tBarTextSoloAlphaCurve;
+	function VUHDO_buildMissingZeroLifeTextAlphaCurves()
 
---
-local function VUHDO_buildShowWhenFullCurve()
+		if not sSecretsEnabled then
+			return nil, nil;
+		end
 
-	if not sSecretsEnabled then
-		return nil;
+		tLifeTextAlphaCurve, tBarTextSoloAlphaCurve = VUHDO_createLifeTextAlphaCurves();
+
+		VUHDO_addLifeTextAlphaPoint(tLifeTextAlphaCurve, tBarTextSoloAlphaCurve, 0.0, 1, 0);
+		VUHDO_addLifeTextAlphaPoint(tLifeTextAlphaCurve, tBarTextSoloAlphaCurve, 1.0, 0, 1);
+
+		return tLifeTextAlphaCurve, tBarTextSoloAlphaCurve;
+
 	end
-
-	tCurve = CreateCurve();
-	tCurve:SetType(Enum.LuaCurveType.Step);
-
-	tCurve:AddPoint(0.0, 0);
-	tCurve:AddPoint(1.0, 1);
-
-	return tCurve;
-
-end
-
-
-
---
-local function VUHDO_buildShowWhenIrrelevantCurve()
-
-	if not sSecretsEnabled then
-		return nil;
-	end
-
-	tCurve = CreateCurve();
-	tCurve:SetType(Enum.LuaCurveType.Step);
-
-	tThresholdDecimal = VUHDO_CONFIG["EMERGENCY_TRIGGER"] / 100;
-
-	if tThresholdDecimal <= 0 or tThresholdDecimal >= 1 then
-		tCurve:AddPoint(0.0, 0);
-		tCurve:AddPoint(1.0, 0);
-
-		return tCurve;
-	end
-
-	tCurve:AddPoint(0.0, 0);
-	tCurve:AddPoint(tThresholdDecimal, 1);
-	tCurve:AddPoint(1.0, 1);
-
-	return tCurve;
-
 end
 
 
@@ -210,10 +208,8 @@ function VUHDO_customHealthTextInitLocalOverrides()
 		sScaleTo100CeilCurve:AddPoint(1.0, 100.99999);
 	end
 
-	sHideIrrelevantCurve = VUHDO_buildHideIrrelevantCurve();
-	sHideMissingZeroCurve = VUHDO_buildHideMissingZeroCurve();
-	sShowWhenFullCurve = VUHDO_buildShowWhenFullCurve();
-	sShowWhenIrrelevantCurve = VUHDO_buildShowWhenIrrelevantCurve();
+	sIrrelevantLifeTextAlphaCurve, sIrrelevantBarTextSoloAlphaCurve = VUHDO_buildIrrelevantLifeTextAlphaCurves();
+	sMissingZeroLifeTextAlphaCurve, sMissingZeroBarTextSoloAlphaCurve = VUHDO_buildMissingZeroLifeTextAlphaCurves();
 
 	return;
 
@@ -491,8 +487,10 @@ end
 
 
 --
-local tAlphaCurve;
-local tSoloAlphaCurve;
+local tLifeTextAlphaCurve;
+local tBarTextSoloAlphaCurve;
+local tLifeTextAlpha;
+local tBarTextSoloAlpha;
 local function VUHDO_applyLifeTextAlpha(aHealthBar, aUnit, aInfo, aLifeConfig)
 
 	if not sSecretsEnabled then
@@ -503,18 +501,18 @@ local function VUHDO_applyLifeTextAlpha(aHealthBar, aUnit, aInfo, aLifeConfig)
 		return;
 	end
 
-	tAlphaCurve = nil;
-	tSoloAlphaCurve = nil;
+	tLifeTextAlphaCurve = nil;
+	tBarTextSoloAlphaCurve = nil;
 
 	if aLifeConfig["hideIrrelevant"] and aInfo["hasSecretHealth"] then
-		tAlphaCurve = sHideIrrelevantCurve;
-		tSoloAlphaCurve = sShowWhenIrrelevantCurve;
+		tLifeTextAlphaCurve = sIrrelevantLifeTextAlphaCurve;
+		tBarTextSoloAlphaCurve = sIrrelevantBarTextSoloAlphaCurve;
 	elseif 3 == aLifeConfig["mode"] and not aLifeConfig["verbose"] then
-		tAlphaCurve = sHideMissingZeroCurve;
-		tSoloAlphaCurve = sShowWhenFullCurve;
+		tLifeTextAlphaCurve = sMissingZeroLifeTextAlphaCurve;
+		tBarTextSoloAlphaCurve = sMissingZeroBarTextSoloAlphaCurve;
 	end
 
-	if not tAlphaCurve then
+	if not tLifeTextAlphaCurve then
 		VUHDO_setLifeTextAlpha(VUHDO_getLifeText(aHealthBar), 1);
 		VUHDO_setLifeTextAlpha(VUHDO_getBarText(aHealthBar), 1);
 		VUHDO_setLifeTextAlpha(VUHDO_getBarTextSolo(aHealthBar), 0);
@@ -522,11 +520,21 @@ local function VUHDO_applyLifeTextAlpha(aHealthBar, aUnit, aInfo, aLifeConfig)
 		return;
 	end
 
-	if 1 == aLifeConfig["position"] or 2 == aLifeConfig["position"] then
-		VUHDO_setLifeTextAlpha(VUHDO_getBarText(aHealthBar), UnitHealthPercent(aUnit, true, tAlphaCurve));
-		VUHDO_setLifeTextAlpha(VUHDO_getBarTextSolo(aHealthBar), UnitHealthPercent(aUnit, true, tSoloAlphaCurve));
+	if sSecretCapabilitiesEnabled then
+		tLifeTextAlpha, tBarTextSoloAlpha = tLifeTextAlphaCurve:EvaluateUnpacked(UnitHealthPercent(aUnit, true));
 	else
-		VUHDO_setLifeTextAlpha(VUHDO_getLifeText(aHealthBar), UnitHealthPercent(aUnit, true, tAlphaCurve));
+		tLifeTextAlpha = UnitHealthPercent(aUnit, true, tLifeTextAlphaCurve);
+	end
+
+	if 1 == aLifeConfig["position"] or 2 == aLifeConfig["position"] then
+		if not sSecretCapabilitiesEnabled then
+			tBarTextSoloAlpha = UnitHealthPercent(aUnit, true, tBarTextSoloAlphaCurve);
+		end
+
+		VUHDO_setLifeTextAlpha(VUHDO_getBarText(aHealthBar), tLifeTextAlpha);
+		VUHDO_setLifeTextAlpha(VUHDO_getBarTextSolo(aHealthBar), tBarTextSoloAlpha);
+	else
+		VUHDO_setLifeTextAlpha(VUHDO_getLifeText(aHealthBar), tLifeTextAlpha);
 		VUHDO_setLifeTextAlpha(VUHDO_getBarText(aHealthBar), 1);
 		VUHDO_setLifeTextAlpha(VUHDO_getBarTextSolo(aHealthBar), 0);
 	end

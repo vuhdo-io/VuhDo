@@ -118,6 +118,36 @@ local tcreate = table.create or VUHDO_tableCreate;
 
 
 
+do
+	--
+	local function VUHDO_hasAllSecretCapabilities()
+
+		return true;
+
+	end
+	local hasallsecretcaps = hasallsecretcaps or VUHDO_hasAllSecretCapabilities;
+
+
+
+	--
+	function VUHDO_hasSecretToggleCapability(aValue)
+
+		return hasallsecretcaps(aValue, VUHDO_SECRET_CAPABILITY_TYPE_TOGGLE);
+
+	end
+
+
+
+	--
+	function VUHDO_hasSecretIndexCapability(aValue)
+
+		return hasallsecretcaps(aValue, VUHDO_SECRET_CAPABILITY_TYPE_INDEX);
+
+	end
+end
+
+
+
 --
 local tResult;
 local tGuid;

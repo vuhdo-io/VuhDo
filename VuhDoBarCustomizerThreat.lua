@@ -323,15 +323,14 @@ function VUHDO_onUnitInRangeUpdate(aUnit, anIsInRange)
 		tUnitInfo["hasSecretRange"] = issecretvalue(anIsInRange);
 	end
 
+	-- FIXME: 12.2 UNIT_IN_RANGE_UPDATE isInRange payload is secret without the Toggle capability
 	if sSecretsEnabled and tUnitInfo["hasSecretRange"] then
 		tPolledRange = VUHDO_isInRange(aUnit, true);
 
-		if not issecretvalue(tPolledRange) then
-			anIsInRange = tPolledRange;
-			tUnitInfo["baseRange"] = anIsInRange;
+		anIsInRange = tPolledRange;
+		tUnitInfo["baseRange"] = anIsInRange;
 
-			tUnitInfo["hasSecretRange"] = false;
-		end
+		tUnitInfo["hasSecretRange"] = issecretvalue(tPolledRange);
 	end
 
 	if sSecretsEnabled and tUnitInfo["hasSecretRange"] then
@@ -401,6 +400,7 @@ function VUHDO_updateUnitVisibilityCharmRange(aUnit, anIsFromEvent)
 
 	tUnitCharmed = UnitIsCharmed(aUnit);
 
+	-- FIXME: 12.2 UnitIsCharmed returns a secret without the Toggle capability
 	if sSecretsEnabled and issecretvalue(tUnitCharmed) then
 		tOldHasSecretCharmed = tUnitInfo["hasSecretCharmed"];
 		tOldCanAttack = tUnitInfo["canAttack"];
@@ -408,7 +408,7 @@ function VUHDO_updateUnitVisibilityCharmRange(aUnit, anIsFromEvent)
 
 		tUnitCanAttack = UnitCanAttack("player", aUnit);
 
-		if not tUnitInfo["dead"] and tUnitCanAttack then
+		if not tUnitInfo["dead"] and tUnitCanAttack and VUHDO_hasSecretToggleCapability(tUnitCharmed) then
 			tUnitInfo["hasSecretCharmed"] = true;
 			tUnitInfo["secretCharmed"] = tUnitCharmed;
 		else
