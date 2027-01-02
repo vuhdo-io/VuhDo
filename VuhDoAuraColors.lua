@@ -68,6 +68,10 @@ local VUHDO_invalidateAuraGroupFilterCacheForGroup;
 local VUHDO_rebuildAuraAnchorsForGroups;
 local VUHDO_processPendingAuraContainerBuilds;
 local VUHDO_timeRebuildAuraGroups;
+local VUHDO_timeRegisterBouquets;
+local VUHDO_timeRefreshOverlays;
+local VUHDO_invalidateAuraContainerTemplateCache;
+local VUHDO_getAuraListEntryMatchValue;
 local VUHDO_updateBouquetsForEvent;
 local VUHDO_rebuildDefaultAuraNameSpellIds;
 local VUHDO_invalidateBouquetRestrictedModeCache;
@@ -275,6 +279,10 @@ local function VUHDO_auraColorsInitLocalOverridesFunctions()
 	VUHDO_rebuildAuraAnchorsForGroups = _G["VUHDO_rebuildAuraAnchorsForGroups"];
 	VUHDO_processPendingAuraContainerBuilds = _G["VUHDO_processPendingAuraContainerBuilds"];
 	VUHDO_timeRebuildAuraGroups = _G["VUHDO_timeRebuildAuraGroups"];
+	VUHDO_timeRegisterBouquets = _G["VUHDO_timeRegisterBouquets"];
+	VUHDO_timeRefreshOverlays = _G["VUHDO_timeRefreshOverlays"];
+	VUHDO_invalidateAuraContainerTemplateCache = _G["VUHDO_invalidateAuraContainerTemplateCache"];
+	VUHDO_getAuraListEntryMatchValue = _G["VUHDO_getAuraListEntryMatchValue"];
 	VUHDO_updateBouquetsForEvent = _G["VUHDO_deferUpdateBouquetsForEvent"];
 	VUHDO_invalidateBouquetRestrictedModeCache = _G["VUHDO_invalidateBouquetRestrictedModeCache"];
 	VUHDO_rebuildDefaultAuraNameSpellIds = _G["VUHDO_rebuildDefaultAuraNameSpellIds"];
@@ -756,6 +764,114 @@ function VUHDO_markAuraGroupChanged(aGroupId, anIsAnchorsDirty, anIsSoundsDirty)
 
 	return;
 
+end
+
+
+
+do
+	--
+	local function VUHDO_hasScannedSpellIds(aSpellNameToSpellIds, aSpellName)
+
+		return #(aSpellNameToSpellIds[aSpellName] or sEmpty) > 0;
+
+	end
+
+
+
+	--
+	local function VUHDO_isIgnoreListUsingScannedSpellIds(aSpellNameToSpellIds, anIgnoreList)
+
+		for tIgnoreKey, _ in pairs(anIgnoreList or sEmpty) do
+			if VUHDO_hasScannedSpellIds(aSpellNameToSpellIds, tIgnoreKey) then
+				return true;
+			end
+		end
+
+		return false;
+
+	end
+
+
+
+	--
+	local function VUHDO_isAuraGroupUsingScannedSpellIds(aSpellNameToSpellIds, aGroup)
+
+		if aGroup["type"] ~= VUHDO_AURA_GROUP_TYPE_LIST then
+			return false;
+		end
+
+		for _, tEntry in ipairs(aGroup["entries"] or sEmpty) do
+			if VUHDO_hasScannedSpellIds(aSpellNameToSpellIds, VUHDO_getAuraListEntryMatchValue(tEntry)) then
+				return true;
+			end
+		end
+
+		return VUHDO_isIgnoreListUsingScannedSpellIds(aSpellNameToSpellIds, aGroup["ignoreList"]);
+
+	end
+
+
+
+	--
+	local function VUHDO_isAnyBouquetUsingScannedSpellIds(aSpellNameToSpellIds)
+
+		for _, tBouquet in pairs((VUHDO_BOUQUETS or sEmpty)["STORED"] or sEmpty) do
+			for _, tItem in ipairs(tBouquet) do
+				if VUHDO_hasScannedSpellIds(aSpellNameToSpellIds, tItem["name"]) then
+					return true;
+				end
+			end
+		end
+
+		return false;
+
+	end
+
+
+
+	--
+	local tIsIgnoreListChanged;
+	local tIsAnyGroupChanged;
+	local tIsAnyBouquetChanged;
+	function VUHDO_onSpellNameScanFinished(aSpellNameToSpellIds)
+
+		tIsIgnoreListChanged = VUHDO_isIgnoreListUsingScannedSpellIds(aSpellNameToSpellIds, VUHDO_AURA_IGNORE_LIST);
+		tIsAnyGroupChanged = false;
+
+		if tIsIgnoreListChanged then
+			VUHDO_invalidateAuraContainerTemplateCache();
+		end
+
+		for tGroupId, tGroup in pairs(VUHDO_DEFAULT_AURA_GROUPS or sEmpty) do
+			if tIsIgnoreListChanged or VUHDO_isAuraGroupUsingScannedSpellIds(aSpellNameToSpellIds, tGroup) then
+				VUHDO_markAuraGroupChanged(tGroupId, true, true);
+
+				tIsAnyGroupChanged = true;
+			end
+		end
+
+		for tGroupId, tGroup in pairs(VUHDO_CONFIG["AURA_GROUPS"] or sEmpty) do
+			if tIsIgnoreListChanged or VUHDO_isAuraGroupUsingScannedSpellIds(aSpellNameToSpellIds, tGroup) then
+				VUHDO_markAuraGroupChanged(tGroupId, true, true);
+
+				tIsAnyGroupChanged = true;
+			end
+		end
+
+		tIsAnyBouquetChanged = VUHDO_isAnyBouquetUsingScannedSpellIds(aSpellNameToSpellIds);
+
+		if tIsAnyBouquetChanged then
+			VUHDO_timeRegisterBouquets(0.3);
+			VUHDO_timeRefreshOverlays(0.3);
+		end
+
+		if tIsAnyGroupChanged or tIsAnyBouquetChanged then
+			VUHDO_invalidateNativeAuraSoundScanCache();
+		end
+
+		return;
+
+	end
 end
 
 

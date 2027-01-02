@@ -2,6 +2,7 @@ local _;
 
 local ipairs = ipairs;
 local pairs = pairs;
+local next = next;
 local type = type;
 local tonumber = tonumber;
 local strsplit = strsplit;
@@ -10,6 +11,7 @@ local strfind = string.find;
 local strsub = string.sub;
 local twipe = table.wipe;
 local tinsert = table.insert;
+local tsort = table.sort;
 local floor = math.floor;
 local ceil = math.ceil;
 local max = math.max;
@@ -64,6 +66,7 @@ local VUHDO_DEFAULT_AURA_GROUPS;
 local VUHDO_BUFF_WATCH_AURA_SPELL_IDS;
 local VUHDO_AURA_SPELL_VARIANTS;
 local VUHDO_AURA_RANK_GROUPS;
+local VUHDO_AURA_PLAYER_SPELL_IDS;
 local VUHDO_CONFIG;
 local VUHDO_AURA_RADIOVALUE_POSITIONS;
 local VUHDO_AURA_FIXED_STRAIGHT_POSITIONS;
@@ -84,6 +87,7 @@ local VUHDO_AURA_MATCH_ANY_FILTER_TOKEN_ORDER;
 local VUHDO_AURA_LIST_LAYOUT_INDEX_STRIDE;
 
 local VUHDO_getAuraGroup;
+local VUHDO_getOrRequestScannedSpellIds;
 local VUHDO_applyAuraGroupScopeFlags;
 local VUHDO_classifyBouquetRestrictedMode;
 local VUHDO_buildListEntryContainerGroupTemplate;
@@ -113,6 +117,7 @@ local VUHDO_deepCopyTable;
 local sEmpty = { };
 
 local sSpellIdToAuraRankGroup = { };
+local sPlayerSpellNameToSpellIds = { };
 
 local sNonNegatableFilterTokens = {
 	["INCLUDE_NAME_PLATE_ONLY"] = true,
@@ -235,6 +240,7 @@ function VUHDO_auraContainerFiltersInitLocalOverrides()
 	VUHDO_BUFF_WATCH_AURA_SPELL_IDS = _G["VUHDO_BUFF_WATCH_AURA_SPELL_IDS"];
 	VUHDO_AURA_SPELL_VARIANTS = _G["VUHDO_AURA_SPELL_VARIANTS"];
 	VUHDO_AURA_RANK_GROUPS = _G["VUHDO_AURA_RANK_GROUPS"];
+	VUHDO_AURA_PLAYER_SPELL_IDS = _G["VUHDO_AURA_PLAYER_SPELL_IDS"];
 	VUHDO_CONFIG = _G["VUHDO_CONFIG"];
 	VUHDO_AURA_RADIOVALUE_POSITIONS = _G["VUHDO_AURA_RADIOVALUE_POSITIONS"];
 	VUHDO_AURA_FIXED_STRAIGHT_POSITIONS = _G["VUHDO_AURA_FIXED_STRAIGHT_POSITIONS"];
@@ -254,6 +260,7 @@ function VUHDO_auraContainerFiltersInitLocalOverrides()
 	VUHDO_AURA_MATCH_ANY_FILTER_TOKEN_ORDER = _G["VUHDO_AURA_MATCH_ANY_FILTER_TOKEN_ORDER"];
 
 	VUHDO_getAuraGroup = _G["VUHDO_getAuraGroup"];
+	VUHDO_getOrRequestScannedSpellIds = _G["VUHDO_getOrRequestScannedSpellIds"];
 	VUHDO_applyAuraGroupScopeFlags = _G["VUHDO_applyAuraGroupScopeFlags"];
 	VUHDO_classifyBouquetRestrictedMode = _G["VUHDO_classifyBouquetRestrictedMode"];
 	VUHDO_buildListEntryContainerGroupTemplate = _G["VUHDO_buildListEntryContainerGroupTemplate"];
@@ -282,6 +289,7 @@ function VUHDO_auraContainerFiltersInitLocalOverrides()
 
 	VUHDO_rebuildDispelTypeNameMaps();
 	VUHDO_rebuildAuraRankGroupIndex();
+	VUHDO_buildPlayerSpellNameIndex();
 	VUHDO_rebuildDefaultAuraNameSpellIds();
 
 	return;
@@ -363,9 +371,70 @@ end
 
 do
 	--
+	local tSpellName;
+	local tSpellIds;
+	local function VUHDO_addPlayerSpellNameIndexEntry(aSpellId)
+
+		tSpellName = GetSpellName(aSpellId);
+
+		if not tSpellName then
+			return;
+		end
+
+		tSpellIds = sPlayerSpellNameToSpellIds[tSpellName];
+
+		if not tSpellIds then
+			tSpellIds = { };
+
+			sPlayerSpellNameToSpellIds[tSpellName] = tSpellIds;
+		end
+
+		tSpellIds[#tSpellIds + 1] = aSpellId;
+
+		return;
+
+	end
+
+
+
+	--
+	local tRankGroup;
+	function VUHDO_buildPlayerSpellNameIndex()
+
+		if next(sPlayerSpellNameToSpellIds) ~= nil then
+			return;
+		end
+
+		for tSpellId, _ in pairs(VUHDO_AURA_PLAYER_SPELL_IDS) do
+			VUHDO_addPlayerSpellNameIndexEntry(tSpellId);
+		end
+
+		for tGroupCnt = 1, #VUHDO_AURA_RANK_GROUPS do
+			tRankGroup = VUHDO_AURA_RANK_GROUPS[tGroupCnt];
+
+			for tSpellCnt = 1, #tRankGroup do
+				VUHDO_addPlayerSpellNameIndexEntry(tRankGroup[tSpellCnt]);
+			end
+		end
+
+		for _, tNameSpellIds in pairs(sPlayerSpellNameToSpellIds) do
+			tsort(tNameSpellIds);
+		end
+
+		return;
+
+	end
+end
+
+
+
+do
+	--
 	local tSpellId;
 	local tResolvedSpellId;
 	local tNameIds;
+	local tPlayerSpellIds;
+	local tScannedSpellIds;
 	function VUHDO_addResolvedAuraContainerSpellIds(aDest, aValue)
 
 		if not aDest or aValue == nil then
@@ -396,15 +465,37 @@ do
 			for tNameSpellId, _ in pairs(tNameIds) do
 				VUHDO_addExpandedAuraContainerSpellId(aDest, tNameSpellId);
 			end
-		else
-			tResolvedSpellId = VUHDO_SPELL_NAME_TO_ID[aValue];
 
-			if not tResolvedSpellId then
-				tResolvedSpellId = GetSpellIDForSpellIdentifier(aValue);
+			return;
+		end
+
+		tPlayerSpellIds = sPlayerSpellNameToSpellIds[aValue];
+
+		if tPlayerSpellIds then
+			for tSpellCnt = 1, #tPlayerSpellIds do
+				VUHDO_addExpandedAuraContainerSpellId(aDest, tPlayerSpellIds[tSpellCnt]);
 			end
 
-			if tResolvedSpellId then
-				VUHDO_addExpandedAuraContainerSpellId(aDest, tResolvedSpellId);
+			return;
+		end
+
+		tResolvedSpellId = VUHDO_SPELL_NAME_TO_ID[aValue];
+
+		if not tResolvedSpellId then
+			tResolvedSpellId = GetSpellIDForSpellIdentifier(aValue);
+		end
+
+		if tResolvedSpellId then
+			VUHDO_addExpandedAuraContainerSpellId(aDest, tResolvedSpellId);
+
+			return;
+		end
+
+		tScannedSpellIds = VUHDO_getOrRequestScannedSpellIds(aValue);
+
+		if tScannedSpellIds then
+			for tSpellCnt = 1, #tScannedSpellIds do
+				VUHDO_addExpandedAuraContainerSpellId(aDest, tScannedSpellIds[tSpellCnt]);
 			end
 		end
 
@@ -1491,9 +1582,10 @@ function VUHDO_resolveAuraContainerSpellId(aValue)
 		return nil;
 	end
 
-	tResolvedSpellId = tonumber(aValue) or VUHDO_AURA_NAME_PREFERRED_SPELL_ID[aValue] or VUHDO_SPELL_NAME_TO_ID[aValue] or GetSpellIDForSpellIdentifier(aValue);
+	tResolvedSpellId = tonumber(aValue) or VUHDO_AURA_NAME_PREFERRED_SPELL_ID[aValue] or (sPlayerSpellNameToSpellIds[aValue] or sEmpty)[1]
+		or VUHDO_SPELL_NAME_TO_ID[aValue] or GetSpellIDForSpellIdentifier(aValue);
 
-	return tResolvedSpellId;
+	return tResolvedSpellId or (VUHDO_getOrRequestScannedSpellIds(aValue) or sEmpty)[1];
 
 end
 

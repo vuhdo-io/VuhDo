@@ -378,4 +378,5 @@ VUHDO_AURA_SPELL_VARIANTS = {
 	[6940] = { 6940, 20729 }, -- Blessing of Sacrifice
 	[14893] = { 14893 }, -- Inspiration
 	[1310909] = { 1310909, 1311593, 1311597 }, -- Light's Vigil
+	[20707] = { 20707, 20762, 20763, 20764, 20765 }, -- Soulstone Resurrection
 };

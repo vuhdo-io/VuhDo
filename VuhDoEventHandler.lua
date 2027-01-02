@@ -834,6 +834,7 @@ function VUHDO_initAllBurstCaches()
 	VUHDO_tooltipInitLocalOverrides();
 	VUHDO_modelToolsInitLocalOverrides();
 	VUHDO_toolboxInitLocalOverrides();
+	VUHDO_spellNameScanInitLocalOverrides();
 	VUHDO_aurasInitLocalOverrides();
 	VUHDO_auraModeInitLocalOverrides();
 	VUHDO_auraContainerFiltersInitLocalOverrides();
@@ -2652,6 +2653,8 @@ do
 		VUHDO_resetAuraFilterResultCachePerFrame();
 
 		VUHDO_processDeferredTaskQueue(aTimeDelta);
+
+		VUHDO_processSpellNameScan();
 
 		return;
 

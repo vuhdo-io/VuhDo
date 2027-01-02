@@ -1183,6 +1183,10 @@ do
 			end
 		end
 
+		for _, tExtraSpellId in ipairs(VUHDO_DEFAULT_AURA_GROUPS_EXTRA_SPELL_IDS) do
+			tSpellIds[tExtraSpellId] = true;
+		end
+
 		tSortTable = { };
 
 		for tSpellId, _ in pairs(tSpellIds) do
