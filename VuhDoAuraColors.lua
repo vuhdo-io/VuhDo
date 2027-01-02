@@ -6,6 +6,7 @@ local tsort = table.sort;
 local twipe = table.wipe;
 local pairs = pairs;
 local ipairs = ipairs;
+local type = type;
 local strfind = string.find;
 
 local UnitCanAttack = UnitCanAttack;
@@ -816,9 +817,11 @@ do
 	local function VUHDO_isAnyBouquetUsingScannedSpellIds(aSpellNameToSpellIds)
 
 		for _, tBouquet in pairs((VUHDO_BOUQUETS or sEmpty)["STORED"] or sEmpty) do
-			for _, tItem in ipairs(tBouquet) do
-				if VUHDO_hasScannedSpellIds(aSpellNameToSpellIds, tItem["name"]) then
-					return true;
+			if type(tBouquet) == "table" then
+				for _, tItem in ipairs(tBouquet) do
+					if VUHDO_hasScannedSpellIds(aSpellNameToSpellIds, tItem["name"]) then
+						return true;
+					end
 				end
 			end
 		end
