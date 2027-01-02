@@ -18,6 +18,7 @@ local VUHDO_SPELL_NAME_SCAN_START_DELAY_SEC = 2;
 
 local sCachedSpellNameToSpellIds = { };
 local sScanSpellNameToSpellIds = { };
+local sFinishedSpellNameToSpellIds = { };
 local sNextScanSpellNames = { };
 local sLastScannedSpellId = 0;
 local sScanStartTime = 0;
@@ -98,16 +99,15 @@ do
 
 		tHasNewSpellIds = false;
 
+		twipe(sFinishedSpellNameToSpellIds);
+
 		for tSpellName, tSpellIds in pairs(sScanSpellNameToSpellIds) do
 			sCachedSpellNameToSpellIds[tSpellName] = tSpellIds;
+			sFinishedSpellNameToSpellIds[tSpellName] = tSpellIds;
 
 			if #tSpellIds > 0 then
 				tHasNewSpellIds = true;
 			end
-		end
-
-		if tHasNewSpellIds then
-			VUHDO_onSpellNameScanFinished(sScanSpellNameToSpellIds);
 		end
 
 		twipe(sScanSpellNameToSpellIds);
@@ -120,6 +120,10 @@ do
 		end
 
 		twipe(sNextScanSpellNames);
+
+		if tHasNewSpellIds then
+			VUHDO_onSpellNameScanFinished(sFinishedSpellNameToSpellIds);
+		end
 
 		return;
 
